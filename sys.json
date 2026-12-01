@@ -25,6 +25,12 @@
     "secret": "acOrvUS15XRW2o9JksiK1KgQ6Vbds8ZW",
     "version": "1.22.1"
   },
+  "groq": {
+    "apiKeys": [
+      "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"
+    ],
+    "model": "whisper-large-v3-turbo"
+  },
   "firmware.bin": 29924054,
   "version": 29924054
 }
