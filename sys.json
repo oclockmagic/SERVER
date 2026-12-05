@@ -27,7 +27,8 @@
   },
   "groq": {
     "apiKeys": [
-      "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"
+      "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",
+      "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"
     ],
     "model": "whisper-large-v3-turbo"
   },
