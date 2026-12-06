@@ -32,6 +32,16 @@
     ],
     "model": "whisper-large-v3-turbo"
   },
+  "xiaozhi": [
+    {
+      "name": "xiaozhi",
+      "url": "https://api.tenclass.net/xiaozhi/ota/"
+    },
+    {
+      "name": "vietbox",
+      "url": "https://vietbot.vn/ota/"
+    }
+  ],
   "firmware.bin": 29924054,
   "version": 29924054
 }
