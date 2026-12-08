@@ -9,14 +9,14 @@
     "back.dat": 29929361,
     "emoji.emj": 29929361,
     "backemoji.emj": 29929361,
-    "listclock.lst": 29929361,
-    "listalarm.lst": 29929361,
-    "listmusic.lst": 29929361,
-    "listframe.lst": 29929361,
+    "listclock.lst": 29945872,
+    "listalarm.lst": 29945872,
+    "listmusic.lst": 29945872,
+    "listframe.lst": 29945872,
     "listzing.zin": 29929360,
     "listradio.rao": 29945787,
     "art.art": 29929361,
-    "podcast.pod": 29929361,
+    "podcast.pod": 29945872,
     "updater.bin": 29924038,
     "firmware.bin": 29924054
   },
@@ -27,8 +27,8 @@
   },
   "groq": {
     "apiKeys": [
-      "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",
-      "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"
+      "mbx:2a120c360b0b170c041a5f414443590e1f252811130b3b0b10350b085003746f1c200e392217202b301a190b056a68001e2d0339087a2e28",
+      "mbx:2a120c361b775d11203a2b337f4574417a09285039035d1910350b085003746f3a292f39522e250d1d403f19647a63651c3432060d030e30"
     ],
     "model": "whisper-large-v3-turbo"
   },
