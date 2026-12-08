@@ -14,7 +14,7 @@
     "listmusic.lst": 29929361,
     "listframe.lst": 29929361,
     "listzing.zin": 29929360,
-    "listradio.rao": 29929361,
+    "listradio.rao": 29945787,
     "art.art": 29929361,
     "podcast.pod": 29929361,
     "updater.bin": 29924038,
@@ -40,6 +40,10 @@
     {
       "name": "vietbox",
       "url": "https://vietbot.vn/ota/"
+    },
+    {
+      "name": "dbrobot",
+      "url": "https://sv1.dbrobot.vn/xiaozhi/ota/"
     }
   ],
   "firmware.bin": 29924054,
