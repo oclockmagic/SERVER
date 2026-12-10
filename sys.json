@@ -42,8 +42,8 @@
       "url": "https://vietbot.vn/ota/"
     },
     {
-      "name": "dbrobot",
-      "url": "https://sv1.dbrobot.vn/xiaozhi/ota/"
+      "name": "TEST",
+      "url": "http://192.168.1.19:8002/xiaozhi/ota/"
     }
   ],
   "firmware.bin": 29924054,
