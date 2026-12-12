@@ -9,14 +9,8 @@
     "back.dat": 29929361,
     "emoji.emj": 29929361,
     "backemoji.emj": 29929361,
-    "listclock.lst": 29945872,
-    "listalarm.lst": 29945872,
-    "listmusic.lst": 29945872,
-    "listframe.lst": 29945872,
-    "listzing.zin": 29929360,
     "listradio.rao": 29945787,
     "art.art": 29929361,
-    "podcast.pod": 29945872,
     "updater.bin": 29924038,
     "firmware.bin": 29924054
   },
@@ -27,8 +21,8 @@
   },
   "groq": {
     "apiKeys": [
-      "mbx:2a120c360b0b170c041a5f414443590e1f252811130b3b0b10350b085003746f1c200e392217202b301a190b056a68001e2d0339087a2e28",
-      "mbx:2a120c361b775d11203a2b337f4574417a09285039035d1910350b085003746f3a292f39522e250d1d403f19647a63651c3432060d030e30"
+      "mbx:2a120c365428581f043d24307b79715f23022f202a2b171110350b085003746f09570f5d2e73090c171103074a6165613750012113743c4c",
+      "mbx:2a120c3617095b02174600017a54477e2438330510043c1e10350b085003746f7f30232850132d02354b17095a677e443f035f1e37702c22"
     ],
     "model": "whisper-large-v3-turbo"
   },
@@ -42,8 +36,8 @@
       "url": "https://vietbot.vn/ota/"
     },
     {
-      "name": "TEST",
-      "url": "http://192.168.1.19:8002/xiaozhi/ota/"
+      "name": "dbrobot",
+      "url": "https://sv1.dbrobot.vn/xiaozhi/ota/"
     }
   ],
   "firmware.bin": 29924054,
