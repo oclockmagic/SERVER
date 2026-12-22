@@ -500,10 +500,7 @@
             </div>
             <div style="display:flex; gap:7px; justify-content:space-between; align-items:center;">
                 <span id="wifiBadge" class="status-pill">WiFi: ...</span>
-                <div style="display:flex; gap:6px;">
-                    <button class="app-btn" onclick="location.href='/eq.html?v='+Date.now()">🎛 EQ</button>
-                    <button id="btnWebSync" class="app-btn" onclick="triggerWebUpdate()">🔄 Cập nhật Web</button>
-                </div>
+                <button class="app-btn" onclick="location.href='/eq.html?v='+Date.now()">🎛 EQ</button>
             </div>
         </div>
 
@@ -564,7 +561,7 @@
                     <div id="npTitle" class="np-title">Chưa phát nhạc</div>
                     <div id="npSub" class="np-sub">Sẵn sàng điều khiển từ xa</div>
                 </div>
-                <span id="npMode" class="tag">IDLE</span>
+                <span id="npMode" class="tag" style="display:none;"></span>
             </div>
             <div style="display:flex; align-items:center; gap:8px;">
                 <div class="prog-track" style="flex:1;"><div id="npProg" class="prog-fill"></div></div>
@@ -595,7 +592,6 @@
         let currentSrc = 0; // 0 = Zing, 1 = YouTube
         let listViewMode = 'search'; // 'search' | 'watched' | 'bm'
         let activeJobId = 0;
-        let activeUpdateJob = 0;
         let pollTimer = null;
         let ws = null;
         let curStatus = { mode: 'IDLE', playing: false, paused: false, id: '', vol: 16 };
@@ -817,6 +813,8 @@
                     hist: (listKind === 'watched') ? '1' : '0'
                 });
                 showToast('Đang mở: ' + (it.t || it.id));
+                setTimeout(fetchStatus, 450);
+                setTimeout(fetchStatus, 1800);
             } catch (_) {
                 showToast('Lỗi gửi lệnh phát!', true);
             }
@@ -829,7 +827,10 @@
                     src: '0', idx: '0', id: lastResults[0].id || '', rand: '1'
                 });
                 showToast('Đang phát ngẫu nhiên danh sách ZingMP3');
-            } catch (_) {}
+                setTimeout(fetchStatus, 450);
+            } catch (_) {
+                showToast('Lỗi gửi lệnh phát ngẫu nhiên!', true);
+            }
         }
 
         async function fetchKeywords() {
@@ -859,14 +860,35 @@
             } catch (_) {}
         }
 
+        const MODE_LABELS = {
+            ZING: 'ZingMP3',
+            YOUTUBE: 'YouTube',
+            BT: 'Bluetooth',
+            CLOCK: 'Đồng hồ',
+            RADIO: 'Radio',
+            TRUYEN: 'Truyện',
+            SD_AUDIO: 'Thẻ nhớ'
+        };
+
         async function sendCtrl(cmd, val) {
-            if (ws && ws.readyState === WebSocket.OPEN) {
-                ws.send('#M_WEB_CTRL$' + cmd + ':' + val);
-                return;
-            }
             try {
                 await postForm('/save_media_ctrl', { cmd, val: String(val) });
-            } catch (_) {}
+                if (cmd === 'bookmark') {
+                    showToast('Đã lưu Bookmark!');
+                    setTimeout(() => { if (listViewMode === 'bm') loadSavedList('bm'); }, 450);
+                }
+                setTimeout(fetchStatus, 220);
+                if (cmd === 'next' || cmd === 'prev' || cmd === 'layout') {
+                    setTimeout(fetchStatus, 1800);
+                }
+            } catch (_) {
+                if (ws && ws.readyState === WebSocket.OPEN) {
+                    ws.send('#M_WEB_CTRL$' + cmd + ':' + val);
+                    setTimeout(fetchStatus, 250);
+                } else {
+                    showToast('Lỗi gửi lệnh điều khiển!', true);
+                }
+            }
         }
 
         function applyStatusUi(st) {
@@ -878,7 +900,14 @@
             wBadge.textContent = st.wifi ? 'WiFi: OK' : 'WiFi: Mất kết nối';
             wBadge.className = 'status-pill ' + (st.wifi ? 'ok' : 'err');
 
-            document.getElementById('npMode').textContent = st.mode || 'IDLE';
+            const modeBadge = document.getElementById('npMode');
+            const modeLabel = MODE_LABELS[st.mode] || '';
+            if (modeLabel) {
+                modeBadge.textContent = modeLabel;
+                modeBadge.style.display = 'inline-block';
+            } else {
+                modeBadge.style.display = 'none';
+            }
             document.getElementById('npTitle').textContent = st.title || 'Chưa phát nhạc';
             document.getElementById('npSub').textContent = st.artist || (st.playing ? 'Đang phát trên thiết bị' : 'Chọn bài để phát hoặc điều khiển');
 
@@ -914,26 +943,6 @@
             } catch (_) {}
         }
 
-        async function triggerWebUpdate() {
-            const btn = document.getElementById('btnWebSync');
-            btn.disabled = true;
-            btn.textContent = '⏳ Đang kiểm tra...';
-            try {
-                const res = await fetch('/get_web_update', { method: 'POST' });
-                const data = await res.json();
-                activeUpdateJob = data.job_id || 0;
-                showToast('ESP32 đang kiểm tra wed/data.json...');
-                setTimeout(() => {
-                    btn.disabled = false;
-                    btn.textContent = '🔄 Cập nhật Web';
-                }, 8000);
-            } catch (_) {
-                btn.disabled = false;
-                btn.textContent = '🔄 Cập nhật Web';
-                showToast('Không thể gọi cập nhật!', true);
-            }
-        }
-
         function initWs() {
             const badge = document.getElementById('wsBadge');
             try {
@@ -967,18 +976,6 @@
                     fetchKeywords();
                 } else if (msg === 'MEDIA_BM_CHANGED') {
                     if (listViewMode === 'bm') loadSavedList('bm');
-                } else if (msg.startsWith('WEB_SYNC:')) {
-                    const parts = msg.split(':');
-                    const ok = parts[2] === '1';
-                    const btn = document.getElementById('btnWebSync');
-                    btn.disabled = false;
-                    btn.textContent = '🔄 Cập nhật Web';
-                    if (ok) {
-                        showToast('Đồng bộ Web thành công! Đang tải lại...');
-                        setTimeout(() => location.reload(), 1200);
-                    } else {
-                        showToast('Cập nhật Web thất bại (kiểm tra WiFi)!', true);
-                    }
                 }
             };
         }
