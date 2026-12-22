@@ -59,22 +59,52 @@
         }
 
         .topbar {
-            display: flex;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
             align-items: center;
-            justify-content: space-between;
             gap: 8px;
+        }
+        .topbar > :first-child { justify-self: start; }
+        .topbar > :last-child { justify-self: end; }
+        .brand-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .conn-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #94a3b8;
+            flex-shrink: 0;
+            transition: background 0.25s, box-shadow 0.25s;
+        }
+        .conn-dot.ok {
+            background: var(--emerald);
+            box-shadow: 0 0 7px rgba(0, 230, 118, 0.75);
+        }
+        .conn-dot.warn {
+            background: #fbbf24;
+            box-shadow: 0 0 7px rgba(251, 191, 36, 0.75);
+        }
+        .conn-dot.err {
+            background: var(--danger);
+            box-shadow: 0 0 7px rgba(255, 77, 77, 0.8);
+        }
+        .nav-btn {
+            min-width: 72px;
         }
 
         h2 {
-            font-size: 18px;
+            font-size: 17px;
             font-weight: 700;
-            letter-spacing: 0.8px;
+            letter-spacing: 0.7px;
             background: linear-gradient(to right, #BA68C8, #4FC3F7);
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
             text-align: center;
-            flex: 1;
+            white-space: nowrap;
         }
 
         .app-btn {
@@ -103,25 +133,20 @@
             box-shadow: 0 6px 16px rgba(99, 102, 241, 0.35);
         }
 
-        .status-pill {
-            font-size: 10px;
-            font-weight: 700;
-            letter-spacing: 0.4px;
-            padding: 3px 8px;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.06);
-            color: var(--text-muted);
-            border: 1px solid rgba(255, 255, 255, 0.12);
+        .warn-bar {
+            font-size: 11px;
+            font-weight: 600;
+            color: #fca5a5;
+            background: rgba(255, 77, 77, 0.13);
+            border: 1px solid rgba(255, 77, 77, 0.32);
+            border-radius: 10px;
+            padding: 6px 10px;
+            text-align: center;
         }
-        .status-pill.ok {
-            background: rgba(0, 230, 118, 0.14);
-            color: var(--emerald);
-            border-color: rgba(0, 230, 118, 0.35);
-        }
-        .status-pill.err {
-            background: rgba(255, 77, 77, 0.15);
-            color: #ff6b6b;
-            border-color: rgba(255, 77, 77, 0.35);
+        .warn-bar.wifi {
+            color: #fde68a;
+            background: rgba(251, 191, 36, 0.12);
+            border-color: rgba(251, 191, 36, 0.32);
         }
 
         .section-header {
@@ -449,6 +474,44 @@
             display: flex;
             gap: 6px;
             flex-wrap: wrap;
+            align-items: center;
+        }
+        .scr-combo-wrap {
+            flex: 1;
+            min-width: 175px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(56, 189, 248, 0.28);
+            border-radius: 10px;
+            padding: 3px 8px;
+        }
+        .scr-combo-lbl {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--cyan);
+            white-space: nowrap;
+        }
+        .scr-select {
+            flex: 1;
+            min-width: 0;
+            background: transparent;
+            color: var(--text-main);
+            border: none;
+            outline: none;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 5px 2px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .scr-select option {
+            background: #0f172a;
+            color: #f8fafc;
+        }
+        .scr-select option:disabled {
+            color: #64748b;
         }
 
         .empty-hint {
@@ -492,16 +555,16 @@
 
     <div class="container">
         <!-- Header Card -->
-        <div class="section-card">
+        <div class="section-card" style="padding:10px 12px; gap:8px;">
             <div class="topbar">
-                <button class="app-btn" onclick="location.href='/'">← Home</button>
-                <h2>MAGIC PLAYER</h2>
-                <span id="wsBadge" class="status-pill">Connecting</span>
+                <button class="app-btn nav-btn" onclick="location.href='/'">← Home</button>
+                <div class="brand-wrap">
+                    <span id="connDot" class="conn-dot" title="Đang kết nối thiết bị..."></span>
+                    <h2>MAGIC PLAYER</h2>
+                </div>
+                <button class="app-btn nav-btn" onclick="location.href='/eq.html?v='+Date.now()">🎛 EQ</button>
             </div>
-            <div style="display:flex; gap:7px; justify-content:space-between; align-items:center;">
-                <span id="wifiBadge" class="status-pill">WiFi: ...</span>
-                <button class="app-btn" onclick="location.href='/eq.html?v='+Date.now()">🎛 EQ</button>
-            </div>
+            <div id="netWarnBar" class="warn-bar" style="display:none;"></div>
         </div>
 
         <!-- Source & Search Card -->
@@ -578,16 +641,59 @@
                 <input id="volSlider" class="smart-slider" type="range" min="0" max="32" value="16">
                 <span id="volVal" style="font-size:11px; color:var(--cyan); font-weight:700; min-width:34px; text-align:right;">50%</span>
             </div>
-            <div id="ytExtraRow" class="extra-row" style="display:none;">
-                <button id="btnYtLayout" class="app-btn" style="flex:1;" onclick="sendCtrl('layout', -1)">🖥 Màn hình: Vid 1:1</button>
-                <button class="app-btn" onclick="sendCtrl('bookmark', 0)">⭐ Lưu Bookmark</button>
+            <div id="mediaExtraRow" class="extra-row" style="display:none;">
+                <div class="scr-combo-wrap">
+                    <span class="scr-combo-lbl">🖥 Màn hình</span>
+                    <select id="scrSelect" class="scr-select" onchange="onScreenSelectChange(this.value)"></select>
+                </div>
+                <button id="btnYtBookmark" class="app-btn" style="display:none;" onclick="sendCtrl('bookmark', 0)">⭐ Lưu Bookmark</button>
             </div>
         </div>
     </div>
 
     <script>
         const FALLBACK_SVG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='8' fill='%231e293b'/%3E%3Cpath d='M19 32V16l14-3v15' fill='none' stroke='%2338bdf8' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='32' r='3.5' fill='%2338bdf8'/%3E%3Ccircle cx='30' cy='29' r='3.5' fill='%23a855f7'/%3E%3C/svg%3E";
-        const YT_LAYOUTS = ['Vid Fit', 'Vid 1:1', 'Vid 4:3', 'Full EQ', 'Screen 1'];
+        const SCREEN_MODES_BY_PLAYER = {
+            YOUTUBE: [
+                { val: 0, label: 'Vid Fit (64×36)' },
+                { val: 1, label: 'Vid 1:1 (64×64)' },
+                { val: 2, label: 'Vid 4:3 (64×48)' },
+                { val: 3, label: 'Full EQ (Audio)' },
+                { val: 4, label: 'Screen 1 (Audio + Nền)' }
+            ],
+            ZING: [
+                { val: 0, label: 'Full EQ (Hiệu ứng .mus)' },
+                { val: 1, label: 'Screen 1 (Nền + Ảnh bìa)' },
+                { val: 2, label: 'Screen 2 (Nền + EQ)' },
+                { val: 3, label: 'Screen 3 (Nền đen + Ảnh)' },
+                { val: 4, label: 'Screen 4 (Tối giản EQ)' },
+                { val: 5, label: 'Clock (Đồng hồ)' }
+            ],
+            SD_AUDIO: [
+                { val: 0, label: 'Full EQ (.mus)' },
+                { val: 1, label: 'Screen 1 (Nền + Ảnh)' },
+                { val: 2, label: 'Screen 2 (Nền + EQ)' },
+                { val: 3, label: 'Screen 3 (Đen + Ảnh)' },
+                { val: 4, label: 'Screen 4 (Tối giản)' },
+                { val: 5, label: 'Clock (Đồng hồ)' }
+            ],
+            BT: [
+                { val: 0, label: 'Full EQ (.mus)' },
+                { val: 1, label: 'Screen 1 (Nền + EQ)' },
+                { val: 2, label: 'Screen 2 (Tối giản)' },
+                { val: 3, label: 'Clock (Đồng hồ)' }
+            ],
+            RADIO: [
+                { val: 0, label: 'Full EQ (.mus)' },
+                { val: 1, label: 'Basic EQ' },
+                { val: 2, label: 'Clock (Đồng hồ)' }
+            ],
+            TRUYEN: [
+                { val: 0, label: 'Full EQ (.mus)' },
+                { val: 1, label: 'Basic EQ' },
+                { val: 2, label: 'Clock (Đồng hồ)' }
+            ]
+        };
 
         let currentSrc = 0; // 0 = Zing, 1 = YouTube
         let listViewMode = 'search'; // 'search' | 'watched' | 'bm'
@@ -599,6 +705,42 @@
         let volDragging = false;
         let volDebounce = null;
         let toastTimer = null;
+        let lastScrCfgKey = '';
+        let scrSelectBusyUntil = 0;
+        let wsConnected = false;
+        let httpConnected = false;
+        let wifiInternetOk = null;
+
+        function updateConnUi() {
+            const dot = document.getElementById('connDot');
+            const warn = document.getElementById('netWarnBar');
+            const devOk = wsConnected || httpConnected;
+
+            if (!devOk && wifiInternetOk !== null) {
+                dot.className = 'conn-dot err';
+                dot.title = 'Mất kết nối thiết bị';
+                warn.className = 'warn-bar';
+                warn.textContent = '⚠ Mất kết nối ESP32 — đang tự kết nối lại...';
+                warn.style.display = 'block';
+                return;
+            }
+            if (wifiInternetOk === false) {
+                dot.className = 'conn-dot warn';
+                dot.title = 'ESP32 chưa có WiFi Internet';
+                warn.className = 'warn-bar wifi';
+                warn.textContent = '⚠ ESP32 chưa có WiFi Internet (chỉ điều khiển phát cục bộ)';
+                warn.style.display = 'block';
+                return;
+            }
+            warn.style.display = 'none';
+            if (devOk) {
+                dot.className = 'conn-dot ok';
+                dot.title = 'Kết nối ESP32 & WiFi sẵn sàng';
+            } else {
+                dot.className = 'conn-dot';
+                dot.title = 'Đang kết nối thiết bị...';
+            }
+        }
 
         function showToast(msg, isErr) {
             const el = document.getElementById('toast');
@@ -891,14 +1033,66 @@
             }
         }
 
+        function onScreenSelectChange(valStr) {
+            const sel = document.getElementById('scrSelect');
+            if (sel) sel.blur();
+            const val = parseInt(valStr, 10);
+            if (isNaN(val)) return;
+            const prevScr = (curStatus.mode === 'YOUTUBE')
+                ? (typeof curStatus.yt_layout === 'number' ? curStatus.yt_layout : 1)
+                : (typeof curStatus.scr === 'number' ? curStatus.scr : 1);
+            scrSelectBusyUntil = Date.now() + 1200;
+            if (curStatus.mode === 'YOUTUBE' && ((prevScr <= 2) !== (val <= 2))) {
+                showToast('Đang chuyển Video / Audio EQ...');
+            }
+            sendCtrl('layout', val);
+        }
+
+        function syncScreenComboUi(st) {
+            const row = document.getElementById('mediaExtraRow');
+            const sel = document.getElementById('scrSelect');
+            const bmBtn = document.getElementById('btnYtBookmark');
+            const opts = SCREEN_MODES_BY_PLAYER[st.mode];
+
+            if (!opts) {
+                row.style.display = 'none';
+                bmBtn.style.display = 'none';
+                lastScrCfgKey = '';
+                return;
+            }
+
+            row.style.display = 'flex';
+            const isYt = (st.mode === 'YOUTUBE');
+            bmBtn.style.display = isYt ? 'inline-flex' : 'none';
+
+            const hasMus = (st.has_mus !== false);
+            const cfgKey = st.mode + ':' + (hasMus ? '1' : '0');
+            if (lastScrCfgKey !== cfgKey) {
+                lastScrCfgKey = cfgKey;
+                const needMusLock = (!hasMus && st.mode !== 'SD_AUDIO' && !isYt);
+                sel.innerHTML = opts.map(o => {
+                    const dis = (needMusLock && o.val === 0);
+                    const lbl = dis ? (o.label + ' [Chưa có .mus]') : o.label;
+                    return `<option value="${o.val}"${dis ? ' disabled' : ''}>${escHtml(lbl)}</option>`;
+                }).join('');
+            }
+
+            const rawScr = isYt
+                ? (typeof st.yt_layout === 'number' ? st.yt_layout : (typeof st.scr === 'number' ? st.scr : 1))
+                : (typeof st.scr === 'number' ? st.scr : 1);
+            const activeVal = String(rawScr);
+            if (document.activeElement !== sel && Date.now() >= scrSelectBusyUntil && sel.value !== activeVal) {
+                sel.value = activeVal;
+            }
+        }
+
         function applyStatusUi(st) {
             if (!st) return;
             const prevId = curStatus.id;
             curStatus = st;
-
-            const wBadge = document.getElementById('wifiBadge');
-            wBadge.textContent = st.wifi ? 'WiFi: OK' : 'WiFi: Mất kết nối';
-            wBadge.className = 'status-pill ' + (st.wifi ? 'ok' : 'err');
+            httpConnected = true;
+            wifiInternetOk = !!st.wifi;
+            updateConnUi();
 
             const modeBadge = document.getElementById('npMode');
             const modeLabel = MODE_LABELS[st.mode] || '';
@@ -923,12 +1117,7 @@
                 document.getElementById('volVal').textContent = Math.round((st.vol * 100) / 32) + '%';
             }
 
-            const isYt = (st.mode === 'YOUTUBE');
-            document.getElementById('ytExtraRow').style.display = isYt ? 'flex' : 'none';
-            if (isYt) {
-                const layName = YT_LAYOUTS[st.yt_layout || 1] || 'Vid 1:1';
-                document.getElementById('btnYtLayout').textContent = '🖥 Màn hình: ' + layName;
-            }
+            syncScreenComboUi(st);
 
             if (prevId !== st.id && lastResults.length) {
                 renderTrackCards(lastResults, listViewMode);
@@ -940,24 +1129,26 @@
                 const r = await fetch('/get_media_status?t=' + Date.now());
                 const st = await r.json();
                 applyStatusUi(st);
-            } catch (_) {}
+            } catch (_) {
+                httpConnected = false;
+                updateConnUi();
+            }
         }
 
         function initWs() {
-            const badge = document.getElementById('wsBadge');
             try {
                 ws = new WebSocket(`ws://${window.location.hostname}/ws`);
             } catch (_) {
                 return;
             }
             ws.onopen = () => {
-                badge.textContent = 'WS: OK';
-                badge.className = 'status-pill ok';
+                wsConnected = true;
+                updateConnUi();
                 ws.send('#M_WEB_ENTER$');
             };
             ws.onclose = () => {
-                badge.textContent = 'WS: Offline';
-                badge.className = 'status-pill err';
+                wsConnected = false;
+                updateConnUi();
                 setTimeout(initWs, 2500);
             };
             ws.onmessage = (ev) => {
