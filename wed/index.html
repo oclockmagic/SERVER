@@ -94,6 +94,7 @@
         /* Vibrant Gradients for each item */
         .item-clock .icon { background: linear-gradient(135deg, #00d2ff, #3a7bd5); box-shadow: 0 0 15px rgba(0, 210, 255, 0.4); }
         .item-music .icon { background: linear-gradient(135deg, #f953c6, #b91d73); box-shadow: 0 0 15px rgba(249, 83, 198, 0.4); }
+        .item-search .icon { background: linear-gradient(135deg, #00f2fe, #6366f1); box-shadow: 0 0 15px rgba(99, 102, 241, 0.45); }
         .item-stock .icon { background: linear-gradient(135deg, #f2994a, #f2c94c); box-shadow: 0 0 15px rgba(242, 153, 74, 0.4); }
         .item-sys   .icon { background: linear-gradient(135deg, #11998e, #38ef7d); box-shadow: 0 0 15px rgba(17, 153, 142, 0.4); }
 
@@ -140,6 +141,13 @@
                     <span class="item-subtitle">Trực quan hóa âm thanh sống động</span>
                 </div>
             </div>
+            <div class="menu-item item-search" onclick="upbutton4()">
+                <div class="icon">🔍</div>
+                <div>
+                    <span class="item-title">Tìm &amp; Điều khiển Nhạc</span>
+                    <span class="item-subtitle">Tìm kiếm ZingMP3, YouTube &amp; phát từ xa</span>
+                </div>
+            </div>
             <div class="menu-item item-stock" onclick="upbutton2()">
                 <div class="icon">📈</div>
                 <div>
@@ -165,6 +173,7 @@
     function upbutton1() { window.open("/music.html?v=" + Date.now(), "_self"); }
     function upbutton2() { window.open("/app?v=" + Date.now(), "_self"); }  
     function upbutton3() { window.open("/set?v=" + Date.now(), "_self"); }  
+    function upbutton4() { window.open("/search.html?v=" + Date.now(), "_self"); }
 </script>
 </body>
 </html>
