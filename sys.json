@@ -31,10 +31,6 @@
     {
       "name": "vietbox",
       "url": "https://vietbot.vn/ota/"
-    },
-    {
-      "name": "dbrobot",
-      "url": "https://sv1.dbrobot.vn/xiaozhi/ota/"
     }
   ]
 }
