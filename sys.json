@@ -9,8 +9,8 @@
     "back.dat": 29929361,
     "emoji.emj": 29929361,
     "backemoji.emj": 29929361,
-    "updater.bin": 29924038,
-    "firmware.bin": 29924058
+    "updater.bin": 29924060,
+    "firmware.bin": 29924060
   },
   "zing": {
     "apiKey": "X5BM3w8N7MKozC0B85o4KMlzLZKhV00y",
@@ -31,8 +31,10 @@
     {
       "name": "vietbox",
       "url": "https://vietbot.vn/ota/"
+    },
+    {
+      "name": "dbrobot",
+      "url": "https://sv1.dbrobot.vn/xiaozhi/ota/"
     }
-  ],
-  "firmware.bin": 29924054,
-  "version": 29924054
+  ]
 }
