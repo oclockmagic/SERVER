@@ -1148,33 +1148,33 @@
                             <div>
                                 <div class="control-header">
                                     <span class="control-title">T1 Soft Knee Threshold:</span>
-                                    <span id="lblDrcT1" class="control-val">-24.0 dB</span>
+                                    <span id="lblDrcT1" class="control-val">-9.0 dB</span>
                                 </div>
-                                <input type="range" id="sliderDrcT1" class="smart-slider" min="-40" max="-10" step="0.5" value="-24" oninput="onDrcSliderInput('t1')" onchange="onDrcSliderChange('t1')">
+                                <input type="range" id="sliderDrcT1" class="smart-slider" min="-40" max="-4" step="0.5" value="-9" oninput="onDrcSliderInput('t1')" onchange="onDrcSliderChange('t1')">
                             </div>
 
                             <div>
                                 <div class="control-header">
                                     <span class="control-title">T2 Limiter Threshold:</span>
-                                    <span id="lblDrcThreshold" class="control-val">-12.0 dB</span>
+                                    <span id="lblDrcThreshold" class="control-val">-3.5 dB</span>
                                 </div>
-                                <input type="range" id="sliderDrcThreshold" class="smart-slider" min="-25" max="0" step="0.5" value="-12" oninput="onDrcSliderInput('thr')" onchange="onDrcSliderChange('thr')">
+                                <input type="range" id="sliderDrcThreshold" class="smart-slider" min="-25" max="0" step="0.5" value="-3.5" oninput="onDrcSliderInput('thr')" onchange="onDrcSliderChange('thr')">
                             </div>
 
                             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
                                 <div>
                                     <div class="control-header">
                                         <span class="control-title">K1 Slope:</span>
-                                        <span id="lblDrcK1" class="control-val">0.50</span>
+                                        <span id="lblDrcK1" class="control-val">0.20</span>
                                     </div>
-                                    <input type="range" id="sliderDrcK1" class="smart-slider" min="0" max="0.9" step="0.05" value="0.5" oninput="onDrcSliderInput('k1')" onchange="onDrcSliderChange('k1')">
+                                    <input type="range" id="sliderDrcK1" class="smart-slider" min="0" max="0.9" step="0.05" value="0.2" oninput="onDrcSliderInput('k1')" onchange="onDrcSliderChange('k1')">
                                 </div>
                                 <div>
                                     <div class="control-header">
                                         <span class="control-title">K2 Limiter:</span>
-                                        <span id="lblDrcK2" class="control-val">0.98</span>
+                                        <span id="lblDrcK2" class="control-val">0.85</span>
                                     </div>
-                                    <input type="range" id="sliderDrcK2" class="smart-slider" min="0.8" max="0.99" step="0.01" value="0.98" oninput="onDrcSliderInput('k2')" onchange="onDrcSliderChange('k2')">
+                                    <input type="range" id="sliderDrcK2" class="smart-slider" min="0.8" max="0.99" step="0.01" value="0.85" oninput="onDrcSliderInput('k2')" onchange="onDrcSliderChange('k2')">
                                 </div>
                             </div>
 
@@ -1242,33 +1242,33 @@
                         <div>
                             <div class="control-header">
                                 <span class="control-title">Max Boost Gain:</span>
-                                <span id="lblSmartBassBst" class="control-val">2.0 dB</span>
+                                <span id="lblSmartBassBst" class="control-val">1.5 dB</span>
                             </div>
-                            <input type="range" id="sliderSmartBassBst" class="smart-slider" min="0" max="12" step="0.5" value="2" oninput="onSbSliderInput('bst')" onchange="onSbSliderChange('bst')">
+                            <input type="range" id="sliderSmartBassBst" class="smart-slider" min="0" max="12" step="0.1" value="1.5" oninput="onSbSliderInput('bst')" onchange="onSbSliderChange('bst')">
                         </div>
 
                         <div>
                             <div class="control-header">
                                 <span class="control-title">Tần số kích Bass (Fc):</span>
-                                <span id="lblSmartBassFc" class="control-val">85 Hz</span>
+                                <span id="lblSmartBassFc" class="control-val">72 Hz</span>
                             </div>
-                            <input type="range" id="sliderSmartBassFc" class="smart-slider" min="40" max="180" step="5" value="85" oninput="onSbSliderInput('fc')" onchange="onSbSliderChange('fc')">
+                            <input type="range" id="sliderSmartBassFc" class="smart-slider" min="40" max="180" step="1" value="72" oninput="onSbSliderInput('fc')" onchange="onSbSliderChange('fc')">
                         </div>
 
                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
                             <div>
                                 <div class="control-header">
                                     <span class="control-title">Low Threshold:</span>
-                                    <span id="lblSmartBassLth" class="control-val">-18.0 dB</span>
+                                    <span id="lblSmartBassLth" class="control-val">-22.0 dB</span>
                                 </div>
-                                <input type="range" id="sliderSmartBassLth" class="smart-slider" min="-40" max="0" step="0.5" value="-18" oninput="onSbSliderInput('lth')" onchange="onSbSliderChange('lth')">
+                                <input type="range" id="sliderSmartBassLth" class="smart-slider" min="-40" max="0" step="0.5" value="-22" oninput="onSbSliderInput('lth')" onchange="onSbSliderChange('lth')">
                             </div>
                             <div>
                                 <div class="control-header">
                                     <span class="control-title">High Threshold:</span>
-                                    <span id="lblSmartBassHth" class="control-val">-4.0 dB</span>
+                                    <span id="lblSmartBassHth" class="control-val">-8.0 dB</span>
                                 </div>
-                                <input type="range" id="sliderSmartBassHth" class="smart-slider" min="-20" max="10" step="0.5" value="-4" oninput="onSbSliderInput('hth')" onchange="onSbSliderChange('hth')">
+                                <input type="range" id="sliderSmartBassHth" class="smart-slider" min="-20" max="10" step="0.5" value="-8" oninput="onSbSliderInput('hth')" onchange="onSbSliderChange('hth')">
                             </div>
                         </div>
 
@@ -1333,9 +1333,9 @@
                     <div>
                         <div class="control-header">
                             <span class="control-title">Subsonic HPF 0x4C Band 12 (Fc):</span>
-                            <span id="lblExcursionFc" class="control-val">50 Hz</span>
+                            <span id="lblExcursionFc" class="control-val">58 Hz</span>
                         </div>
-                        <input type="range" id="sliderExcursionFc" class="smart-slider" min="20" max="120" step="5" value="50" oninput="onExcursionSlider('fc')" onchange="onExcursionChange()">
+                        <input type="range" id="sliderExcursionFc" class="smart-slider" min="20" max="120" step="1" value="58" oninput="onExcursionSlider('fc')" onchange="onExcursionChange()">
                     </div>
 
                     <div style="padding-top: 6px; border-top: 1px solid rgba(255,255,255,0.06);">
@@ -1722,8 +1722,8 @@
                                     <input type="range" id="sliderCrossoverFc" class="smart-slider" min="500" max="8000" step="50" value="2500" oninput="onCrossoverSliderInput()" onchange="onCrossoverSliderChange()">
                                 </div>
                                 <div>
-                                    <div class="control-header"><span id="lblMidTrimTitle" class="control-title">Gain:</span><span id="lblMidbassTrim" class="control-val">0.0 dB</span></div>
-                                    <input type="range" id="sliderMidbassTrim" class="smart-slider" min="-6.0" max="6.0" step="0.5" value="0.0" oninput="onCrossoverSliderInput()" onchange="onCrossoverSliderChange()">
+                                    <div class="control-header"><span id="lblMidTrimTitle" class="control-title">Gain:</span><span id="lblMidbassTrim" class="control-val">+0.8 dB</span></div>
+                                    <input type="range" id="sliderMidbassTrim" class="smart-slider" min="-6.0" max="6.0" step="0.1" value="0.8" oninput="onCrossoverSliderInput()" onchange="onCrossoverSliderChange()">
                                 </div>
                             </div>
                         </div>
@@ -1732,8 +1732,8 @@
                         <div style="padding: 8px; background: rgba(0,0,0,0.25); border-radius: 8px;">
                             <div class="control-title" style="font-weight: 700; margin-bottom: 4px; color: var(--text-main);">📻 TREBLE</div>
                             <div>
-                                <div class="control-header"><span class="control-title">Gain:</span><span id="lblTrebleTrim" class="control-val">-2.0 dB</span></div>
-                                <input type="range" id="sliderTrebleTrim" class="smart-slider" min="-6.0" max="6.0" step="0.5" value="-2.0" oninput="onCrossoverSliderInput()" onchange="onCrossoverSliderChange()">
+                                <div class="control-header"><span class="control-title">Gain:</span><span id="lblTrebleTrim" class="control-val">-3.2 dB</span></div>
+                                <input type="range" id="sliderTrebleTrim" class="smart-slider" min="-6.0" max="6.0" step="0.1" value="-3.2" oninput="onCrossoverSliderInput()" onchange="onCrossoverSliderChange()">
                             </div>
                         </div>
                     </div>
@@ -3919,16 +3919,16 @@
 
         // 4. Multi-Band DRC State
         let drcState = {
-            low:  { en: 1, thr: -12.0, att: 15, rel: 400, t1: -24.0, k1: 0.50, k2: 0.95, off1: 0.0, off2: 0.0, energy: 20, gain: 0.0 },
-            mid:  { en: 1, thr: -14.0, att: 15, rel: 200, t1: -22.0, k1: 0.30, k2: 0.85, off1: 0.0, off2: 0.0, energy: 10, gain: 0.0 },
-            high: { en: 1, thr: -14.0, att: 15, rel: 450, t1: -24.0, k1: 0.30, k2: 0.85, off1: 0.0, off2: 0.0, energy: 5,  gain: 0.0 }
+            low:  { en: 1, thr: -3.5,  att: 10, rel: 260, t1: -9.0,  k1: 0.20, k2: 0.85, off1: 0.0, off2: 0.0, energy: 20, gain: 0.0 },
+            mid:  { en: 1, thr: -9.5,  att: 12, rel: 180, t1: -16.5, k1: 0.25, k2: 0.85, off1: 0.0, off2: 0.0, energy: 10, gain: 0.0 },
+            high: { en: 1, thr: -11.5, att: 12, rel: 260, t1: -20.0, k1: 0.25, k2: 0.85, off1: 0.0, off2: 0.0, energy: 5,  gain: 0.0 }
         };
         let activeDrcTab = 'low'; // 'low', 'mid', 'high'
         let isDraggingDrc = false;
         const drcBandColors = { low: '#ff9100', mid: '#00e5ff', high: '#00e676' };
 
         // 5. Smart Bass State
-        let sbState = { en: 1, bst: 2.0, lth: -18.0, hth: -4.0, fc: 85.0, morph: 0.60 };
+        let sbState = { en: 1, bst: 1.5, lth: -22.0, hth: -8.0, fc: 72.0, morph: 0.60 };
         let isDraggingSb = null;
 
         // 6. Output Clipper State & Advanced Mode
@@ -3938,16 +3938,16 @@
 
         // 7. Active Crossover State
         let systemSpeakerMode = 2; // 2 = 2-Way Active Fixed (0x4C + 0x4E)
-        let crossoverState = { en: 1, fc: 2500, slope: 2, treb_trim: -2.0, mid_trim: 0.0, fc_low: 250, bass_trim: 0.0, invert_phase: 0 };
+        let crossoverState = { en: 1, fc: 2500, slope: 2, treb_trim: -3.2, mid_trim: 0.8, fc_low: 250, bass_trim: 0.0, invert_phase: 0 };
 
         // 8. Driver Excursion State
-        excursionState = { en: 1, xmax: 3.5, att: 10, dec: 120, fc: 50 };
+        excursionState = { en: 1, xmax: 3.5, att: 10, dec: 120, fc: 58 };
 
         // 9. Thermal Protection State
         thermalState = { en: 1, rth: 5.0, tmax: 100, ta: 25 };
 
         // 10. AGL Limiter State
-        let aglState = { en: 1, thr: -1.0, att: 0.2, rel: 0.001, alpha: 0.55 };
+        let aglState = { en: 1, thr: -1.5, att: 0.2, rel: 0.001, alpha: 0.55 };
 
         // 11. PVDD Protection State
         let pvddState = { en: 1, thr: 9.5, scale: -0.5, time: 1.0 };
@@ -3958,7 +3958,7 @@
         // 13. Crossbar & Mixer States
         let crossbarState = { amp_l: 0, amp_r: 1, i2s_l: 0, i2s_r: 1 };
         let monoCrossbarState = { m2al: 0.0, m2ar: 0.0, m2i2sl: 0.0, m2i2sr: 0.0 };
-        deviceCtrlState = { master_vol: 0.0, again: 0, fsw: 1, hiz: 1, gang: 1, mux: 1, tc_ms: 100 };
+        deviceCtrlState = { master_vol: 0.0, again: 5, fsw: 1, hiz: 1, gang: 1, mux: 1, tc_ms: 100 };
         inputMixerState = { l2l: 0.0, r2l: -120.0, l2r: -120.0, r2r: 0.0, mode: 0 };
 
         // Stubs for optional modules
@@ -3967,7 +3967,7 @@
 
         let isSyncingUI = false;
         let activeProfileIndex = 0;
-        const DEFAULT_GENRE_PROFILES = [{"name":"Default","preamp":-7.0,"bands":[{"id":0,"type":0,"freq":65,"q":0.85,"gain":3.6,"enabled":true},{"id":1,"type":0,"freq":165,"q":1.05,"gain":-0.3,"enabled":true},{"id":2,"type":0,"freq":320,"q":1.3,"gain":-1.2,"enabled":true},{"id":3,"type":0,"freq":650,"q":1.4,"gain":-0.5,"enabled":true},{"id":4,"type":0,"freq":1650,"q":1.5,"gain":1,"enabled":true},{"id":5,"type":0,"freq":3400,"q":1.9,"gain":-0.9,"enabled":true},{"id":6,"type":0,"freq":5600,"q":1.9,"gain":0.8,"enabled":true},{"id":7,"type":0,"freq":8200,"q":1.8,"gain":-1,"enabled":true},{"id":8,"type":1,"freq":115,"q":0.7,"gain":2.5,"enabled":true},{"id":9,"type":2,"freq":13000,"q":0.7,"gain":1.6,"enabled":true},{"id":10,"type":1,"freq":100,"q":0.71,"gain":0,"enabled":true},{"id":11,"type":0,"freq":1000,"q":0.71,"gain":0,"enabled":true},{"id":12,"type":2,"freq":10000,"q":0.71,"gain":0,"enabled":true},{"id":13,"type":4,"freq":250,"q":0.71,"gain":0,"enabled":true},{"id":14,"type":3,"freq":2500,"q":0.71,"gain":0,"enabled":true}]},{"name":"Acoustic","preamp":-5.8,"bands":[{"id":0,"type":0,"freq":68,"q":0.88,"gain":2.4,"enabled":true},{"id":1,"type":0,"freq":180,"q":1.15,"gain":-0.8,"enabled":true},{"id":2,"type":0,"freq":360,"q":1.45,"gain":-1.5,"enabled":true},{"id":3,"type":0,"freq":950,"q":1.5,"gain":0.7,"enabled":true},{"id":4,"type":0,"freq":2100,"q":1.8,"gain":0.9,"enabled":true},{"id":5,"type":0,"freq":3800,"q":2.0,"gain":0.8,"enabled":true},{"id":6,"type":0,"freq":6200,"q":1.9,"gain":0.7,"enabled":true},{"id":7,"type":0,"freq":8800,"q":1.8,"gain":-1.5,"enabled":true},{"id":8,"type":1,"freq":100,"q":0.7,"gain":1.5,"enabled":true},{"id":9,"type":2,"freq":13000,"q":0.7,"gain":1.4,"enabled":true},{"id":10,"type":1,"freq":100,"q":0.71,"gain":0,"enabled":true},{"id":11,"type":0,"freq":1000,"q":0.71,"gain":0,"enabled":true},{"id":12,"type":2,"freq":10000,"q":0.71,"gain":0,"enabled":true},{"id":13,"type":4,"freq":250,"q":0.71,"gain":0,"enabled":true},{"id":14,"type":3,"freq":2500,"q":0.71,"gain":0,"enabled":true}]},{"name":"Jazz & Blues","preamp":-6.5,"bands":[{"id":0,"type":0,"freq":64,"q":0.85,"gain":2.8,"enabled":true},{"id":1,"type":0,"freq":120,"q":1.0,"gain":1.5,"enabled":true},{"id":2,"type":0,"freq":290,"q":1.3,"gain":-1.4,"enabled":true},{"id":3,"type":0,"freq":820,"q":1.5,"gain":0.7,"enabled":true},{"id":4,"type":0,"freq":1700,"q":1.6,"gain":0.5,"enabled":true},{"id":5,"type":0,"freq":3200,"q":1.9,"gain":-0.7,"enabled":true},{"id":6,"type":0,"freq":5600,"q":1.9,"gain":0,"enabled":true},{"id":7,"type":0,"freq":8800,"q":1.6,"gain":-1.4,"enabled":true},{"id":8,"type":1,"freq":110,"q":0.7,"gain":1.8,"enabled":true},{"id":9,"type":2,"freq":12500,"q":0.7,"gain":1.2,"enabled":true},{"id":10,"type":1,"freq":100,"q":0.71,"gain":0,"enabled":true},{"id":11,"type":0,"freq":1000,"q":0.71,"gain":0,"enabled":true},{"id":12,"type":2,"freq":10000,"q":0.71,"gain":0,"enabled":true},{"id":13,"type":4,"freq":250,"q":0.71,"gain":0,"enabled":true},{"id":14,"type":3,"freq":2500,"q":0.71,"gain":0,"enabled":true}]},{"name":"Pop","preamp":-7.2,"bands":[{"id":0,"type":0,"freq":68,"q":0.95,"gain":3.3,"enabled":true},{"id":1,"type":0,"freq":120,"q":1.1,"gain":1.6,"enabled":true},{"id":2,"type":0,"freq":320,"q":1.35,"gain":-2,"enabled":true},{"id":3,"type":0,"freq":720,"q":1.5,"gain":-0.8,"enabled":true},{"id":4,"type":0,"freq":1850,"q":1.7,"gain":2,"enabled":true},{"id":5,"type":0,"freq":4200,"q":2.1,"gain":1.3,"enabled":true},{"id":6,"type":0,"freq":7400,"q":2.0,"gain":-2,"enabled":true},{"id":7,"type":0,"freq":11000,"q":1.7,"gain":1.2,"enabled":true},{"id":8,"type":1,"freq":95,"q":0.68,"gain":2.2,"enabled":true},{"id":9,"type":2,"freq":14000,"q":0.7,"gain":1.8,"enabled":true},{"id":10,"type":1,"freq":100,"q":0.71,"gain":0,"enabled":true},{"id":11,"type":0,"freq":1000,"q":0.71,"gain":0,"enabled":true},{"id":12,"type":2,"freq":10000,"q":0.71,"gain":0,"enabled":true},{"id":13,"type":4,"freq":250,"q":0.71,"gain":0,"enabled":true},{"id":14,"type":3,"freq":2500,"q":0.71,"gain":0,"enabled":true}]},{"name":"Rock","preamp":-7.2,"bands":[{"id":0,"type":0,"freq":70,"q":0.92,"gain":3.6,"enabled":true},{"id":1,"type":0,"freq":155,"q":1.1,"gain":-0.4,"enabled":true},{"id":2,"type":0,"freq":360,"q":1.35,"gain":-1.6,"enabled":true},{"id":3,"type":0,"freq":1250,"q":1.35,"gain":1.5,"enabled":true},{"id":4,"type":0,"freq":2700,"q":1.9,"gain":-0.2,"enabled":true},{"id":5,"type":0,"freq":4200,"q":2.0,"gain":1.4,"enabled":true},{"id":6,"type":0,"freq":7200,"q":2.0,"gain":-2,"enabled":true},{"id":7,"type":0,"freq":9800,"q":1.7,"gain":0.8,"enabled":true},{"id":8,"type":1,"freq":105,"q":0.7,"gain":2.2,"enabled":true},{"id":9,"type":2,"freq":13000,"q":0.7,"gain":1.4,"enabled":true},{"id":10,"type":1,"freq":100,"q":0.71,"gain":0,"enabled":true},{"id":11,"type":0,"freq":1000,"q":0.71,"gain":0,"enabled":true},{"id":12,"type":2,"freq":10000,"q":0.71,"gain":0,"enabled":true},{"id":13,"type":4,"freq":250,"q":0.71,"gain":0,"enabled":true},{"id":14,"type":3,"freq":2500,"q":0.71,"gain":0,"enabled":true}]},{"name":"R&B & Soul","preamp":-7.6,"bands":[{"id":0,"type":0,"freq":64,"q":0.88,"gain":3.5,"enabled":true},{"id":1,"type":0,"freq":105,"q":1.0,"gain":1.8,"enabled":true},{"id":2,"type":0,"freq":270,"q":1.3,"gain":-1.8,"enabled":true},{"id":3,"type":0,"freq":620,"q":1.5,"gain":-0.8,"enabled":true},{"id":4,"type":0,"freq":1550,"q":1.5,"gain":1.2,"enabled":true},{"id":5,"type":0,"freq":3100,"q":1.9,"gain":-0.5,"enabled":true},{"id":6,"type":0,"freq":5200,"q":1.9,"gain":0.5,"enabled":true},{"id":7,"type":0,"freq":8200,"q":1.8,"gain":-1.8,"enabled":true},{"id":8,"type":1,"freq":95,"q":0.68,"gain":2.2,"enabled":true},{"id":9,"type":2,"freq":12500,"q":0.7,"gain":1.2,"enabled":true},{"id":10,"type":1,"freq":100,"q":0.71,"gain":0,"enabled":true},{"id":11,"type":0,"freq":1000,"q":0.71,"gain":0,"enabled":true},{"id":12,"type":2,"freq":10000,"q":0.71,"gain":0,"enabled":true},{"id":13,"type":4,"freq":250,"q":0.71,"gain":0,"enabled":true},{"id":14,"type":3,"freq":2500,"q":0.71,"gain":0,"enabled":true}]},{"name":"Classical","preamp":-5.0,"bands":[{"id":0,"type":0,"freq":64,"q":0.85,"gain":1.6,"enabled":true},{"id":1,"type":0,"freq":115,"q":0.9,"gain":1.2,"enabled":true},{"id":2,"type":0,"freq":270,"q":1.3,"gain":-1,"enabled":true},{"id":3,"type":0,"freq":560,"q":1.4,"gain":-0.3,"enabled":true},{"id":4,"type":0,"freq":1300,"q":1.5,"gain":0.5,"enabled":true},{"id":5,"type":0,"freq":3200,"q":1.9,"gain":-0.6,"enabled":true},{"id":6,"type":0,"freq":5400,"q":1.8,"gain":0.6,"enabled":true},{"id":7,"type":0,"freq":8000,"q":1.7,"gain":-1.2,"enabled":true},{"id":8,"type":1,"freq":95,"q":0.68,"gain":1,"enabled":true},{"id":9,"type":2,"freq":14000,"q":0.7,"gain":1.5,"enabled":true},{"id":10,"type":1,"freq":100,"q":0.71,"gain":0,"enabled":true},{"id":11,"type":0,"freq":1000,"q":0.71,"gain":0,"enabled":true},{"id":12,"type":2,"freq":10000,"q":0.71,"gain":0,"enabled":true},{"id":13,"type":4,"freq":250,"q":0.71,"gain":0,"enabled":true},{"id":14,"type":3,"freq":2500,"q":0.71,"gain":0,"enabled":true}]},{"name":"Country & Folk","preamp":-6.2,"bands":[{"id":0,"type":0,"freq":68,"q":0.88,"gain":2.5,"enabled":true},{"id":1,"type":0,"freq":165,"q":1.05,"gain":-0.5,"enabled":true},{"id":2,"type":0,"freq":350,"q":1.35,"gain":-1.3,"enabled":true},{"id":3,"type":0,"freq":950,"q":1.5,"gain":0.8,"enabled":true},{"id":4,"type":0,"freq":1900,"q":1.7,"gain":1.1,"enabled":true},{"id":5,"type":0,"freq":4200,"q":2.0,"gain":1,"enabled":true},{"id":6,"type":0,"freq":7400,"q":1.9,"gain":-1.8,"enabled":true},{"id":7,"type":0,"freq":10000,"q":1.7,"gain":0.6,"enabled":true},{"id":8,"type":1,"freq":100,"q":0.68,"gain":1.6,"enabled":true},{"id":9,"type":2,"freq":13500,"q":0.7,"gain":1.4,"enabled":true},{"id":10,"type":1,"freq":100,"q":0.71,"gain":0,"enabled":true},{"id":11,"type":0,"freq":1000,"q":0.71,"gain":0,"enabled":true},{"id":12,"type":2,"freq":10000,"q":0.71,"gain":0,"enabled":true},{"id":13,"type":4,"freq":250,"q":0.71,"gain":0,"enabled":true},{"id":14,"type":3,"freq":2500,"q":0.71,"gain":0,"enabled":true}]},{"name":"Dance & EDM","preamp":-8.0,"bands":[{"id":0,"type":0,"freq":64,"q":0.9,"gain":3.6,"enabled":true},{"id":1,"type":0,"freq":98,"q":1.05,"gain":2,"enabled":true},{"id":2,"type":0,"freq":290,"q":1.35,"gain":-2.5,"enabled":true},{"id":3,"type":0,"freq":760,"q":1.5,"gain":-1.5,"enabled":true},{"id":4,"type":0,"freq":1800,"q":1.7,"gain":1.2,"enabled":true},{"id":5,"type":0,"freq":4600,"q":2.1,"gain":1.5,"enabled":true},{"id":6,"type":0,"freq":8200,"q":2.0,"gain":-1.8,"enabled":true},{"id":7,"type":0,"freq":12000,"q":1.7,"gain":1.2,"enabled":true},{"id":8,"type":1,"freq":90,"q":0.68,"gain":2.2,"enabled":true},{"id":9,"type":2,"freq":14500,"q":0.7,"gain":2,"enabled":true},{"id":10,"type":1,"freq":100,"q":0.71,"gain":0,"enabled":true},{"id":11,"type":0,"freq":1000,"q":0.71,"gain":0,"enabled":true},{"id":12,"type":2,"freq":10000,"q":0.71,"gain":0,"enabled":true},{"id":13,"type":4,"freq":250,"q":0.71,"gain":0,"enabled":true},{"id":14,"type":3,"freq":2500,"q":0.71,"gain":0,"enabled":true}]},{"name":"Vocal & Bolero","preamp":-6.5,"bands":[{"id":0,"type":0,"freq":65,"q":0.88,"gain":3,"enabled":true},{"id":1,"type":0,"freq":165,"q":1.1,"gain":-0.3,"enabled":true},{"id":2,"type":0,"freq":330,"q":1.3,"gain":-1.5,"enabled":true},{"id":3,"type":0,"freq":780,"q":1.4,"gain":0.4,"enabled":true},{"id":4,"type":0,"freq":1450,"q":1.3,"gain":1.4,"enabled":true},{"id":5,"type":0,"freq":2900,"q":1.9,"gain":-0.4,"enabled":true},{"id":6,"type":0,"freq":5000,"q":1.9,"gain":0.5,"enabled":true},{"id":7,"type":0,"freq":7000,"q":2.0,"gain":-1.8,"enabled":true},{"id":8,"type":1,"freq":105,"q":0.7,"gain":1.6,"enabled":true},{"id":9,"type":2,"freq":13000,"q":0.7,"gain":1.2,"enabled":true},{"id":10,"type":1,"freq":100,"q":0.71,"gain":0,"enabled":true},{"id":11,"type":0,"freq":1000,"q":0.71,"gain":0,"enabled":true},{"id":12,"type":2,"freq":10000,"q":0.71,"gain":0,"enabled":true},{"id":13,"type":4,"freq":250,"q":0.71,"gain":0,"enabled":true},{"id":14,"type":3,"freq":2500,"q":0.71,"gain":0,"enabled":true}]}];
+        const DEFAULT_GENRE_PROFILES = [{"name":"Default","preamp":-10.0,"bands":[{"id":0,"type":0,"freq":68,"q":0.9,"gain":4.5,"enabled":true},{"id":1,"type":0,"freq":112,"q":0.95,"gain":3.2,"enabled":true},{"id":2,"type":0,"freq":260,"q":1.3,"gain":-1.2,"enabled":true},{"id":3,"type":2,"freq":520,"q":0.68,"gain":-4.3,"enabled":true},{"id":4,"type":0,"freq":1500,"q":1.4,"gain":-0.4,"enabled":true},{"id":5,"type":0,"freq":3200,"q":1.6,"gain":-1.6,"enabled":true},{"id":6,"type":0,"freq":5600,"q":1.8,"gain":-0.5,"enabled":true},{"id":7,"type":0,"freq":8400,"q":1.7,"gain":-1.4,"enabled":true},{"id":8,"type":0,"freq":86,"q":0.85,"gain":1.6,"enabled":true},{"id":9,"type":2,"freq":13000,"q":0.7,"gain":0.8,"enabled":true},{"id":10,"type":1,"freq":100,"q":0.71,"gain":0,"enabled":true},{"id":11,"type":0,"freq":1000,"q":0.71,"gain":0,"enabled":true},{"id":12,"type":2,"freq":10000,"q":0.71,"gain":0,"enabled":true},{"id":13,"type":4,"freq":250,"q":0.71,"gain":0,"enabled":true},{"id":14,"type":3,"freq":2500,"q":0.71,"gain":0,"enabled":true}]},{"name":"Acoustic","preamp":-8.0,"bands":[{"id":0,"type":0,"freq":68,"q":0.9,"gain":3.4,"enabled":true},{"id":1,"type":0,"freq":120,"q":0.95,"gain":2.4,"enabled":true},{"id":2,"type":0,"freq":300,"q":1.35,"gain":-1.4,"enabled":true},{"id":3,"type":2,"freq":550,"q":0.68,"gain":-3.5,"enabled":true},{"id":4,"type":0,"freq":1200,"q":1.4,"gain":0.4,"enabled":true},{"id":5,"type":0,"freq":3300,"q":1.7,"gain":-1.4,"enabled":true},{"id":6,"type":0,"freq":6000,"q":1.8,"gain":0,"enabled":true},{"id":7,"type":0,"freq":8800,"q":1.7,"gain":-1.5,"enabled":true},{"id":8,"type":0,"freq":88,"q":0.85,"gain":1.2,"enabled":true},{"id":9,"type":2,"freq":13000,"q":0.7,"gain":0.8,"enabled":true},{"id":10,"type":1,"freq":100,"q":0.71,"gain":0,"enabled":true},{"id":11,"type":0,"freq":1000,"q":0.71,"gain":0,"enabled":true},{"id":12,"type":2,"freq":10000,"q":0.71,"gain":0,"enabled":true},{"id":13,"type":4,"freq":250,"q":0.71,"gain":0,"enabled":true},{"id":14,"type":3,"freq":2500,"q":0.71,"gain":0,"enabled":true}]},{"name":"Jazz & Blues","preamp":-9.0,"bands":[{"id":0,"type":0,"freq":65,"q":0.88,"gain":4,"enabled":true},{"id":1,"type":0,"freq":115,"q":0.95,"gain":2.8,"enabled":true},{"id":2,"type":0,"freq":270,"q":1.3,"gain":-1.3,"enabled":true},{"id":3,"type":2,"freq":520,"q":0.68,"gain":-3.8,"enabled":true},{"id":4,"type":0,"freq":980,"q":1.4,"gain":0.5,"enabled":true},{"id":5,"type":0,"freq":3100,"q":1.65,"gain":-1.6,"enabled":true},{"id":6,"type":0,"freq":5500,"q":1.8,"gain":-0.4,"enabled":true},{"id":7,"type":0,"freq":8600,"q":1.7,"gain":-1.6,"enabled":true},{"id":8,"type":0,"freq":85,"q":0.85,"gain":1.4,"enabled":true},{"id":9,"type":2,"freq":12500,"q":0.7,"gain":0.6,"enabled":true},{"id":10,"type":1,"freq":100,"q":0.71,"gain":0,"enabled":true},{"id":11,"type":0,"freq":1000,"q":0.71,"gain":0,"enabled":true},{"id":12,"type":2,"freq":10000,"q":0.71,"gain":0,"enabled":true},{"id":13,"type":4,"freq":250,"q":0.71,"gain":0,"enabled":true},{"id":14,"type":3,"freq":2500,"q":0.71,"gain":0,"enabled":true}]},{"name":"Pop","preamp":-9.6,"bands":[{"id":0,"type":0,"freq":68,"q":0.92,"gain":4.2,"enabled":true},{"id":1,"type":0,"freq":116,"q":1.0,"gain":3,"enabled":true},{"id":2,"type":0,"freq":290,"q":1.35,"gain":-1.6,"enabled":true},{"id":3,"type":2,"freq":520,"q":0.68,"gain":-3.8,"enabled":true},{"id":4,"type":0,"freq":1750,"q":1.5,"gain":0.4,"enabled":true},{"id":5,"type":0,"freq":3600,"q":1.7,"gain":-1.3,"enabled":true},{"id":6,"type":0,"freq":7400,"q":1.9,"gain":-1.8,"enabled":true},{"id":7,"type":0,"freq":11000,"q":1.7,"gain":0.5,"enabled":true},{"id":8,"type":0,"freq":88,"q":0.85,"gain":1.4,"enabled":true},{"id":9,"type":2,"freq":14000,"q":0.7,"gain":0.9,"enabled":true},{"id":10,"type":1,"freq":100,"q":0.71,"gain":0,"enabled":true},{"id":11,"type":0,"freq":1000,"q":0.71,"gain":0,"enabled":true},{"id":12,"type":2,"freq":10000,"q":0.71,"gain":0,"enabled":true},{"id":13,"type":4,"freq":250,"q":0.71,"gain":0,"enabled":true},{"id":14,"type":3,"freq":2500,"q":0.71,"gain":0,"enabled":true}]},{"name":"Rock","preamp":-9.5,"bands":[{"id":0,"type":0,"freq":70,"q":0.92,"gain":4.2,"enabled":true},{"id":1,"type":0,"freq":122,"q":1.0,"gain":2.8,"enabled":true},{"id":2,"type":0,"freq":320,"q":1.35,"gain":-1.5,"enabled":true},{"id":3,"type":2,"freq":560,"q":0.68,"gain":-3.4,"enabled":true},{"id":4,"type":0,"freq":1300,"q":1.35,"gain":0.8,"enabled":true},{"id":5,"type":0,"freq":3200,"q":1.7,"gain":-1.4,"enabled":true},{"id":6,"type":0,"freq":7200,"q":1.9,"gain":-1.8,"enabled":true},{"id":7,"type":0,"freq":9800,"q":1.7,"gain":0.4,"enabled":true},{"id":8,"type":0,"freq":90,"q":0.85,"gain":1.4,"enabled":true},{"id":9,"type":2,"freq":13000,"q":0.7,"gain":0.7,"enabled":true},{"id":10,"type":1,"freq":100,"q":0.71,"gain":0,"enabled":true},{"id":11,"type":0,"freq":1000,"q":0.71,"gain":0,"enabled":true},{"id":12,"type":2,"freq":10000,"q":0.71,"gain":0,"enabled":true},{"id":13,"type":4,"freq":250,"q":0.71,"gain":0,"enabled":true},{"id":14,"type":3,"freq":2500,"q":0.71,"gain":0,"enabled":true}]},{"name":"R&B & Soul","preamp":-10.2,"bands":[{"id":0,"type":0,"freq":65,"q":0.9,"gain":4.4,"enabled":true},{"id":1,"type":0,"freq":108,"q":0.95,"gain":3.2,"enabled":true},{"id":2,"type":0,"freq":255,"q":1.3,"gain":-1.5,"enabled":true},{"id":3,"type":2,"freq":500,"q":0.68,"gain":-4.2,"enabled":true},{"id":4,"type":0,"freq":1450,"q":1.45,"gain":0.2,"enabled":true},{"id":5,"type":0,"freq":3100,"q":1.7,"gain":-1.7,"enabled":true},{"id":6,"type":0,"freq":5200,"q":1.8,"gain":-0.8,"enabled":true},{"id":7,"type":0,"freq":8200,"q":1.8,"gain":-1.8,"enabled":true},{"id":8,"type":0,"freq":84,"q":0.85,"gain":1.8,"enabled":true},{"id":9,"type":2,"freq":12500,"q":0.7,"gain":0.5,"enabled":true},{"id":10,"type":1,"freq":100,"q":0.71,"gain":0,"enabled":true},{"id":11,"type":0,"freq":1000,"q":0.71,"gain":0,"enabled":true},{"id":12,"type":2,"freq":10000,"q":0.71,"gain":0,"enabled":true},{"id":13,"type":4,"freq":250,"q":0.71,"gain":0,"enabled":true},{"id":14,"type":3,"freq":2500,"q":0.71,"gain":0,"enabled":true}]},{"name":"Classical","preamp":-7.2,"bands":[{"id":0,"type":0,"freq":65,"q":0.88,"gain":2.8,"enabled":true},{"id":1,"type":0,"freq":118,"q":0.92,"gain":2.2,"enabled":true},{"id":2,"type":0,"freq":270,"q":1.3,"gain":-1,"enabled":true},{"id":3,"type":2,"freq":560,"q":0.68,"gain":-3,"enabled":true},{"id":4,"type":0,"freq":1250,"q":1.4,"gain":0.2,"enabled":true},{"id":5,"type":0,"freq":3200,"q":1.7,"gain":-1.2,"enabled":true},{"id":6,"type":0,"freq":5500,"q":1.8,"gain":0,"enabled":true},{"id":7,"type":0,"freq":8000,"q":1.7,"gain":-1.2,"enabled":true},{"id":8,"type":0,"freq":86,"q":0.85,"gain":1,"enabled":true},{"id":9,"type":2,"freq":14000,"q":0.7,"gain":0.7,"enabled":true},{"id":10,"type":1,"freq":100,"q":0.71,"gain":0,"enabled":true},{"id":11,"type":0,"freq":1000,"q":0.71,"gain":0,"enabled":true},{"id":12,"type":2,"freq":10000,"q":0.71,"gain":0,"enabled":true},{"id":13,"type":4,"freq":250,"q":0.71,"gain":0,"enabled":true},{"id":14,"type":3,"freq":2500,"q":0.71,"gain":0,"enabled":true}]},{"name":"Country & Folk","preamp":-8.2,"bands":[{"id":0,"type":0,"freq":68,"q":0.9,"gain":3.4,"enabled":true},{"id":1,"type":0,"freq":122,"q":0.95,"gain":2.4,"enabled":true},{"id":2,"type":0,"freq":310,"q":1.35,"gain":-1.3,"enabled":true},{"id":3,"type":2,"freq":550,"q":0.68,"gain":-3.4,"enabled":true},{"id":4,"type":0,"freq":1050,"q":1.4,"gain":0.6,"enabled":true},{"id":5,"type":0,"freq":3500,"q":1.7,"gain":-1.2,"enabled":true},{"id":6,"type":0,"freq":7400,"q":1.9,"gain":-1.8,"enabled":true},{"id":7,"type":0,"freq":10000,"q":1.7,"gain":0.3,"enabled":true},{"id":8,"type":0,"freq":88,"q":0.85,"gain":1.2,"enabled":true},{"id":9,"type":2,"freq":13500,"q":0.7,"gain":0.6,"enabled":true},{"id":10,"type":1,"freq":100,"q":0.71,"gain":0,"enabled":true},{"id":11,"type":0,"freq":1000,"q":0.71,"gain":0,"enabled":true},{"id":12,"type":2,"freq":10000,"q":0.71,"gain":0,"enabled":true},{"id":13,"type":4,"freq":250,"q":0.71,"gain":0,"enabled":true},{"id":14,"type":3,"freq":2500,"q":0.71,"gain":0,"enabled":true}]},{"name":"Dance & EDM","preamp":-10.4,"bands":[{"id":0,"type":0,"freq":66,"q":0.92,"gain":4.6,"enabled":true},{"id":1,"type":0,"freq":106,"q":1.0,"gain":3.4,"enabled":true},{"id":2,"type":0,"freq":275,"q":1.35,"gain":-1.8,"enabled":true},{"id":3,"type":2,"freq":500,"q":0.68,"gain":-4,"enabled":true},{"id":4,"type":0,"freq":1700,"q":1.5,"gain":0,"enabled":true},{"id":5,"type":0,"freq":3800,"q":1.7,"gain":-1.4,"enabled":true},{"id":6,"type":0,"freq":8200,"q":1.9,"gain":-1.8,"enabled":true},{"id":7,"type":0,"freq":12000,"q":1.7,"gain":0.6,"enabled":true},{"id":8,"type":0,"freq":84,"q":0.85,"gain":1.6,"enabled":true},{"id":9,"type":2,"freq":14500,"q":0.7,"gain":0.9,"enabled":true},{"id":10,"type":1,"freq":100,"q":0.71,"gain":0,"enabled":true},{"id":11,"type":0,"freq":1000,"q":0.71,"gain":0,"enabled":true},{"id":12,"type":2,"freq":10000,"q":0.71,"gain":0,"enabled":true},{"id":13,"type":4,"freq":250,"q":0.71,"gain":0,"enabled":true},{"id":14,"type":3,"freq":2500,"q":0.71,"gain":0,"enabled":true}]},{"name":"Vocal & Bolero","preamp":-9.0,"bands":[{"id":0,"type":0,"freq":66,"q":0.9,"gain":3.8,"enabled":true},{"id":1,"type":0,"freq":118,"q":0.95,"gain":2.6,"enabled":true},{"id":2,"type":0,"freq":300,"q":1.3,"gain":-1.4,"enabled":true},{"id":3,"type":2,"freq":510,"q":0.68,"gain":-4,"enabled":true},{"id":4,"type":0,"freq":1250,"q":1.3,"gain":0.8,"enabled":true},{"id":5,"type":0,"freq":2900,"q":1.65,"gain":-1.5,"enabled":true},{"id":6,"type":0,"freq":5000,"q":1.8,"gain":-0.4,"enabled":true},{"id":7,"type":0,"freq":7000,"q":1.9,"gain":-1.8,"enabled":true},{"id":8,"type":0,"freq":86,"q":0.85,"gain":1.4,"enabled":true},{"id":9,"type":2,"freq":13000,"q":0.7,"gain":0.5,"enabled":true},{"id":10,"type":1,"freq":100,"q":0.71,"gain":0,"enabled":true},{"id":11,"type":0,"freq":1000,"q":0.71,"gain":0,"enabled":true},{"id":12,"type":2,"freq":10000,"q":0.71,"gain":0,"enabled":true},{"id":13,"type":4,"freq":250,"q":0.71,"gain":0,"enabled":true},{"id":14,"type":3,"freq":2500,"q":0.71,"gain":0,"enabled":true}]}];
 
         let profiles = JSON.parse(JSON.stringify(DEFAULT_GENRE_PROFILES));
 
@@ -4017,7 +4017,7 @@
                 xmax: 3.5,
                 att: 10.0,
                 dec: 120.0,
-                fc: 50.0
+                fc: 58.0
             };
             window.thermalProfilesCache[i] = {
                 en: 1,
@@ -4027,7 +4027,7 @@
             };
             window.aglProfilesCache[i] = {
                 en: 1,
-                thr: -1.0,
+                thr: -1.5,
                 att: 0.2,
                 rel: 0.001,
                 alpha: 0.55
@@ -8971,7 +8971,7 @@
     }
 
     // 1. Device Control & SRC State
-    deviceCtrlState = { master_vol: 0.0, again: 0, fsw: 1, hiz: 1, gang: 1, mux: 1, tc_ms: 100 };
+    deviceCtrlState = { master_vol: 0.0, again: 5, fsw: 1, hiz: 1, gang: 1, mux: 1, tc_ms: 100 };
     let preMuteVol = 0.0;
 
     function syncDeviceCtrlUi() {
