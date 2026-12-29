@@ -108,16 +108,20 @@
   <div class="pane" id="p-net">
     <div class="g2">
       <section class="card">
-        <div class="card-h"><span class="card-t">WiFi nội bộ (AP) &amp; Bluetooth</span></div>
+        <div class="card-h"><span class="card-t">WiFi nội bộ (AP) &amp; Bluetooth</span><span class="badge" id="netIpBadge">--</span></div>
         <div class="fg2">
-          <div class="fld"><label>Tên AP</label><input type="text" id="wifi0" placeholder="MagicBox_AP"></div>
-          <div class="fld"><label>Mật khẩu AP</label><input type="text" id="wifi1" placeholder="12345678"></div>
+          <div class="fld"><label for="wifi0">Tên AP (Host mDNS)</label><input type="text" id="wifi0" name="ap_ssid" maxlength="32" autocorrect="off" autocapitalize="none" spellcheck="false" aria-describedby="hostHint" placeholder="MagicBox_AP"></div>
+          <div class="fld"><label for="wifi1">Mật khẩu AP</label><input type="text" id="wifi1" name="ap_pass" minlength="8" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="12345678"></div>
         </div>
-        <button class="btn pri" style="width:100%" id="save-ap">Lưu WiFi AP</button>
-        <div class="fld"><label>Tên loa Bluetooth</label><input type="text" id="bluetooth" placeholder="MagicBox"></div>
+        <div id="hostHint" aria-live="polite" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:7px 10px;border-radius:9px;background:var(--c2);border:1px solid var(--bdr);font-size:12px">
+          <span style="color:var(--mut)">Truy cập: <a id="apHostUrl" href="http://magicbox.local/" style="color:var(--acc);font-weight:700;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;text-decoration:none">http://magicbox.local</a></span>
+          <span id="apIpInfo" style="color:var(--tit);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;font-variant-numeric:tabular-nums">IP: --</span>
+        </div>
+        <button type="button" class="btn pri" style="width:100%" id="save-ap">Lưu WiFi AP</button>
+        <div class="fld"><label for="bluetooth">Tên loa Bluetooth</label><input type="text" id="bluetooth" name="bt_name" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="MagicBox"></div>
         <div class="fg2">
-          <button class="btn pri" id="save-blue">Lưu tên BT</button>
-          <button class="btn" id="btnBtMode" onclick="toggleBtMode()">Đổi chế độ</button>
+          <button type="button" class="btn pri" id="save-blue">Lưu tên BT</button>
+          <button type="button" class="btn" id="btnBtMode" onclick="toggleBtMode()">Đổi chế độ</button>
         </div>
       </section>
       <section class="card">
@@ -190,6 +194,16 @@ function ask(msg,onOk){
   const b2=document.createElement('button');b2.className='btn err';b2.textContent='Đồng ý';b2.onclick=()=>{$('modal').style.display='none';onOk();};
   f.appendChild(b1);f.appendChild(b2);$('modal').style.display='flex';
 }
+function mkHost(s){return (s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[đĐ]/g,'d').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,63)||'magicbox';}
+function updHostPreview(hostOverride,fwObj){
+  const h=(hostOverride&&String(hostOverride).trim())?String(hostOverride).trim():mkHost($('wifi0').value);
+  const url='http://'+h+'.local';
+  const a=$('apHostUrl');if(a){a.textContent=url;a.href=url+'/';}
+  const f=fwObj||(sysData&&sysData.fw)||{};
+  const ipStr=f.wifi?(f.ip||'--'):(f.ap_ip||'1.2.3.4');
+  if($('apIpInfo'))$('apIpInfo').textContent=(f.wifi?'IP: ':'AP: ')+ipStr;
+  if($('netIpBadge'))$('netIpBadge').textContent=h+'.local';
+}
 let sysRetries=0,sysTimer=0,wsTimer=0,closingPage=false;
 async function loadSys(){
   clearTimeout(sysTimer);
@@ -215,7 +229,7 @@ async function loadSys(){
       if(dp.temp_cal!==undefined){$('sTempCal').value=dp.temp_cal;$('vTemp').textContent=(dp.temp_cal-20)+'°';}
       if(dp.h!==undefined){$('tgio').value=dp.h;$('tphut').value=dp.min;$('tngay').value=dp.d;$('tthang').value=dp.m;$('tnam').value=dp.y;$('f24').value=dp.fmt_24h;$('online').value=dp.online_time;$('tzone').value=dp.tz;$('tgio0').value=dp.on_h;$('tphut0').value=dp.on_m;$('tgio1').value=dp.off_h;$('tphut1').value=dp.off_m;}
     });
-    safe('ids',()=>{const f0=d.fw||{};if(f0.ap_ssid)$('wifi0').value=f0.ap_ssid;if(f0.bt_name)$('bluetooth').value=f0.bt_name;});
+    safe('ids',()=>{const f0=d.fw||{};if(f0.ap_ssid)$('wifi0').value=f0.ap_ssid;if(f0.bt_name)$('bluetooth').value=f0.bt_name;updHostPreview(f0.host,f0);});
     safe('bg',()=>{
       const tot=Math.max(1,(d.bg&&d.bg.total)||1);$('bgTot').textContent=tot+' ảnh';
       $('bgGrid').innerHTML=BG_KEYS.map(([k,lbl])=>{const cur=(d.bg&&d.bg[k]!==undefined)?d.bg[k]:0;let o='';for(let i=0;i<tot;i++)o+=`<option value="${i}"${i===cur?' selected':''}>Ảnh #${i}</option>`;return `<div class="fld"><label>${lbl}</label><select onchange="patchSys({bg_key:'${k}',bg_val:+this.value})">${o}</select></div>`;}).join('');
@@ -240,7 +254,7 @@ async function loadSys(){
         ['PSRAM trống',Math.round((f.psram_free||0)/1024)+' KB'],
         ['LittleFS',`${Math.round((f.lfs_used||0)/1024)}/${Math.round((f.lfs_total||0)/1024)} KB`],
         ['NandFlash trống',(Number(f.nand_free||0)/1048576).toFixed(1)+' MB'],
-        ['WiFi / RSSI',f.wifi?`${f.ip||'--'} (${f.rssi||0}dBm)`:(f.ap_ip||'--')],
+        ['WiFi / Host',f.wifi?`${f.ip||'--'} (${f.host||'magicbox'}.local)`:`${f.ap_ip||'1.2.3.4'} (${f.host||'magicbox'}.local)`],
         ['Firmware',f.build||'--']
       ].map(([k,v])=>`<div class="hwbox"><span style="color:var(--mut)">${k}</span><b>${v}</b></div>`).join('');
     });
@@ -289,12 +303,13 @@ function initWs(){
       document.querySelectorAll('.buttondel').forEach(b=>b.onclick=()=>ask('Xóa mạng WiFi này?',()=>websocket.send('#DEW@'+b.value)));
       $('module').innerHTML=scans.length?scans.map((s,i)=>`<option value="${s}"${i===0?' selected':''}>${s}</option>`).join(''):'<option value="">Không tìm thấy</option>';
       if(scans.length)websocket.send('#WWN$'+scans[0]);
+      updHostPreview(null,sysData&&sysData.fw);
     }
   };
 }
 function bindWs(){
   const s=v=>{if(websocket&&websocket.readyState===1)websocket.send(v);};
-  $('wifi0').oninput=e=>s('#Wi0$'+e.target.value);$('wifi1').oninput=e=>s('#Wi1$'+e.target.value);
+  $('wifi0').oninput=e=>{s('#Wi0$'+e.target.value);updHostPreview(null,sysData&&sysData.fw);};$('wifi1').oninput=e=>s('#Wi1$'+e.target.value);
   $('bluetooth').oninput=e=>s('#Blu$'+e.target.value);$('datapath').oninput=e=>s('#Path$'+e.target.value.trim());
   $('online').onchange=e=>s('#ONL$'+parseInt(e.target.value));$('tzone').onchange=e=>s('#TZO$'+parseInt(e.target.value));
   $('tgio').onchange=e=>s('#TT0$'+parseInt(e.target.value));$('tphut').onchange=e=>s('#TT1$'+parseInt(e.target.value));
