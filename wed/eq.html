@@ -44,17 +44,21 @@ style="width:28px;height:28px;border:3px solid rgba(255,255,255,.15);border-top-
 <span>Acoustic Profiles</span>
 </h2>
 </div>
-<div class="profile-tabs-grid">
-<button class="tab-btn active" data-index="0">Default</button>
-<button class="tab-btn" data-index="1">Acoustic</button>
-<button class="tab-btn" data-index="2">Jazz &amp; Blues</button>
-<button class="tab-btn" data-index="3">Pop</button>
-<button class="tab-btn" data-index="4">Rock</button>
-<button class="tab-btn" data-index="5">R&amp;B &amp; Soul</button>
-<button class="tab-btn" data-index="6">Classical</button>
-<button class="tab-btn" data-index="7">Country &amp; Folk</button>
-<button class="tab-btn" data-index="8">Dance &amp; EDM</button>
-<button class="tab-btn" data-index="9">Vocal &amp; Bolero</button>
+<div class="profile-tabs-grid" style="grid-template-columns:repeat(auto-fit,minmax(108px,1fr));">
+<button class="tab-btn active" data-index="0" title="Chuẩn sau đo — chưa tăng giảm thể loại, SmartBass tắt">Default</button>
+<button class="tab-btn" data-index="1" title="Loa mộc nguyên bản — 0 dB PEQ/Trim, giữ XO & Subsonic bảo vệ">Raw Null</button>
+<button class="tab-btn" data-index="2" title="Mộc thoáng guitar, trầm gọn gàng, treble sáng sạch">Acoustic</button>
+<button class="tab-btn" data-index="3" title="Ấm dày kiểu đèn, contrabass sâu, treble dịu êm">Jazz &amp; Blues</button>
+<button class="tab-btn" data-index="4" title="Cân bằng V-shape nhẹ, bass nảy gọn, vocal sáng rõ">Pop</button>
+<button class="tab-btn" data-index="5" title="Trống đá chắc, guitar mid-bite rõ, bớt rít chói">Rock</button>
+<button class="tab-btn" data-index="6" title="Sub-bass tròn sâu, giọng hát mượt tối sang trọng">R&amp;B &amp; Soul</button>
+<button class="tab-btn" data-index="7" title="Động học rộng, trung tính sạch, âm trường thoáng">Classical</button>
+<button class="tab-btn" data-index="8" title="Rõ tiếng dây & mộc, trung âm sáng tách bạch">Country</button>
+<button class="tab-btn" data-index="9" title="Club sub sâu mạnh, giảm đục mid, treble leng keng">Dance &amp; EDM</button>
+<button class="tab-btn" data-index="10" title="Giọng ca ngọt dày gần tai, giảm gắt s/x chống chói">Vocal &amp; Bolero</button>
+<button class="tab-btn" data-index="11" title="Nghe đêm dịu tai chống đau đầu, nền bass ấm vừa">Warm Night</button>
+<button class="tab-btn" data-index="12" title="Êm mượt kiểu đĩa than/cassette, cuộn nhẹ treble cao">Lo-Fi Chill</button>
+<button class="tab-btn" data-index="13" title="Phim & TV — đối thoại nổi rõ, sub rền lực sâu">Cinema</button>
 </div>
 </div>
 <div class="eq-top">
@@ -232,7 +236,7 @@ style="width:28px;height:28px;border:3px solid rgba(255,255,255,.15);border-top-
 <div id="phaseDelayGrid" style="display: grid; grid-template-columns: 1fr; gap: 8px;">
 <div>
 <div class="control-header"><span id="lblPhaseTrebleTitle" class="control-title">Trễ Tweeter:</span><span id="lblPhaseTreble" class="control-val">55 µs (1.9cm)</span></div>
-<input type="range" id="sliderPhaseTreble" class="smart-slider" min="0" max="150" step="1" value="55" oninput="onPhaseSliderInput('treble')" onchange="onPhaseSliderChange()">
+<input type="range" id="sliderPhaseTreble" class="smart-slider" min="0" max="250" step="1" value="95" oninput="onPhaseSliderInput('treble')" onchange="onPhaseSliderChange()">
 </div>
 <div id="groupPhaseMid" style="display: none;">
 <div class="control-header"><span id="lblPhaseMidTitle" class="control-title">Trễ Mid/Bass:</span><span id="lblPhaseMid" class="control-val">0 µs (0.0cm)</span></div>
@@ -983,12 +987,95 @@ Stereo Soundstage 3D
 <span id="calStatePill" class="status-pill">Sẵn sàng</span>
 </div>
 <div class="card-inner-box" style="gap:10px;">
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:8px;align-items:end;">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:8px;align-items:end;padding-bottom:8px;border-bottom:1px solid var(--bdr);">
 <div class="fld">
-<label for="selWizardMic">Vị trí Micro đo</label>
+<label for="selCalSource">Chế độ Micro cân chỉnh</label>
+<select id="selCalSource" class="app-select" onchange="updateCalSourceUI()">
+<option value="hybrid" selected>Hỗn hợp 2-Mic (ESP32 + Điện thoại/USB)</option>
+<option value="phone">Chỉ Mic Điện thoại / USB rời</option>
+<option value="esp">Chỉ 1 Mic nội bộ ESP32</option>
+</select>
+</div>
+<div class="fld" id="fldExtMethod">
+<label for="selExtMethod">Kiểu thu Mic 2 (Ngoài)</label>
+<select id="selExtMethod" class="app-select" onchange="updateCalSourceUI()">
+<option value="mmm" selected>MMM · Pink Noise lia tay (15 s)</option>
+<option value="multi">Multi-Point · Đo 1–5 điểm tĩnh</option>
+<option value="ess">Synced ESS · Chirp + Sweep (6 s)</option>
+</select>
+</div>
+<div class="fld" id="fldExtMicType">
+<label for="selExtMicType">Loại Mic 2</label>
+<select id="selExtMicType" class="app-select" onchange="updateCalSourceUI()">
+<option value="phone" selected>Mic điện thoại (150Hz–8kHz)</option>
+<option value="laptop">Mic laptop (200Hz–7kHz)</option>
+<option value="usb">Mic đo USB-C / Có file .cal</option>
+</select>
+</div>
+<div class="fld" id="fldExtTarget">
+<label for="selExtTarget">Mục tiêu tai nghe (Mic 2)</label>
+<select id="selExtTarget" class="app-select">
+<option value="ref" selected>Cân bằng ấm tự nhiên (Harman nhẹ)</option>
+<option value="flat">Tham chiếu phẳng (Studio)</option>
+<option value="vocal">Rõ Vocal &amp; Bolero</option>
+<option value="warm">Bass sâu nghe nhỏ / Đêm</option>
+</select>
+</div>
+<div class="fld" id="fldHybridDepth">
+<label for="selHybridDepth">Độ sâu quét Hybrid</label>
+<select id="selHybridDepth" class="app-select">
+<option value="full" selected>Đầy đủ · 11 phép (+Compression) + Hậu kiểm</option>
+<option value="fast">Nhanh · 5 phép + Hậu kiểm</option>
+</select>
+</div>
+</div>
+<div id="dualMicPanel" style="display:flex;flex-direction:column;gap:8px;padding:8px 10px;background:rgba(16,185,129,.05);border:1px solid rgba(16,185,129,.22);border-radius:10px;">
+<div id="extMicWarn" style="display:none;font-size:11px;line-height:1.45;padding:7px 9px;border-radius:8px;background:rgba(245,158,11,.10);border:1px solid rgba(245,158,11,.35);color:#fde68a;">
+<b>⚠️ Trình duyệt chặn mic trực tiếp trên HTTP thường.</b> Để dùng mic Android Chrome (1 lần duy nhất): mở <code>chrome://flags/#unsafely-treat-insecure-origin-as-secure</code> &rarr; dán <code id="extOriginLbl">http://magicbox-6239.local</code> &rarr; <b>Enabled</b> &rarr; <b>Relaunch</b>. Hoặc dùng nút <b>Import .wav/.csv</b> ngay bên dưới.
+<div style="margin-top:5px;display:flex;gap:6px;flex-wrap:wrap;"><button type="button" class="btn sm" onclick="copyExtOriginFlag()">📋 Copy URL</button></div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;align-items:end;">
+<div class="fld">
+<label for="selExtDevice">Thiết bị Mic 2</label>
+<select id="selExtDevice" class="app-select"><option value="">Mặc định trình duyệt</option></select>
+<small style="color:var(--mut);font-size:10px;">Android: chọn <b>Speakerphone</b> · tránh Headset earpiece</small>
+</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap;">
+<button type="button" class="btn sm" onclick="scanExtDevices()">↻ Quét mic</button>
+<button type="button" class="btn sm" id="btnExtTest" onclick="toggleExtMicMonitor()">🎚️ Test VU</button>
+<label class="btn sm" style="cursor:pointer;">📄 File .cal<input type="file" id="fileExtCal" accept=".txt,.cal" style="display:none;" onchange="handleCalFileUpload(this)"></label>
+<label class="btn sm" style="cursor:pointer;">📥 Import .csv/.wav<input type="file" id="fileExtImport" accept=".csv,.txt,.frd,.wav,.m4a,.mp3,.ogg" style="display:none;" onchange="handleExtImportUpload(this)"></label>
+</div>
+</div>
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11px;font-family:var(--font-mono);color:var(--mut);">
+<span>VU:</span>
+<div style="flex:1;min-width:90px;max-width:180px;height:8px;background:rgba(0,0,0,.45);border:1px solid var(--bdr);border-radius:99px;overflow:hidden;"><div id="extMicVuBar" style="width:0%;height:100%;background:linear-gradient(90deg,#10b981,#facc15 75%,#f43f5e);transition:width .08s;"></div></div>
+<span id="extMicInfoLbl">Chưa thu Mic 2 · Đặt cách mặt loa 0.5–0.8 m</span>
+<span id="extCalBadge" class="badge" style="display:none;color:var(--pri);border-color:rgba(16,185,129,.45);">.cal OK</span>
+</div>
+<div id="extMultiRow" style="display:none;align-items:center;gap:6px;flex-wrap:wrap;">
+<button type="button" class="btn sm pri" id="btnExtAddPt" onclick="captureNextMultiPoint()">➕ Thu điểm mới (<span id="extPtCnt">0</span>/5)</button>
+<button type="button" class="btn sm" onclick="clearExtData()">🗑️ Xóa Mic 2</button>
+<span id="extMultiHint" style="font-size:10.5px;color:var(--mut);">Gợi ý: 1) Chính giữa 0.6m · 2) Trái 45° · 3) Phải 45° · 4) Trên 30° · 5) Xa 1.2m</span>
+</div>
+<div id="extSingleClearRow" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:10.5px;color:var(--mut);">
+<button type="button" class="btn sm" id="btnExtCaptureOnly" onclick="captureExtMicStandalone()">🎙️ Thu riêng Mic 2</button>
+<button type="button" class="btn sm" onclick="clearExtData()">🗑️ Xóa dữ liệu Mic 2</button>
+<span id="extSingleHint">MMM: bấm bắt đầu rồi lia nhẹ điện thoại hình số 8 trước loa trong 15 giây (khử hố mặt bàn 450 Hz).</span>
+</div>
+<div id="extLfsBar" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-top:6px;border-top:1px dashed rgba(16,185,129,.22);font-size:10.5px;font-family:var(--font-mono);color:var(--mut);">
+<span id="extLfsStatus">💾 Đang kiểm tra /calib_mic2.json trên ESP32...</span>
+<div style="display:flex;gap:6px;align-items:center;">
+<button type="button" class="btn sm" onclick="loadMic2FromEsp(false)">↻ Đồng bộ ESP32</button>
+</div>
+</div>
+</div>
+<div id="espMicOptsRow" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:8px;align-items:end;">
+<div class="fld">
+<label for="selWizardMic">Vị trí Micro đo ESP32</label>
 <select id="selWizardMic" class="app-select">
-<option value="0" selected>Lỗ nhỏ bên hông box (Trên mạch)</option>
-<option value="1">Hướng thẳng micro ra trước loa</option>
+<option value="0" selected>Hông sát Treble Trái (Bipolar 2 bên + BB3 giữa)</option>
+<option value="1">Hướng thẳng micro ra trước loa (0° On-Axis)</option>
 </select>
 </div>
 <div class="fld">
@@ -1038,11 +1125,17 @@ Stereo Soundstage 3D
 <div class="cal-box-item"><span class="k">Vỏ #2 &amp; Điểm Null khoang</span><span class="v" id="boxRes2Val">--</span></div>
 <div class="cal-box-item"><span class="k">Tỉ số SNR &amp; Đỉnh Micro</span><span class="v" id="boxXoVal" style="color:var(--pri);">--</span></div>
 </div>
+<div id="proViewTabs" style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;font-size:11px;">
+<button type="button" class="btn sm pri" data-proview="fr" onclick="setProChartView('fr')">📈 Đáp tuyến</button>
+<button type="button" class="btn sm" data-proview="comp" onclick="setProChartView('comp')">📊 Nén &amp; Méo</button>
+<button type="button" class="btn sm" data-proview="gd" onclick="setProChartView('gd')">⏱️ ETC &amp; Group Delay</button>
+<button type="button" class="btn sm" data-proview="lr" onclick="setProChartView('lr')">⚖️ L/R &amp; Hướng phát</button>
+</div>
 <div class="app-canvas-frame">
 <canvas id="calibCanvas" width="720" height="220" role="img" aria-label="Đồ thị đáp tuyến âm học đo bằng micro trên mạch" style="width:100%;height:220px;display:block;"></canvas>
 </div>
 <div id="calMetrics" aria-live="polite" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:11px;font-family:var(--font-mono);color:var(--mut);">
-<span>Đường cong: <b style="color:#38bdf8;">● Đo mới (ERB mượt)</b> · <b style="color:#c084fc;">┅ Direct 5.5ms (ESS)</b> · <b style="color:#facc15;">┅ Raw Baseline (A)</b> · <b style="color:#10b981;">┅ Chuẩn</b> · <b style="color:#fb7185;">┅ THD%</b></span>
+<span>Đường: <b style="color:#facc15;">┅ Mic 1 / Base</b> · <b style="color:#22d3ee;">● Mic 2 (Ngoài)</b> · <b style="color:#f8fafc;">━ Fusion</b> · <b style="color:#38bdf8;">━ Sau EQ</b> · <b style="color:#10b981;">┅ Chuẩn</b> · <b style="color:#fb7185;">┅ THD%</b></span>
 <span id="calStatText">Chưa đo</span>
 </div>
 <div id="csdCard" class="app-canvas-frame" style="display:none;flex-direction:column;gap:4px;padding:6px 8px;">
@@ -1070,17 +1163,27 @@ Stereo Soundstage 3D
 <div class="fld">
 <label for="selCalMode">Chế độ đo lẻ (48 kHz Full-Duplex)</label>
 <select id="selCalMode" class="app-select">
-<option value="0">0. Tổng 2-Way (Raw Flat + XO bảo vệ)</option>
-<option value="1">1. Tổng 2-Way (Full-DSP cả DRC/Clipper)</option>
-<option value="8">8. Tổng 2-Way (EQ Tuyến tính — Tắt DRC)</option>
+<option value="0">0. Tổng 2-Way (Raw Both + 46Hz Subsonic)</option>
+<option value="1">1. Tổng 2-Way (Full-DSP Both cả DRC/Clipper)</option>
+<option value="8">8. Tổng 2-Way (EQ Tuyến tính Both — Tắt DRC)</option>
 <option value="2">2. Chỉ Mid-Bass (Quét dải &amp; breakup)</option>
-<option value="3">3. Chỉ Tweeter (Quét dải &gt;=1.5kHz)</option>
-<option value="4">4. Chỉ kênh Trái (L Only Raw)</option>
-<option value="5">5. Chỉ kênh Phải (R Only Raw)</option>
-<option value="6">6. Tự tìm Pha Crossover (0°/180° &amp; 5µs)</option>
+<option value="3">3. Chỉ Tweeter (Quét dải &gt;=1.4kHz)</option>
+<option value="4">4. Chỉ kênh Trái (L Only Raw Lock-In)</option>
+<option value="5">5. Chỉ kênh Phải (R Only Raw Lock-In)</option>
+<option value="6">6. Quét Pha Dual-APF (0°/180° &amp; 0–250µs, 5µs)</option>
 <option value="7">7. Quét Box &amp; Méo THD (35–400 Hz)</option>
-<option value="10">10. ESS Xung Liên Tục (Raw + Direct 5.5ms + Waterfall CSD)</option>
-<option value="11">11. ESS Xung Liên Tục (Full-DSP + Kiểm tra ngân vỏ)</option>
+<option value="10">10. ESS Xung Both (Raw FDW + CSD)</option>
+<option value="11">11. ESS Xung Both (Full-DSP FDW + CSD)</option>
+<option value="12" selected>12. ESS Trái Only (Raw FDW — Khử lược L−R)</option>
+<option value="13">13. ESS Phải Only (Raw FDW — So sánh L/R)</option>
+<option value="14">14. ESS Mid-Bass Trái (ToF + Polarity + Breakup)</option>
+<option value="15">15. ESS Tweeter Trái (ToF + Polarity + Đỉnh hốc)</option>
+<option value="16">16. Rub &amp; Buzz / Rè vách 3D (40–250Hz HF Rattle)</option>
+<option value="17">17. Trái Only (EQ Tuyến tính — Tắt DRC)</option>
+<option value="18">18. ESS Trái Only (Full-DSP FDW + Ngân vỏ CSD)</option>
+<option value="19">19. Pink Noise Out (Phát cho Mic điện thoại / USB)</option>
+<option value="20">20. Sync Chirp + 6s ESS Out (Phát cho Mic ngoài)</option>
+<option value="21">21. Dynamic Compression (-24 / -15 / -9 dBFS)</option>
 </select>
 </div>
 <div class="fld">
@@ -1110,11 +1213,17 @@ Stereo Soundstage 3D
 <dialog id="dlgCalSaveConfirm" class="mb-dlg" aria-labelledby="dlgCalSaveTitle">
 <h2 id="dlgCalSaveTitle" class="dlg-h">✅ Đo &amp; Căn chỉnh hoàn tất</h2>
 <div id="dlgCalSaveSummary" class="dlg-box"></div>
-<div style="font-size:11px;color:var(--mut);padding:2px 2px;">Khi đồng ý, hệ thống sẽ <b>ghi đè vào bản Factory duy nhất</b> và <b>căn chỉnh đồng bộ 10 Profile + toàn bộ khối DSP liên kết</b> (SmartBass, DRC, Excursion, Clipper, Pha). Reset sau này sẽ lấy bản này làm chuẩn.</div>
+<div style="font-size:11px;color:var(--mut);padding:2px 2px;">Khi đồng ý, hệ thống sẽ <b>ghi đè vào bản Factory duy nhất</b> và <b>căn chỉnh đồng bộ 14 Profile + toàn bộ khối DSP liên kết</b> (SmartBass, DRC, Excursion, Clipper, Pha). Reset sau này sẽ lấy bản này làm chuẩn.</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:6px 8px;background:var(--c2);border:1px solid var(--bdr);border-radius:9px;font-size:11px;">
+<span style="color:var(--mut);font-weight:700;">Nghe thử A/B:</span>
+<button type="button" class="btn sm" id="btnAbNull" onclick="abPreviewCal('null')">Raw Null</button>
+<button type="button" class="btn sm" id="btnAbOld" onclick="abPreviewCal('old')">Bản cũ</button>
+<button type="button" class="btn sm pri" id="btnAbNew" onclick="abPreviewCal('new')">Bản mới</button>
+</div>
 <div class="dlg-row">
 <button type="button" class="btn" onclick="revertPreCalibState()">↺ Hoàn tác về cũ</button>
 <button type="button" class="btn" onclick="document.getElementById('dlgCalSaveConfirm').close('preview')">Chỉ nghe thử</button>
-<button type="button" class="btn pri" id="btnConfirmSaveCal" autofocus onclick="confirmSaveCalibResult()">💾 Lưu vào Factory &amp; 10 Profile</button>
+<button type="button" class="btn pri" id="btnConfirmSaveCal" autofocus onclick="confirmSaveCalibResult()">💾 Lưu vào Factory &amp; 14 Profile</button>
 </div>
 </dialog>
 <dialog id="dlgFactoryReset" class="mb-dlg" aria-labelledby="dlgFacResetTitle">
@@ -1122,7 +1231,7 @@ Stereo Soundstage 3D
 <div class="dlg-box" id="dlgFacResetDesc"></div>
 <div style="display:flex;flex-direction:column;gap:8px;">
 <button type="button" class="btn" id="btnDlgRestCurFac" onclick="execFactoryRestore(activeProfileIndex)">↺ Đặt lại <b>CHỈ Profile hiện tại</b> về Factory</button>
-<button type="button" class="btn pri" id="btnDlgRestAllFac" onclick="execFactoryRestore(-1)">🔄 Đặt lại <b>TẤT CẢ 10 Profile</b> về Factory</button>
+<button type="button" class="btn pri" id="btnDlgRestAllFac" onclick="execFactoryRestore(-1)">🔄 Đặt lại <b>TẤT CẢ 14 Profile</b> về Factory</button>
 </div>
 <div class="dlg-row">
 <button type="button" class="btn" autofocus onclick="document.getElementById('dlgFactoryReset').close('cancel')">Đóng</button>
@@ -1289,7 +1398,7 @@ function syncMonoCrossbarUi() {}
 function onRegReadResponse(reg, val) {}
 let isSyncingUI = false;
 let activeProfileIndex = 0;
-const DEFAULT_GENRE_PROFILES = [{"name":"Default","preamp":-5.8,"bands":[{"id":0,"type":0,"freq":48,"q":1.0,"gain":0.0,"enabled":true},{"id":1,"type":0,"freq":76,"q":0.9,"gain":3.0,"enabled":true},{"id":2,"type":0,"freq":118,"q":1.0,"gain":1.8,"enabled":true},{"id":3,"type":0,"freq":168,"q":1.5,"gain":-1.6,"enabled":true},{"id":4,"type":0,"freq":285,"q":1.45,"gain":-5.2,"enabled":true},{"id":5,"type":0,"freq":420,"q":1.5,"gain":0.0,"enabled":true},{"id":6,"type":0,"freq":590,"q":0.85,"gain":-5.0,"enabled":true},{"id":7,"type":0,"freq":850,"q":1.15,"gain":0.0,"enabled":true},{"id":8,"type":0,"freq":1150,"q":1.05,"gain":3.2,"enabled":true},{"id":9,"type":0,"freq":1950,"q":1.1,"gain":0.0,"enabled":true},{"id":10,"type":1,"freq":100,"q":0.71,"gain":0,"enabled":true},{"id":11,"type":0,"freq":1000,"q":0.71,"gain":0,"enabled":true},{"id":12,"type":2,"freq":10000,"q":0.71,"gain":0,"enabled":true},{"id":13,"type":4,"freq":250,"q":0.71,"gain":0,"enabled":true},{"id":14,"type":3,"freq":2500,"q":0.71,"gain":0,"enabled":true}]},{"name":"Acoustic","preamp":-5.5,"bands":[{"id":0,"type":0,"freq":48,"q":1.0,"gain":0.8,"enabled":true},{"id":1,"type":0,"freq":76,"q":0.9,"gain":2.2,"enabled":true},{"id":2,"type":0,"freq":118,"q":0.95,"gain":1.4,"enabled":true},{"id":3,"type":0,"freq":168,"q":1.5,"gain":-1.5,"enabled":true},{"id":4,"type":0,"freq":285,"q":1.45,"gain":-5.0,"enabled":true},{"id":5,"type":0,"freq":420,"q":1.5,"gain":-0.5,"enabled":true},{"id":6,"type":0,"freq":590,"q":0.85,"gain":-4.6,"enabled":true},{"id":7,"type":0,"freq":850,"q":1.15,"gain":0.6,"enabled":true},{"id":8,"type":0,"freq":1150,"q":1.05,"gain":3.4,"enabled":true},{"id":9,"type":0,"freq":1950,"q":1.1,"gain":0.8,"enabled":true},{"id":10,"type":1,"freq":100,"q":0.71,"gain":0,"enabled":true},{"id":11,"type":0,"freq":1000,"q":0.71,"gain":0,"enabled":true},{"id":12,"type":2,"freq":10000,"q":0.71,"gain":0,"enabled":true},{"id":13,"type":4,"freq":250,"q":0.71,"gain":0,"enabled":true},{"id":14,"type":3,"freq":2500,"q":0.71,"gain":0,"enabled":true}]},{"name":"Jazz & Blues","preamp":-5.8,"bands":[{"id":0,"type":0,"freq":48,"q":1.0,"gain":0.6,"enabled":true},{"id":1,"type":0,"freq":76,"q":0.88,"gain":2.8,"enabled":true},{"id":2,"type":0,"freq":118,"q":0.95,"gain":2.0,"enabled":true},{"id":3,"type":0,"freq":168,"q":1.5,"gain":-1.5,"enabled":true},{"id":4,"type":0,"freq":285,"q":1.45,"gain":-5.2,"enabled":true},{"id":5,"type":0,"freq":420,"q":1.5,"gain":0.0,"enabled":true},{"id":6,"type":0,"freq":590,"q":0.85,"gain":-4.8,"enabled":true},{"id":7,"type":0,"freq":850,"q":1.15,"gain":1.0,"enabled":true},{"id":8,"type":0,"freq":1150,"q":1.05,"gain":3.0,"enabled":true},{"id":9,"type":0,"freq":1950,"q":1.1,"gain":0.6,"enabled":true},{"id":10,"type":1,"freq":100,"q":0.71,"gain":0,"enabled":true},{"id":11,"type":0,"freq":1000,"q":0.71,"gain":0,"enabled":true},{"id":12,"type":2,"freq":10000,"q":0.71,"gain":0,"enabled":true},{"id":13,"type":4,"freq":250,"q":0.71,"gain":0,"enabled":true},{"id":14,"type":3,"freq":2500,"q":0.71,"gain":0,"enabled":true}]},{"name":"Pop","preamp":-6.4,"bands":[{"id":0,"type":0,"freq":48,"q":1.0,"gain":1.0,"enabled":true},{"id":1,"type":0,"freq":76,"q":0.92,"gain":3.2,"enabled":true},{"id":2,"type":0,"freq":118,"q":1.0,"gain":2.0,"enabled":true},{"id":3,"type":0,"freq":168,"q":1.5,"gain":-1.6,"enabled":true},{"id":4,"type":0,"freq":285,"q":1.45,"gain":-5.4,"enabled":true},{"id":5,"type":0,"freq":420,"q":1.5,"gain":-0.6,"enabled":true},{"id":6,"type":0,"freq":590,"q":0.85,"gain":-5.0,"enabled":true},{"id":7,"type":0,"freq":850,"q":1.15,"gain":0.0,"enabled":true},{"id":8,"type":0,"freq":1150,"q":1.05,"gain":3.4,"enabled":true},{"id":9,"type":0,"freq":1950,"q":1.1,"gain":1.0,"enabled":true},{"id":10,"type":1,"freq":100,"q":0.71,"gain":0,"enabled":true},{"id":11,"type":0,"freq":1000,"q":0.71,"gain":0,"enabled":true},{"id":12,"type":2,"freq":10000,"q":0.71,"gain":0,"enabled":true},{"id":13,"type":4,"freq":250,"q":0.71,"gain":0,"enabled":true},{"id":14,"type":3,"freq":2500,"q":0.71,"gain":0,"enabled":true}]},{"name":"Rock","preamp":-6.4,"bands":[{"id":0,"type":0,"freq":48,"q":1.0,"gain":0.8,"enabled":true},{"id":1,"type":0,"freq":76,"q":0.92,"gain":3.2,"enabled":true},{"id":2,"type":0,"freq":118,"q":1.0,"gain":2.4,"enabled":true},{"id":3,"type":0,"freq":168,"q":1.5,"gain":-1.5,"enabled":true},{"id":4,"type":0,"freq":285,"q":1.45,"gain":-5.0,"enabled":true},{"id":5,"type":0,"freq":420,"q":1.5,"gain":-1.0,"enabled":true},{"id":6,"type":0,"freq":590,"q":0.85,"gain":-5.2,"enabled":true},{"id":7,"type":0,"freq":850,"q":1.15,"gain":0.0,"enabled":true},{"id":8,"type":0,"freq":1150,"q":1.05,"gain":3.6,"enabled":true},{"id":9,"type":0,"freq":1950,"q":1.1,"gain":1.5,"enabled":true},{"id":10,"type":1,"freq":100,"q":0.71,"gain":0,"enabled":true},{"id":11,"type":0,"freq":1000,"q":0.71,"gain":0,"enabled":true},{"id":12,"type":2,"freq":10000,"q":0.71,"gain":0,"enabled":true},{"id":13,"type":4,"freq":250,"q":0.71,"gain":0,"enabled":true},{"id":14,"type":3,"freq":2500,"q":0.71,"gain":0,"enabled":true}]},{"name":"R&B & Soul","preamp":-6.6,"bands":[{"id":0,"type":0,"freq":48,"q":1.0,"gain":1.8,"enabled":true},{"id":1,"type":0,"freq":76,"q":0.9,"gain":3.6,"enabled":true},{"id":2,"type":0,"freq":118,"q":0.95,"gain":2.2,"enabled":true},{"id":3,"type":0,"freq":168,"q":1.5,"gain":-1.6,"enabled":true},{"id":4,"type":0,"freq":285,"q":1.45,"gain":-5.4,"enabled":true},{"id":5,"type":0,"freq":420,"q":1.5,"gain":-0.8,"enabled":true},{"id":6,"type":0,"freq":590,"q":0.85,"gain":-5.0,"enabled":true},{"id":7,"type":0,"freq":850,"q":1.15,"gain":0.8,"enabled":true},{"id":8,"type":0,"freq":1150,"q":1.05,"gain":3.0,"enabled":true},{"id":9,"type":0,"freq":1950,"q":1.1,"gain":0.8,"enabled":true},{"id":10,"type":1,"freq":100,"q":0.71,"gain":0,"enabled":true},{"id":11,"type":0,"freq":1000,"q":0.71,"gain":0,"enabled":true},{"id":12,"type":2,"freq":10000,"q":0.71,"gain":0,"enabled":true},{"id":13,"type":4,"freq":250,"q":0.71,"gain":0,"enabled":true},{"id":14,"type":3,"freq":2500,"q":0.71,"gain":0,"enabled":true}]},{"name":"Classical","preamp":-5.2,"bands":[{"id":0,"type":0,"freq":48,"q":1.0,"gain":1.2,"enabled":true},{"id":1,"type":0,"freq":76,"q":0.88,"gain":1.8,"enabled":true},{"id":2,"type":0,"freq":118,"q":0.92,"gain":1.2,"enabled":true},{"id":3,"type":0,"freq":168,"q":1.5,"gain":-1.4,"enabled":true},{"id":4,"type":0,"freq":285,"q":1.45,"gain":-4.8,"enabled":true},{"id":5,"type":0,"freq":420,"q":1.5,"gain":0.0,"enabled":true},{"id":6,"type":0,"freq":590,"q":0.85,"gain":-4.4,"enabled":true},{"id":7,"type":0,"freq":850,"q":1.15,"gain":0.6,"enabled":true},{"id":8,"type":0,"freq":1150,"q":1.05,"gain":3.0,"enabled":true},{"id":9,"type":0,"freq":1950,"q":1.1,"gain":0.6,"enabled":true},{"id":10,"type":1,"freq":100,"q":0.71,"gain":0,"enabled":true},{"id":11,"type":0,"freq":1000,"q":0.71,"gain":0,"enabled":true},{"id":12,"type":2,"freq":10000,"q":0.71,"gain":0,"enabled":true},{"id":13,"type":4,"freq":250,"q":0.71,"gain":0,"enabled":true},{"id":14,"type":3,"freq":2500,"q":0.71,"gain":0,"enabled":true}]},{"name":"Country & Folk","preamp":-5.8,"bands":[{"id":0,"type":0,"freq":48,"q":1.0,"gain":0.4,"enabled":true},{"id":1,"type":0,"freq":76,"q":0.9,"gain":2.5,"enabled":true},{"id":2,"type":0,"freq":118,"q":0.95,"gain":1.8,"enabled":true},{"id":3,"type":0,"freq":168,"q":1.5,"gain":-1.4,"enabled":true},{"id":4,"type":0,"freq":285,"q":1.45,"gain":-5.0,"enabled":true},{"id":5,"type":0,"freq":420,"q":1.5,"gain":-0.6,"enabled":true},{"id":6,"type":0,"freq":590,"q":0.85,"gain":-4.6,"enabled":true},{"id":7,"type":0,"freq":850,"q":1.15,"gain":0.8,"enabled":true},{"id":8,"type":0,"freq":1150,"q":1.05,"gain":3.4,"enabled":true},{"id":9,"type":0,"freq":1950,"q":1.1,"gain":1.2,"enabled":true},{"id":10,"type":1,"freq":100,"q":0.71,"gain":0,"enabled":true},{"id":11,"type":0,"freq":1000,"q":0.71,"gain":0,"enabled":true},{"id":12,"type":2,"freq":10000,"q":0.71,"gain":0,"enabled":true},{"id":13,"type":4,"freq":250,"q":0.71,"gain":0,"enabled":true},{"id":14,"type":3,"freq":2500,"q":0.71,"gain":0,"enabled":true}]},{"name":"Dance & EDM","preamp":-7.0,"bands":[{"id":0,"type":0,"freq":48,"q":1.0,"gain":2.2,"enabled":true},{"id":1,"type":0,"freq":76,"q":0.92,"gain":4.0,"enabled":true},{"id":2,"type":0,"freq":118,"q":1.0,"gain":2.4,"enabled":true},{"id":3,"type":0,"freq":168,"q":1.5,"gain":-1.8,"enabled":true},{"id":4,"type":0,"freq":285,"q":1.45,"gain":-5.6,"enabled":true},{"id":5,"type":0,"freq":420,"q":1.5,"gain":-1.2,"enabled":true},{"id":6,"type":0,"freq":590,"q":0.85,"gain":-5.2,"enabled":true},{"id":7,"type":0,"freq":850,"q":1.15,"gain":0.0,"enabled":true},{"id":8,"type":0,"freq":1150,"q":1.05,"gain":3.0,"enabled":true},{"id":9,"type":0,"freq":1950,"q":1.1,"gain":0.8,"enabled":true},{"id":10,"type":1,"freq":100,"q":0.71,"gain":0,"enabled":true},{"id":11,"type":0,"freq":1000,"q":0.71,"gain":0,"enabled":true},{"id":12,"type":2,"freq":10000,"q":0.71,"gain":0,"enabled":true},{"id":13,"type":4,"freq":250,"q":0.71,"gain":0,"enabled":true},{"id":14,"type":3,"freq":2500,"q":0.71,"gain":0,"enabled":true}]},{"name":"Vocal & Bolero","preamp":-6.0,"bands":[{"id":0,"type":0,"freq":48,"q":1.0,"gain":0.4,"enabled":true},{"id":1,"type":0,"freq":76,"q":0.9,"gain":2.6,"enabled":true},{"id":2,"type":0,"freq":118,"q":0.95,"gain":1.8,"enabled":true},{"id":3,"type":0,"freq":168,"q":1.5,"gain":-1.5,"enabled":true},{"id":4,"type":0,"freq":285,"q":1.45,"gain":-5.2,"enabled":true},{"id":5,"type":0,"freq":420,"q":1.5,"gain":-1.0,"enabled":true},{"id":6,"type":0,"freq":590,"q":0.85,"gain":-4.8,"enabled":true},{"id":7,"type":0,"freq":850,"q":1.15,"gain":1.6,"enabled":true},{"id":8,"type":0,"freq":1150,"q":1.05,"gain":3.6,"enabled":true},{"id":9,"type":0,"freq":1950,"q":1.1,"gain":1.4,"enabled":true},{"id":10,"type":1,"freq":100,"q":0.71,"gain":0,"enabled":true},{"id":11,"type":0,"freq":1000,"q":0.71,"gain":0,"enabled":true},{"id":12,"type":2,"freq":10000,"q":0.71,"gain":0,"enabled":true},{"id":13,"type":4,"freq":250,"q":0.71,"gain":0,"enabled":true},{"id":14,"type":3,"freq":2500,"q":0.71,"gain":0,"enabled":true}]}];
+const DEFAULT_GENRE_PROFILES = [{"name":"Default","preamp":-2.5,"bands":[{"id":0,"type":0,"freq":58.0,"q":0.75,"gain":0.8,"enabled":true},{"id":1,"type":0,"freq":125.0,"q":0.85,"gain":0.0,"enabled":true},{"id":2,"type":0,"freq":200.0,"q":1.4,"gain":-1.0,"enabled":true},{"id":3,"type":0,"freq":310.0,"q":2.0,"gain":-3.0,"enabled":true},{"id":4,"type":0,"freq":420.0,"q":1.6,"gain":0.0,"enabled":true},{"id":5,"type":0,"freq":560.0,"q":1.4,"gain":0.0,"enabled":true},{"id":6,"type":0,"freq":800.0,"q":2.0,"gain":-2.0,"enabled":true},{"id":7,"type":0,"freq":1250.0,"q":1.2,"gain":0.0,"enabled":true},{"id":8,"type":0,"freq":1800.0,"q":1.2,"gain":0.0,"enabled":true},{"id":9,"type":0,"freq":2300.0,"q":1.2,"gain":0.0,"enabled":true},{"id":10,"type":1,"freq":100,"q":0.71,"gain":0,"enabled":true},{"id":11,"type":0,"freq":1000,"q":0.71,"gain":0,"enabled":true},{"id":12,"type":2,"freq":10000,"q":0.71,"gain":0,"enabled":true},{"id":13,"type":4,"freq":250,"q":0.71,"gain":0,"enabled":true},{"id":14,"type":3,"freq":2500,"q":0.71,"gain":0,"enabled":true}]},{"name":"Raw Null","preamp":-3.0,"bands":[{"id":0,"type":0,"freq":58.0,"q":0.75,"gain":0.0,"enabled":true},{"id":1,"type":0,"freq":125.0,"q":0.85,"gain":0.0,"enabled":true},{"id":2,"type":0,"freq":200.0,"q":1.4,"gain":0.0,"enabled":true},{"id":3,"type":0,"freq":310.0,"q":2.0,"gain":0.0,"enabled":true},{"id":4,"type":0,"freq":420.0,"q":1.6,"gain":0.0,"enabled":true},{"id":5,"type":0,"freq":560.0,"q":1.4,"gain":0.0,"enabled":true},{"id":6,"type":0,"freq":800.0,"q":2.0,"gain":0.0,"enabled":true},{"id":7,"type":0,"freq":1250.0,"q":1.2,"gain":0.0,"enabled":true},{"id":8,"type":0,"freq":1800.0,"q":1.2,"gain":0.0,"enabled":true},{"id":9,"type":0,"freq":2300.0,"q":1.2,"gain":0.0,"enabled":true},{"id":10,"type":1,"freq":100,"q":0.71,"gain":0,"enabled":true},{"id":11,"type":0,"freq":1000,"q":0.71,"gain":0,"enabled":true},{"id":12,"type":2,"freq":10000,"q":0.71,"gain":0,"enabled":true},{"id":13,"type":4,"freq":250,"q":0.71,"gain":0,"enabled":true},{"id":14,"type":3,"freq":2500,"q":0.71,"gain":0,"enabled":true}]},{"name":"Acoustic","preamp":-5.9,"bands":[{"id":0,"type":0,"freq":58.0,"q":0.75,"gain":-2.0,"enabled":true},{"id":1,"type":0,"freq":125.0,"q":0.85,"gain":0.0,"enabled":true},{"id":2,"type":0,"freq":200.0,"q":1.4,"gain":-0.2,"enabled":true},{"id":3,"type":0,"freq":310.0,"q":2.0,"gain":-2.0,"enabled":true},{"id":4,"type":0,"freq":420.0,"q":1.6,"gain":0.6,"enabled":true},{"id":5,"type":0,"freq":560.0,"q":1.4,"gain":0.2,"enabled":true},{"id":6,"type":0,"freq":800.0,"q":2.0,"gain":-1.9,"enabled":true},{"id":7,"type":0,"freq":1250.0,"q":1.2,"gain":-0.6,"enabled":true},{"id":8,"type":0,"freq":1800.0,"q":1.2,"gain":2.7,"enabled":true},{"id":9,"type":0,"freq":2300.0,"q":1.2,"gain":0.6,"enabled":true},{"id":10,"type":1,"freq":100,"q":0.71,"gain":0,"enabled":true},{"id":11,"type":0,"freq":1000,"q":0.71,"gain":0,"enabled":true},{"id":12,"type":2,"freq":10000,"q":0.71,"gain":0,"enabled":true},{"id":13,"type":4,"freq":250,"q":0.71,"gain":0,"enabled":true},{"id":14,"type":3,"freq":2500,"q":0.71,"gain":0,"enabled":true}]},{"name":"Jazz & Blues","preamp":-5.1,"bands":[{"id":0,"type":0,"freq":58.0,"q":0.75,"gain":3.5,"enabled":true},{"id":1,"type":0,"freq":125.0,"q":0.85,"gain":0.4,"enabled":true},{"id":2,"type":0,"freq":200.0,"q":1.4,"gain":-0.6,"enabled":true},{"id":3,"type":0,"freq":310.0,"q":2.0,"gain":-1.3,"enabled":true},{"id":4,"type":0,"freq":420.0,"q":1.6,"gain":0.6,"enabled":true},{"id":5,"type":0,"freq":560.0,"q":1.4,"gain":0.4,"enabled":true},{"id":6,"type":0,"freq":800.0,"q":2.0,"gain":-1.8,"enabled":true},{"id":7,"type":0,"freq":1250.0,"q":1.2,"gain":0.2,"enabled":true},{"id":8,"type":0,"freq":1800.0,"q":1.2,"gain":-0.6,"enabled":true},{"id":9,"type":0,"freq":2300.0,"q":1.2,"gain":-0.4,"enabled":true},{"id":10,"type":1,"freq":100,"q":0.71,"gain":0,"enabled":true},{"id":11,"type":0,"freq":1000,"q":0.71,"gain":0,"enabled":true},{"id":12,"type":2,"freq":10000,"q":0.71,"gain":0,"enabled":true},{"id":13,"type":4,"freq":250,"q":0.71,"gain":0,"enabled":true},{"id":14,"type":3,"freq":2500,"q":0.71,"gain":0,"enabled":true}]},{"name":"Pop","preamp":-5.5,"bands":[{"id":0,"type":0,"freq":58.0,"q":0.75,"gain":4.1,"enabled":true},{"id":1,"type":0,"freq":125.0,"q":0.85,"gain":-0.5,"enabled":true},{"id":2,"type":0,"freq":200.0,"q":1.4,"gain":-1.3,"enabled":true},{"id":3,"type":0,"freq":310.0,"q":2.0,"gain":-4.1,"enabled":true},{"id":4,"type":0,"freq":420.0,"q":1.6,"gain":-2.2,"enabled":true},{"id":5,"type":0,"freq":560.0,"q":1.4,"gain":-1.2,"enabled":true},{"id":6,"type":0,"freq":800.0,"q":2.0,"gain":-2.2,"enabled":true},{"id":7,"type":0,"freq":1250.0,"q":1.2,"gain":0.0,"enabled":true},{"id":8,"type":0,"freq":1800.0,"q":1.2,"gain":1.0,"enabled":true},{"id":9,"type":0,"freq":2300.0,"q":1.2,"gain":1.2,"enabled":true},{"id":10,"type":1,"freq":100,"q":0.71,"gain":0,"enabled":true},{"id":11,"type":0,"freq":1000,"q":0.71,"gain":0,"enabled":true},{"id":12,"type":2,"freq":10000,"q":0.71,"gain":0,"enabled":true},{"id":13,"type":4,"freq":250,"q":0.71,"gain":0,"enabled":true},{"id":14,"type":3,"freq":2500,"q":0.71,"gain":0,"enabled":true}]},{"name":"Rock","preamp":-6.3,"bands":[{"id":0,"type":0,"freq":58.0,"q":0.75,"gain":5.0,"enabled":true},{"id":1,"type":0,"freq":125.0,"q":0.85,"gain":0.0,"enabled":true},{"id":2,"type":0,"freq":200.0,"q":1.4,"gain":-2.1,"enabled":true},{"id":3,"type":0,"freq":310.0,"q":2.0,"gain":-4.3,"enabled":true},{"id":4,"type":0,"freq":420.0,"q":1.6,"gain":-2.2,"enabled":true},{"id":5,"type":0,"freq":560.0,"q":1.4,"gain":-0.2,"enabled":true},{"id":6,"type":0,"freq":800.0,"q":2.0,"gain":-2.9,"enabled":true},{"id":7,"type":0,"freq":1250.0,"q":1.2,"gain":0.2,"enabled":true},{"id":8,"type":0,"freq":1800.0,"q":1.2,"gain":1.8,"enabled":true},{"id":9,"type":0,"freq":2300.0,"q":1.2,"gain":2.4,"enabled":true},{"id":10,"type":1,"freq":100,"q":0.71,"gain":0,"enabled":true},{"id":11,"type":0,"freq":1000,"q":0.71,"gain":0,"enabled":true},{"id":12,"type":2,"freq":10000,"q":0.71,"gain":0,"enabled":true},{"id":13,"type":4,"freq":250,"q":0.71,"gain":0,"enabled":true},{"id":14,"type":3,"freq":2500,"q":0.71,"gain":0,"enabled":true}]},{"name":"R&B & Soul","preamp":-6.7,"bands":[{"id":0,"type":0,"freq":58.0,"q":0.75,"gain":4.9,"enabled":true},{"id":1,"type":0,"freq":125.0,"q":0.85,"gain":1.1,"enabled":true},{"id":2,"type":0,"freq":200.0,"q":1.4,"gain":-0.6,"enabled":true},{"id":3,"type":0,"freq":310.0,"q":2.0,"gain":-3.2,"enabled":true},{"id":4,"type":0,"freq":420.0,"q":1.6,"gain":0.2,"enabled":true},{"id":5,"type":0,"freq":560.0,"q":1.4,"gain":-0.2,"enabled":true},{"id":6,"type":0,"freq":800.0,"q":2.0,"gain":-1.8,"enabled":true},{"id":7,"type":0,"freq":1250.0,"q":1.2,"gain":-1.1,"enabled":true},{"id":8,"type":0,"freq":1800.0,"q":1.2,"gain":-0.6,"enabled":true},{"id":9,"type":0,"freq":2300.0,"q":1.2,"gain":-0.2,"enabled":true},{"id":10,"type":1,"freq":100,"q":0.71,"gain":0,"enabled":true},{"id":11,"type":0,"freq":1000,"q":0.71,"gain":0,"enabled":true},{"id":12,"type":2,"freq":10000,"q":0.71,"gain":0,"enabled":true},{"id":13,"type":4,"freq":250,"q":0.71,"gain":0,"enabled":true},{"id":14,"type":3,"freq":2500,"q":0.71,"gain":0,"enabled":true}]},{"name":"Classical","preamp":-5.4,"bands":[{"id":0,"type":0,"freq":58.0,"q":0.75,"gain":-1.1,"enabled":true},{"id":1,"type":0,"freq":125.0,"q":0.85,"gain":0.2,"enabled":true},{"id":2,"type":0,"freq":200.0,"q":1.4,"gain":-1.0,"enabled":true},{"id":3,"type":0,"freq":310.0,"q":2.0,"gain":-3.0,"enabled":true},{"id":4,"type":0,"freq":420.0,"q":1.6,"gain":0.2,"enabled":true},{"id":5,"type":0,"freq":560.0,"q":1.4,"gain":0.0,"enabled":true},{"id":6,"type":0,"freq":800.0,"q":2.0,"gain":-1.8,"enabled":true},{"id":7,"type":0,"freq":1250.0,"q":1.2,"gain":0.4,"enabled":true},{"id":8,"type":0,"freq":1800.0,"q":1.2,"gain":0.0,"enabled":true},{"id":9,"type":0,"freq":2300.0,"q":1.2,"gain":1.2,"enabled":true},{"id":10,"type":1,"freq":100,"q":0.71,"gain":0,"enabled":true},{"id":11,"type":0,"freq":1000,"q":0.71,"gain":0,"enabled":true},{"id":12,"type":2,"freq":10000,"q":0.71,"gain":0,"enabled":true},{"id":13,"type":4,"freq":250,"q":0.71,"gain":0,"enabled":true},{"id":14,"type":3,"freq":2500,"q":0.71,"gain":0,"enabled":true}]},{"name":"Country","preamp":-5.8,"bands":[{"id":0,"type":0,"freq":58.0,"q":0.75,"gain":-0.6,"enabled":true},{"id":1,"type":0,"freq":125.0,"q":0.85,"gain":-0.2,"enabled":true},{"id":2,"type":0,"freq":200.0,"q":1.4,"gain":-1.3,"enabled":true},{"id":3,"type":0,"freq":310.0,"q":2.0,"gain":-4.6,"enabled":true},{"id":4,"type":0,"freq":420.0,"q":1.6,"gain":-0.9,"enabled":true},{"id":5,"type":0,"freq":560.0,"q":1.4,"gain":0.1,"enabled":true},{"id":6,"type":0,"freq":800.0,"q":2.0,"gain":-2.5,"enabled":true},{"id":7,"type":0,"freq":1250.0,"q":1.2,"gain":1.3,"enabled":true},{"id":8,"type":0,"freq":1800.0,"q":1.2,"gain":2.5,"enabled":true},{"id":9,"type":0,"freq":2300.0,"q":1.2,"gain":1.8,"enabled":true},{"id":10,"type":1,"freq":100,"q":0.71,"gain":0,"enabled":true},{"id":11,"type":0,"freq":1000,"q":0.71,"gain":0,"enabled":true},{"id":12,"type":2,"freq":10000,"q":0.71,"gain":0,"enabled":true},{"id":13,"type":4,"freq":250,"q":0.71,"gain":0,"enabled":true},{"id":14,"type":3,"freq":2500,"q":0.71,"gain":0,"enabled":true}]},{"name":"Dance & EDM","preamp":-7.1,"bands":[{"id":0,"type":0,"freq":58.0,"q":0.75,"gain":5.4,"enabled":true},{"id":1,"type":0,"freq":125.0,"q":0.85,"gain":1.2,"enabled":true},{"id":2,"type":0,"freq":200.0,"q":1.4,"gain":-1.7,"enabled":true},{"id":3,"type":0,"freq":310.0,"q":2.0,"gain":-4.1,"enabled":true},{"id":4,"type":0,"freq":420.0,"q":1.6,"gain":-2.7,"enabled":true},{"id":5,"type":0,"freq":560.0,"q":1.4,"gain":-1.9,"enabled":true},{"id":6,"type":0,"freq":800.0,"q":2.0,"gain":-2.2,"enabled":true},{"id":7,"type":0,"freq":1250.0,"q":1.2,"gain":-0.6,"enabled":true},{"id":8,"type":0,"freq":1800.0,"q":1.2,"gain":1.0,"enabled":true},{"id":9,"type":0,"freq":2300.0,"q":1.2,"gain":0.6,"enabled":true},{"id":10,"type":1,"freq":100,"q":0.71,"gain":0,"enabled":true},{"id":11,"type":0,"freq":1000,"q":0.71,"gain":0,"enabled":true},{"id":12,"type":2,"freq":10000,"q":0.71,"gain":0,"enabled":true},{"id":13,"type":4,"freq":250,"q":0.71,"gain":0,"enabled":true},{"id":14,"type":3,"freq":2500,"q":0.71,"gain":0,"enabled":true}]},{"name":"Vocal & Bolero","preamp":-7.1,"bands":[{"id":0,"type":0,"freq":58.0,"q":0.75,"gain":-2.4,"enabled":true},{"id":1,"type":0,"freq":125.0,"q":0.85,"gain":-0.1,"enabled":true},{"id":2,"type":0,"freq":200.0,"q":1.4,"gain":-1.7,"enabled":true},{"id":3,"type":0,"freq":310.0,"q":2.0,"gain":-4.7,"enabled":true},{"id":4,"type":0,"freq":420.0,"q":1.6,"gain":-0.5,"enabled":true},{"id":5,"type":0,"freq":560.0,"q":1.4,"gain":0.2,"enabled":true},{"id":6,"type":0,"freq":800.0,"q":2.0,"gain":-0.5,"enabled":true},{"id":7,"type":0,"freq":1250.0,"q":1.2,"gain":3.1,"enabled":true},{"id":8,"type":0,"freq":1800.0,"q":1.2,"gain":1.9,"enabled":true},{"id":9,"type":0,"freq":2300.0,"q":1.2,"gain":2.3,"enabled":true},{"id":10,"type":1,"freq":100,"q":0.71,"gain":0,"enabled":true},{"id":11,"type":0,"freq":1000,"q":0.71,"gain":0,"enabled":true},{"id":12,"type":2,"freq":10000,"q":0.71,"gain":0,"enabled":true},{"id":13,"type":4,"freq":250,"q":0.71,"gain":0,"enabled":true},{"id":14,"type":3,"freq":2500,"q":0.71,"gain":0,"enabled":true}]},{"name":"Warm Night","preamp":-4.0,"bands":[{"id":0,"type":0,"freq":58.0,"q":0.75,"gain":2.5,"enabled":true},{"id":1,"type":0,"freq":125.0,"q":0.85,"gain":0.2,"enabled":true},{"id":2,"type":0,"freq":200.0,"q":1.4,"gain":-0.4,"enabled":true},{"id":3,"type":0,"freq":310.0,"q":2.0,"gain":-2.6,"enabled":true},{"id":4,"type":0,"freq":420.0,"q":1.6,"gain":-0.4,"enabled":true},{"id":5,"type":0,"freq":560.0,"q":1.4,"gain":0.2,"enabled":true},{"id":6,"type":0,"freq":800.0,"q":2.0,"gain":-2.2,"enabled":true},{"id":7,"type":0,"freq":1250.0,"q":1.2,"gain":0.7,"enabled":true},{"id":8,"type":0,"freq":1800.0,"q":1.2,"gain":-1.5,"enabled":true},{"id":9,"type":0,"freq":2300.0,"q":1.2,"gain":-1.2,"enabled":true},{"id":10,"type":1,"freq":100,"q":0.71,"gain":0,"enabled":true},{"id":11,"type":0,"freq":1000,"q":0.71,"gain":0,"enabled":true},{"id":12,"type":2,"freq":10000,"q":0.71,"gain":0,"enabled":true},{"id":13,"type":4,"freq":250,"q":0.71,"gain":0,"enabled":true},{"id":14,"type":3,"freq":2500,"q":0.71,"gain":0,"enabled":true}]},{"name":"Lo-Fi Chill","preamp":-4.0,"bands":[{"id":0,"type":0,"freq":58.0,"q":0.75,"gain":-1.1,"enabled":true},{"id":1,"type":0,"freq":125.0,"q":0.85,"gain":0.8,"enabled":true},{"id":2,"type":0,"freq":200.0,"q":1.4,"gain":1.3,"enabled":true},{"id":3,"type":0,"freq":310.0,"q":2.0,"gain":-1.1,"enabled":true},{"id":4,"type":0,"freq":420.0,"q":1.6,"gain":1.5,"enabled":true},{"id":5,"type":0,"freq":560.0,"q":1.4,"gain":1.4,"enabled":true},{"id":6,"type":0,"freq":800.0,"q":2.0,"gain":-0.3,"enabled":true},{"id":7,"type":0,"freq":1250.0,"q":1.2,"gain":0.2,"enabled":true},{"id":8,"type":0,"freq":1800.0,"q":1.2,"gain":0.2,"enabled":true},{"id":9,"type":0,"freq":2300.0,"q":1.2,"gain":-0.4,"enabled":true},{"id":10,"type":1,"freq":100,"q":0.71,"gain":0,"enabled":true},{"id":11,"type":0,"freq":1000,"q":0.71,"gain":0,"enabled":true},{"id":12,"type":2,"freq":10000,"q":0.71,"gain":0,"enabled":true},{"id":13,"type":4,"freq":250,"q":0.71,"gain":0,"enabled":true},{"id":14,"type":3,"freq":2500,"q":0.71,"gain":0,"enabled":true}]},{"name":"Cinema","preamp":-6.5,"bands":[{"id":0,"type":0,"freq":58.0,"q":0.75,"gain":4.7,"enabled":true},{"id":1,"type":0,"freq":125.0,"q":0.85,"gain":-1.1,"enabled":true},{"id":2,"type":0,"freq":200.0,"q":1.4,"gain":-2.1,"enabled":true},{"id":3,"type":0,"freq":310.0,"q":2.0,"gain":-5.6,"enabled":true},{"id":4,"type":0,"freq":420.0,"q":1.6,"gain":-0.9,"enabled":true},{"id":5,"type":0,"freq":560.0,"q":1.4,"gain":0.1,"enabled":true},{"id":6,"type":0,"freq":800.0,"q":2.0,"gain":-2.5,"enabled":true},{"id":7,"type":0,"freq":1250.0,"q":1.2,"gain":1.5,"enabled":true},{"id":8,"type":0,"freq":1800.0,"q":1.2,"gain":2.3,"enabled":true},{"id":9,"type":0,"freq":2300.0,"q":1.2,"gain":2.7,"enabled":true},{"id":10,"type":1,"freq":100,"q":0.71,"gain":0,"enabled":true},{"id":11,"type":0,"freq":1000,"q":0.71,"gain":0,"enabled":true},{"id":12,"type":2,"freq":10000,"q":0.71,"gain":0,"enabled":true},{"id":13,"type":4,"freq":250,"q":0.71,"gain":0,"enabled":true},{"id":14,"type":3,"freq":2500,"q":0.71,"gain":0,"enabled":true}]}];
 let profiles = JSON.parse(JSON.stringify(DEFAULT_GENRE_PROFILES));
 profiles.forEach(p => {
 if (!p.bands) p.bands = createDefaultBands();
@@ -1305,25 +1414,14 @@ else p.bands.push({ id: idx, type: 0, freq: 1000, gain: 0, q: 0.707, enabled: fa
 });
 let bands = profiles[activeProfileIndex].bands;
 let activeEqBank = 'mid';
-const DEFAULT_TREB_FREQS = [1900, 2400, 3100, 3800, 5200, 6800, 8400, 10800, 13500, 16800];
-const DEFAULT_TREB_QS = [1.25, 1.20, 1.30, 1.40, 1.60, 1.55, 1.70, 1.35, 0.70, 1.10];
+const DEFAULT_TREB_FREQS = [2000,2600,3200,4500,5500,7000,9000,11500,13500,16000];
+const DEFAULT_TREB_QS = [1.0,1.2,1.3,1.8,1.7,1.3,1.2,1.0,0.7,1.0];
 const TREB_COLORS = [
 '#38bdf8', '#22d3ee', '#2dd4bf', '#34d399', '#818cf8',
 '#a78bfa', '#c084fc', '#e879f9', '#f472b6', '#fb7185'
 ];
-const DEFAULT_TREB_GAINS = [
-[0.0, 0.0, 0.0, -2.0, -1.4, 0.0, -1.2, 0.0, 0.8, 0.0],
-[0.6, 1.0, 1.4, -1.6, -0.8, 0.8, -1.0, 1.4, 1.5, 1.2],
-[0.5, 0.8, 0.6, -2.0, -1.4, -0.6, -1.4, 1.2, 1.0, 0.6],
-[0.8, 1.6, 1.2, -1.6, -1.0, 1.0, -0.8, 1.8, 1.8, 1.4],
-[1.2, 1.4, 1.8, -1.8, -0.8, 1.2, -1.0, 1.6, 1.4, 1.0],
-[0.6, 1.2, 0.6, -2.2, -1.6, -0.6, -1.6, 1.2, 1.2, 1.0],
-[0.4, 0.6, 1.0, -1.4, -0.6, 1.0, -1.0, 1.8, 2.2, 1.8],
-[1.0, 1.4, 1.6, -1.6, -1.0, 0.8, -1.2, 1.4, 1.2, 0.8],
-[0.8, 1.0, 1.2, -1.6, -0.8, 1.8, -0.8, 2.2, 2.2, 2.0],
-[1.2, 1.8, 0.8, -2.2, -1.8, -1.0, -1.8, 1.0, 1.2, 0.8]
-];
-let trebProfiles = Array.from({ length: 10 }, (_, pi) => ({
+const DEFAULT_TREB_GAINS = [[0.0,0.0,0.0,-2.2,-1.0,0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[1.0,0.0,0.0,-2.7,-1.9,-0.2,0.6,1.0,2.1,0.6],[0.8,0.0,-0.6,-3.7,-0.8,0.2,-0.3,-1.1,-2.5,0.2],[0.6,0.0,0.0,-2.6,-1.2,-1.0,0.4,1.0,2.3,0.4],[2.3,1.4,0.8,-3.1,-2.0,-0.6,-0.4,0.8,1.6,0.2],[0.1,0.2,0.8,-1.8,-0.2,-0.1,-0.9,-1.3,-2.5,0.0],[-1.0,0.6,0.8,-1.8,-1.4,-0.4,0.2,1.0,2.5,0.0],[1.9,1.3,0.8,-0.6,-1.0,-0.4,0.2,0.2,1.2,0.2],[-1.5,0.4,0.8,-2.6,-1.6,-1.0,0.2,1.2,2.3,0.6],[4.2,2.1,0.6,-2.5,-2.7,-1.2,0.0,0.2,0.8,0.0],[0.8,-0.4,-1.1,-3.3,-0.7,-0.7,-0.9,-1.5,-2.9,0.0],[2.5,0.0,0.8,-2.1,-1.1,-1.1,-1.1,-1.5,-2.9,-0.2],[3.3,1.1,1.7,-1.6,-0.6,0.0,-0.2,-0.6,-1.5,0.0]];
+let trebProfiles = Array.from({ length: profiles.length }, (_, pi) => ({
 split_en: 1,
 bands: DEFAULT_TREB_FREQS.map((f, i) => ({
 id: i, type: (i === 8 ? 2 : 0), freq: f, q: DEFAULT_TREB_QS[i],
@@ -2935,7 +3033,8 @@ m2i2sr: parseFloat(p[3])
 if (typeof syncMonoCrossbarUi === 'function') syncMonoCrossbarUi();
 }
 }
-if (event.data.startsWith('EQ_FACTORY_INFO:') || event.data === 'PORTAL_EVT:calib_factory') {
+if (event.data === 'PORTAL_EVT:mic2' && typeof loadMic2FromEsp === 'function') { loadMic2FromEsp(true); }
+            if (event.data.startsWith('EQ_FACTORY_INFO:') || event.data === 'PORTAL_EVT:calib_factory') {
 if (typeof fetchFactoryStatus === 'function') fetchFactoryStatus();
 }
 if (event.data.startsWith('EQ_REG_VAL:')) {
@@ -5905,17 +6004,11 @@ try { tgt.blur(); } catch (_) {}
 </script>
 <script id="_calJs">
 var calTimer=0,calLast=null,calBase=null;
-var wizAbort=false,wizRunning=false,wizBest=null,wizPreBackup=null,wizLastEvalBefore=null,wizLastEvalAfter=null,wizPassesRun=0,wizMicMode=0,wizTargetPref='ref',wizEnvMode='noisy',wizDriverMode='auto',wizBoxInfo=null,wizDrvInfo=null,wizEssRaw=null;
+var wizAbort=false,wizRunning=false,wizBest=null,wizPreBackup=null,wizLastEvalBefore=null,wizLastEvalAfter=null,wizPassesRun=0,wizMicMode=0,wizTargetPref='ref',wizEnvMode='noisy',wizDriverMode='auto',wizBoxInfo=null,wizDrvInfo=null,wizEssRaw=null,wizEssRight=null,wizRbData=null;
 var eqFactoryState={has_factory:false,factory:null};
 
-const CAL_OEM_DEF=[
-[0,48,1.00,0.0,1],[0,76,0.90,3.0,1],[0,118,1.00,1.8,1],[0,168,1.50,-1.6,1],[0,285,1.45,-5.2,1],
-[0,420,1.50,0.0,1],[0,590,0.85,-5.0,1],[0,850,1.15,0.0,1],[0,1150,1.05,3.2,1],[0,1950,1.10,0.0,1]
-];
-const CAL_OEM_TREB_DEF=[
-[0,1900,1.25,0.0,1],[0,2400,1.20,0.0,1],[0,3100,1.30,0.0,1],[0,3800,1.40,-2.0,1],[0,5200,1.60,-1.4,1],
-[0,6800,1.55,0.0,1],[0,8400,1.70,-1.2,1],[0,10800,1.35,0.0,1],[2,13500,0.70,0.8,1],[0,16800,1.10,0.0,1]
-];
+const CAL_OEM_DEF=[[0,58.0,0.75,0.8,1],[0,125.0,0.85,0.0,1],[0,200.0,1.4,-1.0,1],[0,310.0,2.0,-3.0,1],[0,420.0,1.6,0.0,1],[0,560.0,1.4,0.0,1],[0,800.0,2.0,-2.0,1],[0,1250.0,1.2,0.0,1],[0,1800.0,1.2,0.0,1],[0,2300.0,1.2,0.0,1]];
+const CAL_OEM_TREB_DEF=[[0,2000.0,1.0,0.0,1],[0,2600.0,1.2,0.0,1],[0,3200.0,1.3,0.0,1],[0,4500.0,1.8,-2.2,1],[0,5500.0,1.7,-1.0,1],[0,7000.0,1.3,0.0,1],[0,9000.0,1.2,0.0,1],[0,11500.0,1.0,0.0,1],[2,13500.0,0.7,0.0,1],[0,16000.0,1.0,0.0,1]];
 const clampCal=(v,lo,hi)=>Math.max(lo,Math.min(hi,Number.isFinite(v)?v:lo));
 
 function calcBiquadMagDb(t,fc,q,g,f){
@@ -5946,39 +6039,77 @@ if(sTw>mx)mx=sTw;
 return Math.round(clampCal(-(mx+1.8),-12.5,-2.8)*10)/10;
 }
 function expectedMicTarget(freq,micMode,tonePref){
+// Psychoacoustic target tailored for Bipolar side-firing + central BB3 PR (micMode===0) vs 0deg on-axis (micMode===1)
 let tgt=0;
-if(micMode===0&&freq<135){
-const u=clampCal((135-Math.max(40,freq))/80,0,1.35);
-tgt-=10.5*Math.pow(u,1.75);
-}else if(freq<75){
+if(micMode===0){
+if(freq<120){
+const u=clampCal((120-Math.max(40,freq))/70,0,1.25);
+tgt-=9.2*Math.pow(u,1.72);
+}
+if(freq>=54&&freq<=190){
+const bassPref=(tonePref==='warm')?2.6:((tonePref==='vocal')?0.9:1.8);
+tgt+=bassPref*Math.sin(Math.PI*clampCal((freq-50)/142,0,1));
+}
+// Listener Comfort Tilt (-0.65 dB/oct from 250 Hz upward -> prevents metallic glare on ears)
+if(freq>250)tgt-=Math.min(3.8,0.65*Math.log2(freq/250));
+if(tonePref==='vocal'&&freq>=650&&freq<=2000){
+tgt+=0.7*Math.sin(Math.PI*clampCal((freq-650)/1350,0,1));
+}
+// Presence Glare Ease Dip (2.1..4.2 kHz ear-canal resonance comfort zone)
+if(freq>=2000&&freq<=4300){
+const dip=(tonePref==='warm')?-2.2:((tonePref==='vocal')?-1.0:-1.7);
+tgt+=dip*Math.sin(Math.PI*clampCal((freq-2000)/2300,0,1));
+}
+// Natural 90deg baffle grazing & pinhole HF rolloff above 5.2 kHz (never force-boosted on-axis!)
+if(freq>5200){
+tgt-=Math.min(28.0,16.0*Math.log2(freq/5200));
+}
+return tgt;
+}
+if(freq<75){
 tgt-=7.5*Math.log2(75/Math.max(40,freq));
 }
 if(freq>=52&&freq<=200){
 const bassPref=(tonePref==='warm')?2.2:((tonePref==='vocal')?0.5:1.4);
 tgt+=bassPref*Math.sin(Math.PI*clampCal((freq-48)/155,0,1));
 }
+if(freq>250)tgt-=Math.min(4.2,0.55*Math.log2(freq/250));
 if(tonePref==='vocal'&&freq>=650&&freq<=2200){
 tgt+=0.8*Math.sin(Math.PI*clampCal((freq-650)/1550,0,1));
 }
-if(freq>=1900&&freq<=5000){
-const dip=(tonePref==='warm')?-1.7:((tonePref==='vocal')?-0.6:-1.3);
-tgt+=dip*Math.sin(Math.PI*clampCal((freq-1900)/3100,0,1));
+if(freq>=2000&&freq<=4600){
+const dip=(tonePref==='warm')?-2.0:((tonePref==='vocal')?-0.8:-1.4);
+tgt+=dip*Math.sin(Math.PI*clampCal((freq-2000)/2600,0,1));
 }
-if(micMode===0&&freq>4600){
-tgt-=Math.min(30.0,18.0*Math.log2(freq/4600));
-}else if(micMode===1&&freq>6000){
-const hfTilt=(tonePref==='warm')?2.6:1.8;
-tgt-=Math.min(7.5,hfTilt*Math.log2(freq/6000));
+if(freq>6500){
+const hfTilt=(tonePref==='warm')?2.4:1.6;
+tgt-=Math.min(7.5,hfTilt*Math.log2(freq/6500));
 }
 return tgt;
 }
 function drvPassRange(micMode,drv){
-let fLo=(micMode===0)?90:65,fHi=(micMode===0)?4200:10000;
+let fLo=(micMode===0)?75:65,fHi=(micMode===0)?5400:10000;
 if(drv){
 if(drv.wfLo>fLo&&drv.wfLo<240)fLo=drv.wfLo;
-if(drv.twHi<fHi&&drv.twHi>2500)fHi=drv.twHi;
+if(drv.twHi<fHi&&drv.twHi>2800)fHi=drv.twHi;
 }
 return{fLo,fHi};
+}
+function buildHybridPts(lockD,essD){
+// Low end (<280 Hz): high-res Lock-In. Mid/High (>=280 Hz): Multi-Scale FDW Quasi-Anechoic ESS (zero room bounce!).
+const lPts=(lockD&&lockD.pts)?lockD.pts:[];
+const ePts=(essD&&essD.pts)?essD.pts:[];
+const eDir=(essD&&essD.ess&&essD.ess.valid&&Array.isArray(essD.ess.direct))?essD.ess.direct:null;
+if(!lPts.length)return ePts;
+if(!eDir||ePts.length!==lPts.length)return lPts;
+return lPts.map((lp,i)=>{
+const f=lp[0];
+if(f>=280&&eDir[i]>-70&&Number.isFinite(eDir[i])){
+const ep=ePts[i];
+return [f,eDir[i],lp[2],ep[3],Math.max(lp[4]||0,ep[4]||0),Math.max(lp[5]||0,ep[5]||0),Math.max(lp[6]||0,ep[6]||0)];
+}
+return lp;
+});
 }
 function medianVal(arr){if(!arr.length)return 0;const s=[...arr].sort((a,b)=>a-b);const m=s.length>>1;return(s.length&1)?s[m]:0.5*(s[m-1]+s[m]);}
 function ptSnr(p){return (p.length>=7&&Number.isFinite(p[6]))?p[6]:((p[1]||-70)-(p[3]||-80));}
@@ -6027,7 +6158,7 @@ const score=Math.round(clampCal(100-Math.max(0,rmse-1.05)*14.0,15,100));
 const label=score>=100?'Hoàn hảo (100%)':(score>=95?'Hoàn hảo (≥95%)':(score>=86?'Rất tốt':(score>=76?'Gần OK':'Cần tinh chỉnh')));
 return{rmse,score,refDb,maxLowThd,avgSnr,label};
 }
-function analyzeBoxPhysics(boxD,rawD){
+function analyzeBoxPhysics(boxD,rawD,essLeftD,essRightD){
 const boxPts=(boxD&&boxD.pts)?boxD.pts:[];
 const rawPts=(rawD&&rawD.pts)?rawD.pts:[];
 const boxAmb=(boxD&&boxD.amb!==undefined)?boxD.amb:-70;
@@ -6035,24 +6166,44 @@ const rawAmb=(rawD&&rawD.amb!==undefined)?rawD.amb:-70;
 const lowSrc=boxPts.length>=12?boxPts:rawPts;
 const lowAmb=boxPts.length>=12?boxAmb:rawAmb;
 
-// 1. Upper Bass Peak Fp (58..115Hz) & Passive Radiator / Helmholtz Fb (40..98Hz)
+// Use firmware passband-normalized box analysis when available (no fake 863% THD at BB3 cone notch!)
+let bestFb=64,fpHz=70,fbThd=15;
+if(boxD&&boxD.box&&boxD.box.valid){
+bestFb=boxD.box.fb_hz||64;
+fpHz=boxD.box.fp_hz||70;
+fbThd=boxD.box.fb_thd||15;
+}else{
 const low=lowSrc.filter(p=>p[0]>=35&&p[0]<=120);
 let fpPt=low[low.length-1]||[72,-28,0,-65,5,5,12];
 let fpSpl=-999;
+for(const p of low){if(p[0]>=62&&p[0]<=115&&ptSnr(p)>=8.0&&p[1]>fpSpl){fpSpl=p[1];fpPt=p;}}
+fpHz=Math.round(fpPt[0]);
+let bestFbSc=-1e9;
+const pbArr=lowSrc.filter(p=>p[0]>=125&&p[0]<=224&&ptSnr(p)>=10).map(p=>p[1]);
+const pbRef=pbArr.length?medianVal(pbArr):-20;
 for(const p of low){
-if(p[0]>=58&&p[0]<=115&&ptSnr(p)>=8.0&&p[1]>fpSpl){fpSpl=p[1];fpPt=p;}
-}
-let bestFb=64,bestFbSc=-1e9,fbThd=15;
-for(const p of low){
-if(p[0]<40||p[0]>Math.min(98,fpPt[0]+4))continue;
-const t2=p[4]||0,t3=p[5]||0;
-const thdW=0.72*t2+0.28*t3;
-const dipDb=Math.max(0,fpPt[1]-p[1]);
+if(p[0]<42||p[0]>Math.min(96,fpHz+2))continue;
+const rawH=Math.hypot(p[4]||0,p[5]||0);
+const hAbs=p[1]+20*Math.log10(Math.max(0.01,rawH)/100);
+const hPb=Math.min(120,100*Math.pow(10,(hAbs-pbRef)/20));
+const dipDb=Math.max(0,fpSpl-p[1]);
 const turb=Math.max(0,p[3]-lowAmb);
-const sc=thdW*1.1+dipDb*1.4+turb*0.8;
-if(sc>bestFbSc){bestFbSc=sc;bestFb=Math.round(p[0]);fbThd=Math.hypot(t2,t3);}
+const sc=dipDb*1.65+hPb*0.65+turb*0.55;
+if(sc>bestFbSc){bestFbSc=sc;bestFb=Math.round(p[0]);fbThd=hPb;}
 }
-const subRec=Math.round(clampCal(bestFb*(fbThd>85?0.78:0.75),44,54));
+}
+const subRec=Math.round(clampCal(bestFb*(fbThd>28?0.80:0.76),46,56));
+
+// Compute Left vs Right low-end balance delta (detects leaky chamber / PR mismatch on Bipolar box)
+let lrLowDelta=null;
+if(essLeftD&&essLeftD.pts&&essRightD&&essRightD.pts&&essLeftD.pts.length===essRightD.pts.length){
+const diffs=[];
+for(let i=0;i<essLeftD.pts.length;i++){
+const f=essLeftD.pts[i][0];
+if(f>=56&&f<=140)diffs.push(essLeftD.pts[i][1]-essRightD.pts[i][1]);
+}
+if(diffs.length)lrLowDelta=Math.round(medianVal(diffs)*10)/10;
+}
 
 // 2. Standing-wave Cavity & Panel Peaks in 155..1650 Hz (estimate center fc, prominence dB, -3.5dB bandwidth Q)
 const allP=[];
@@ -6089,7 +6240,7 @@ const rSrc=rawPts.length?rawPts:lowSrc;
 const avgSnr=rSrc.length?(rSrc.reduce((s,p)=>s+ptSnr(p),0)/rSrc.length):0;
 const retries=(rawD&&rawD.retries?rawD.retries:0)+(boxD&&boxD.retries?boxD.retries:0);
 return{
-fb_hz:bestFb,fp_hz:Math.round(fpPt[0]),sub_fc:subRec,fb_thd:Math.round(fbThd*10)/10,
+fb_hz:bestFb,fp_hz:fpHz,sub_fc:subRec,fb_thd:Math.round(fbThd*10)/10,lr_low_db:lrLowDelta,
 res1_hz:boxPeaks[0]?boxPeaks[0].fc:295,res1_db:boxPeaks[0]?boxPeaks[0].prom:0,res1_q:boxPeaks[0]?boxPeaks[0].q:1.4,
 res2_hz:boxPeaks[1]?boxPeaks[1].fc:630,res2_db:boxPeaks[1]?boxPeaks[1].prom:0,
 null_hz:worstNullHz,null_db:Math.round(worstNullDb*10)/10,
@@ -6133,38 +6284,48 @@ return{inv:bestRow[0]?1:0,us:Math.round(bestRow[1]),score:bestSc,rip:bestRow[4],
 function analyzeBlindDrivers(wfD,twD,micMode){
 const wf=(wfD&&wfD.pts)?wfD.pts:[],tw=(twD&&twD.pts)?twD.pts:[];
 const wfMid=wf.filter(p=>p[0]>=250&&p[0]<=1150&&ptSnr(p)>=8).map(p=>p[1]);
-const wfPass=wfMid.length?medianVal(wfMid):-22;
+const wfPass=wfMid.length?medianVal(wfMid):-20;
 let wfLo=75,wfHi=4200;
 for(const p of wf){if(p[0]>=45&&p[0]<=200&&ptSnr(p)>=7&&p[1]>=(wfPass-7.0)){wfLo=Math.round(p[0]);break;}}
+if(micMode===0&&wfLo>85)wfLo=80;
 for(const p of wf){
-if(p[0]<1100)continue;
-const thd=Math.hypot(p[4]||0,p[5]||0);
-if(p[1]<(wfPass-5.5)||thd>=14){wfHi=Math.round(p[0]);break;}
-}
-wfHi=clampCal(wfHi,1300,5200);
-
-const twMid=tw.filter(p=>(micMode===0?(p[0]>=2600&&p[0]<=4500):(p[0]>=3600&&p[0]<=8500))&&ptSnr(p)>=8).map(p=>p[1]);
-const twPass=twMid.length?medianVal(twMid):wfPass;
-let twLo=1600,twHi=16000;
-for(const p of tw){
 if(p[0]<1400)continue;
 const thd=Math.hypot(p[4]||0,p[5]||0);
-if(p[1]>=(twPass-4.8)&&thd<11){twLo=Math.round(p[0]);break;}
+if(p[1]<(wfPass-6.5)||thd>=8.0){wfHi=Math.round(p[0]);break;}
 }
-twLo=clampCal(twLo,1450,4200);
+wfHi=clampCal(wfHi,1600,5000);
+
+const twMid=tw.filter(p=>(micMode===0?(p[0]>=2600&&p[0]<=5200):(p[0]>=3600&&p[0]<=8500))&&ptSnr(p)>=8).map(p=>p[1]);
+const twPass=twMid.length?medianVal(twMid):wfPass;
+let twLo=2500,twHi=16000;
+// THD-aware lower crossover bound: never let tweeter run down into high-THD Fs resonance (<0.7% THD clean!)
+for(const p of tw){
+if(p[0]<1800)continue;
+const thd=Math.hypot(p[4]||0,p[5]||0);
+if(p[1]>=(twPass-5.5)&&thd<0.75){twLo=Math.round(p[0]);break;}
+}
+twLo=clampCal(twLo,2200,3600);
 for(let i=tw.length-1;i>=0;i--){
-if(tw[i][0]>=4500&&ptSnr(tw[i])>=7&&tw[i][1]>=(twPass-8.0)){twHi=Math.round(tw[i][0]);break;}
+if(tw[i][0]>=4500&&ptSnr(tw[i])>=7&&tw[i][1]>=(twPass-10.0)){twHi=Math.round(tw[i][0]);break;}
 }
-const sensDelta=clampCal((wfPass-twPass)-0.8,-9.5,4.0);
-const safeLo=Math.max(2050,Math.round(twLo*1.15));
-const safeHi=Math.min(4300,Math.round(wfHi*0.90));
-const xoCenter=(safeHi>safeLo)?Math.round(Math.sqrt(safeLo*safeHi)/100)*100:clampCal(Math.round(((safeLo+safeHi)*0.5)/100)*100,2100,4000);
+// Bipolar side mic sees Tweeter relatively hot vs 0deg front listening; anchor trim negative/smooth
+const rawDelta=(wfPass-twPass)-(micMode===0?2.6:0.8);
+const sensDelta=(micMode===0)?clampCal(rawDelta,-4.8,-0.5):clampCal(rawDelta,-8.5,2.0);
+const safeLo=Math.max(2450,Math.round(twLo*1.02));
+const safeHi=Math.min(3400,Math.round(wfHi*0.92));
+const xoCenter=(safeHi>safeLo)?Math.round(Math.sqrt(safeLo*safeHi)/100)*100:2800;
 const cands=Array.from(new Set([
-clampCal(Math.round((xoCenter*0.88)/100)*100,2050,4200),
-clampCal(xoCenter,2050,4200),
-clampCal(Math.round((xoCenter*1.16)/100)*100,2050,4200)
+clampCal(xoCenter-300,2400,3400),
+clampCal(xoCenter,2400,3400),
+clampCal(xoCenter+300,2400,3400)
 ])).sort((a,b)=>a-b);
-return{wfLo,wfHi,wfPass:Math.round(wfPass*10)/10,twLo,twHi,twPass:Math.round(twPass*10)/10,sensDelta:Math.round(sensDelta*10)/10,xoCenter,cands};
+// Sub-sample acoustic ToF delta & polarity match when ESS Left Woofer & Tweeter ran
+let tofDeltaUs=null,polMatch=null;
+if(wfD&&wfD.ess&&wfD.ess.valid&&twD&&twD.ess&&twD.ess.valid){
+tofDeltaUs=Math.round((wfD.ess.tof_ms-twD.ess.tof_ms)*1000);
+if(wfD.ess.pol&&twD.ess.pol)polMatch=(wfD.ess.pol===twD.ess.pol);
+}
+return{wfLo,wfHi,wfPass:Math.round(wfPass*10)/10,twLo,twHi,twPass:Math.round(twPass*10)/10,sensDelta:Math.round(sensDelta*10)/10,xoCenter,cands,tofDeltaUs,polMatch};
 }
 function optimizeFromPlant(measPts,measAmb,curCand,micMode,tonePref,isRaw,boxInfo,drvInfo){
 const xoFc=curCand.xo_fc||2500;
@@ -6203,42 +6364,64 @@ const ew=((p.f>=80&&p.f<=3550)?1.22:0.78)*p.conf;
 evalItems.push({f:p.f,ew,tgt:expectedMicTarget(p.f,micMode,tonePref),ker});
 }
 const midIdx=[];for(let i=0;i<plant.length;i++)if(plant[i].f>=500&&plant[i].f<=Math.min(2200,xoFc*0.95)&&plant[i].valid)midIdx.push(i);
-// Dedicated 10 Mid-Bass Brackets (warm sub/upper-bass protection + low-ringing box resonance damping)
+// Dedicated 10 Mid-Bass Brackets (surgical anti-spill Q on box modes + null protection + warm bass THD3 guard)
 const fcB=[
-[Math.max(48,Math.round(fb*0.82)),Math.max(92,Math.round(fp*1.28))],
-[96,158],[160,235],[242,365],[368,435],[436,565],[570,860],[880,1450],
+[Math.max(46,Math.round(fb*0.78)),Math.min(78,Math.max(72,Math.round(fp*1.12)))],
+[96,156],[160,235],[242,365],[368,435],[445,535],[740,930],[1120,1450],
 [Math.max(1450,Math.round(xoFc*0.58)),Math.max(1850,Math.round(xoFc*0.88))],
 [Math.max(1860,Math.round(xoFc*0.85)),Math.min(4800,Math.round(xoFc*1.18))]
 ];
-const gB=[
-[-1.8,4.6],[-1.6,4.0],[-4.8,3.2],[-11.2,1.8],[-11.0,1.8],
-[-4.5,3.5],[-10.0,2.5],[-3.5,3.5],[-4.5,2.5],[-5.0,2.0]
+const gB=(micMode===0)?[
+[-1.5,1.5],[-1.5,1.2],[-3.5,0.8],[-4.5,0.0],[-4.0,0.0],
+[-1.0,1.5],[-4.0,0.0],[-3.0,0.5],[-2.5,0.8],[-2.5,0.8]
+]:[
+[-2.0,3.0],[-2.0,2.0],[-5.0,1.0],[-8.5,0.0],[-7.0,0.0],
+[-2.0,2.0],[-7.5,0.0],[-5.5,0.5],[-4.0,1.0],[-4.0,1.0]
 ];
+// Protect 450-500 Hz physical cancellation null from extra EQ cutting (never aggressively boost the null either)
+if(bx&&bx.null_hz>=420&&bx.null_hz<=530&&(bx.null_db||0)<=-4.5)gB[5][0]=0.0;
+const pkFloor=(micMode===0)?-4.5:-9.5;
 for(const pk of [pk0,pk1]){
-for(let bi=3;bi<=6;bi++)if(pk>=fcB[bi][0]&&pk<=fcB[bi][1])gB[bi][0]=-11.5;
+for(let bi=3;bi<=6;bi++)if(pk>=fcB[bi][0]&&pk<=fcB[bi][1]){gB[bi][0]=Math.min(gB[bi][0],pkFloor);gB[bi][1]=0.0;}
 }
-for(let bi=0;bi<=1;bi++){
+// Cut-Only shell resonance damping & tighter THD3 guard (softens 80-100 Hz bass hardness!)
+for(let bi=0;bi<=9;bi++){
 let maxThd=0;
 for(const p of measPts)if(p[0]>=fcB[bi][0]&&p[0]<=fcB[bi][1])maxThd=Math.max(maxThd,Math.hypot(p[4]||0,p[5]||0));
-if(maxThd>=32)gB[bi][1]=Math.min(gB[bi][1],2.4);
+if(bi===0){
+if(maxThd>=18)gB[bi][1]=Math.min(gB[bi][1],1.4);
+else if(maxThd>=12)gB[bi][1]=Math.min(gB[bi][1],2.2);
+}
+if(bi===1){
+if(maxThd>=18)gB[bi][1]=Math.min(gB[bi][1],0.0);
+else if(maxThd>=12)gB[bi][1]=Math.min(gB[bi][1],0.8);
+}
+if(bi>=7&&maxThd>=1.2)gB[bi][1]=Math.min(gB[bi][1],0.0);
 }
 const qB=[
-[0.55,1.05],[0.60,1.25],[0.70,1.75],[0.80,2.10],[0.80,2.15],
-[0.75,1.95],[0.70,2.05],[0.65,1.60],[0.70,1.75],[0.70,1.75]
+[0.55,1.00],[0.65,1.30],[0.85,1.90],[1.45,2.55],[1.55,2.55],
+[1.10,2.10],[1.65,2.55],[1.30,2.40],[0.80,1.75],[0.80,1.75]
 ];
-if(tonePref==='warm'){gB[0][1]=Math.min(gB[0][1],4.2);gB[1][1]=Math.min(gB[1][1],3.6);}
+if(tonePref==='warm'){gB[0][1]=Math.min(gB[0][1],3.2);gB[1][1]=Math.min(gB[1][1],1.6);}
 
-// Dedicated 10 Tweeter Brackets (smooth psychoacoustic treble sculpting, no sharp Q>2.1 fatigue peaks)
+// Dedicated 10 Tweeter Brackets (surgical pinhole notch on 4.5-5.6kHz without killing 10-16kHz air)
 const tFcB=[
-[Math.max(1250,Math.round(xoFc*0.72)),Math.min(2450,Math.round(xoFc*0.98))],
-[Math.max(1950,Math.round(xoFc*0.95)),Math.min(3400,Math.round(xoFc*1.32))],
-[2750,3650],[3400,4650],[4500,6200],[6000,7800],[7400,9800],[9200,12200],[11500,15200],[14200,18500]
+[Math.max(1450,Math.round(xoFc*0.72)),Math.min(2650,Math.round(xoFc*0.95))],
+[Math.max(2100,Math.round(xoFc*0.94)),Math.min(3400,Math.round(xoFc*1.22))],
+[2800,3550],[3600,4550],[4650,5650],[6300,7900],[8000,9800],[9900,12200],[12300,15000],[15100,18500]
 ];
-const tGB=[
-[-5.0,3.2],[-6.0,2.8],[-8.0,2.5],[-9.0,2.2],[-8.5,2.0],[-6.5,2.4],[-6.5,2.0],[-5.5,1.8],[-3.0,1.6],[-3.5,2.2]
+const tGB=(micMode===0)?[
+[-2.5,1.4],[-3.0,1.0],[-3.0,0.8],[-4.0,0.0],[-3.5,0.0],[-2.5,1.0],[-2.5,1.2],[-2.0,1.5],[-1.5,1.5],[-1.5,1.5]
+]:[
+[-4.5,1.8],[-5.5,1.2],[-6.8,0.8],[-11.0,0.0],[-10.5,0.0],[-6.0,1.0],[-5.5,1.0],[-5.0,1.0],[-3.0,0.8],[-3.0,1.0]
 ];
+for(let bi=0;bi<10;bi++){
+let maxThd=0;
+for(const p of measPts)if(p[0]>=tFcB[bi][0]&&p[0]<=tFcB[bi][1])maxThd=Math.max(maxThd,p[5]||0);
+if(maxThd>=1.0)tGB[bi][1]=Math.min(tGB[bi][1],0.0);
+}
 const tQB=[
-[0.65,1.65],[0.65,1.75],[0.75,1.90],[0.80,2.15],[0.80,2.15],[0.75,1.95],[0.75,1.85],[0.70,1.60],[0.55,0.85],[0.70,1.70]
+[0.65,1.50],[0.65,1.55],[0.80,1.80],[1.20,2.40],[1.20,2.40],[0.85,1.80],[0.80,1.75],[0.70,1.55],[0.55,0.85],[0.70,1.50]
 ];
 
 const next=JSON.parse(JSON.stringify(curCand));
@@ -6246,15 +6429,16 @@ next.split_peq=true;
 if(!Array.isArray(next.treb_bands)||next.treb_bands.length<10)next.treb_bands=JSON.parse(JSON.stringify(curTb));
 for(let bi=0;bi<10;bi++){
 next.bands[bi][1]=Math.round(clampCal(next.bands[bi][1],fcB[bi][0],fcB[bi][1]));
+next.bands[bi][2]=Math.round(clampCal(next.bands[bi][2],qB[bi][0],qB[bi][1])*100)/100;
 next.bands[bi][3]=clampCal(next.bands[bi][3],gB[bi][0],gB[bi][1]);
 }
 for(let bi=0;bi<10;bi++){
 next.treb_bands[bi][1]=Math.round(clampCal(next.treb_bands[bi][1],tFcB[bi][0],tFcB[bi][1]));
+next.treb_bands[bi][2]=Math.round(clampCal(next.treb_bands[bi][2],tQB[bi][0],tQB[bi][1])*100)/100;
 next.treb_bands[bi][3]=clampCal(next.treb_bands[bi][3],tGB[bi][0],tGB[bi][1]);
 }
 
 const ys=new Float64Array(plant.length);
-const eqMbCache=new Float64Array(plant.length),eqTwCache=new Float64Array(plant.length);
 const evalCost=(bnds,tbnds,trVal,mdVal)=>{
 let mxEq=0,sumPosG=0;
 for(let bi=0;bi<10;bi++)if(bnds[bi][4]&&bnds[bi][3]>0)sumPosG+=bnds[bi][3];
@@ -6273,18 +6457,31 @@ let sw=0,ss=0;
 for(const it of evalItems){
 let sm=0;for(const [vi,kw] of it.ker)sm+=kw*(ys[vi]-rD);
 const e=sm-it.tgt;
-const inNull=(bx&&bx.null_hz&&bx.null_db<-5.5&&Math.abs(it.f-bx.null_hz)/bx.null_hz<0.07);
-const wAsym=(e>0)?1.28:((e<-2.5)?(inNull?0.30:0.78):0.98);
+const inNull=(bx&&bx.null_hz&&bx.null_db<-4.5&&Math.abs(it.f-bx.null_hz)/bx.null_hz<0.07);
+const wAsym=(e>0)?1.32:((e<-2.5)?(inNull?0.28:0.78):0.98);
 const wEff=it.ew*wAsym;
 sw+=wEff;ss+=wEff*e*e;
 }
-const headroomPen=Math.max(0,mxEq-4.8)*0.20+Math.max(0,sumPosG-14.0)*0.028;
-let sharpPen=0;
+const headroomPen=Math.max(0,mxEq-4.2)*0.22+Math.max(0,sumPosG-10.0)*0.04;
+// Anti-scoop guard: prevent global -12 dB midband trenches that distort bass-to-mid balance
+let sumMbCut=0;for(let bi=2;bi<=7;bi++)if(bnds[bi][4]&&bnds[bi][3]<0)sumMbCut+=bnds[bi][3];
+const scoopPen=Math.max(0,(-sumMbCut/6.0)-3.6)*0.08;
+let sharpPen=0,adjPen=0;
 for(let bi=0;bi<10;bi++){
-if(bnds[bi][4]&&Math.abs(bnds[bi][3])>6.5&&bnds[bi][2]>1.6)sharpPen+=0.008*Math.pow(Math.abs(bnds[bi][3])-6.5,2)*(bnds[bi][2]-1.5);
-if(tbnds[bi][4]&&Math.abs(tbnds[bi][3])>5.5&&tbnds[bi][2]>1.7)sharpPen+=0.008*Math.pow(Math.abs(tbnds[bi][3])-5.5,2)*(tbnds[bi][2]-1.6);
+const isRes=(bi===3||bi===4||bi===6||bi===7);
+if(bnds[bi][4]){
+if(isRes){if(Math.abs(bnds[bi][3])>9.5&&bnds[bi][2]>2.4)sharpPen+=0.015*(bnds[bi][2]-2.4);}
+else if(Math.abs(bnds[bi][3])>5.0&&bnds[bi][2]>1.55)sharpPen+=0.012*Math.pow(Math.abs(bnds[bi][3])-5.0,2)*(bnds[bi][2]-1.45);
 }
-return (sw>0?Math.sqrt(ss/sw):9.9)+headroomPen+sharpPen;
+const isTRes=(bi===3||bi===4);
+if(tbnds[bi][4]){
+if(isTRes){if(Math.abs(tbnds[bi][3])>9.0&&tbnds[bi][2]>2.3)sharpPen+=0.015*(tbnds[bi][2]-2.3);}
+else if(Math.abs(tbnds[bi][3])>4.5&&tbnds[bi][2]>1.55)sharpPen+=0.012*Math.pow(Math.abs(tbnds[bi][3])-4.5,2)*(tbnds[bi][2]-1.45);
+}
+if(bi>0&&bnds[bi][4]&&bnds[bi-1][4]){const dg=Math.abs(bnds[bi][3]-bnds[bi-1][3]);const lim=(bi>=3&&bi<=8)?10.5:6.5;if(dg>lim)adjPen+=0.018*Math.pow(dg-lim,2);}
+if(bi>0&&tbnds[bi][4]&&tbnds[bi-1][4]){const dg=Math.abs(tbnds[bi][3]-tbnds[bi-1][3]);const lim=(bi>=3&&bi<=6)?9.0:6.0;if(dg>lim)adjPen+=0.018*Math.pow(dg-lim,2);}
+}
+return (sw>0?Math.sqrt(ss/sw):9.9)+headroomPen+sharpPen+adjPen+scoopPen;
 };
 
 for(let it=0;it<20;it++){
@@ -6295,12 +6492,12 @@ next.bands[bi][3]=clampCal(bg+sg,gB[bi][0],gB[bi][1]);
 const c=evalCost(next.bands,next.treb_bands,next.treb_trim,next.mid_trim);if(c<bc){bc=c;bg=next.bands[bi][3];}
 }
 next.bands[bi][3]=Math.round(bg*10)/10;
-for(const sf of [-0.14,-0.05,-0.02,0.02,0.05,0.14]){
+for(const sf of [-0.12,-0.04,-0.015,0.015,0.04,0.12]){
 next.bands[bi][1]=Math.round(clampCal(bfc*(1+sf),fcB[bi][0],fcB[bi][1]));
 const c=evalCost(next.bands,next.treb_bands,next.treb_trim,next.mid_trim);if(c<bc){bc=c;bfc=next.bands[bi][1];}
 }
 next.bands[bi][1]=bfc;
-for(const sq of [-0.25,-0.10,0.10,0.25]){
+for(const sq of [-0.30,-0.12,0.12,0.30]){
 next.bands[bi][2]=Math.round(clampCal(bq+sq,qB[bi][0],qB[bi][1])*100)/100;
 const c=evalCost(next.bands,next.treb_bands,next.treb_trim,next.mid_trim);if(c<bc){bc=c;bq=next.bands[bi][2];}
 }
@@ -6313,24 +6510,28 @@ next.treb_bands[bi][3]=clampCal(bg+sg,tGB[bi][0],tGB[bi][1]);
 const c=evalCost(next.bands,next.treb_bands,next.treb_trim,next.mid_trim);if(c<bc){bc=c;bg=next.treb_bands[bi][3];}
 }
 next.treb_bands[bi][3]=Math.round(bg*10)/10;
-for(const sf of [-0.14,-0.05,0.05,0.14]){
+for(const sf of [-0.12,-0.04,0.04,0.12]){
 next.treb_bands[bi][1]=Math.round(clampCal(bfc*(1+sf),tFcB[bi][0],tFcB[bi][1]));
 const c=evalCost(next.bands,next.treb_bands,next.treb_trim,next.mid_trim);if(c<bc){bc=c;bfc=next.treb_bands[bi][1];}
 }
 next.treb_bands[bi][1]=bfc;
-for(const sq of [-0.25,0.25]){
+for(const sq of [-0.30,-0.12,0.12,0.30]){
 next.treb_bands[bi][2]=Math.round(clampCal(bq+sq,tQB[bi][0],tQB[bi][1])*100)/100;
-const c=evalCost(next.bands,next.treb_bands,next.treb_trim,next.mid_trim);if(c<bc){bc=c;bq=next.bands[bi][2];}
+const c=evalCost(next.bands,next.treb_bands,next.treb_trim,next.mid_trim);if(c<bc){bc=c;bq=next.treb_bands[bi][2];}
 }
 next.treb_bands[bi][2]=bq;
 }
+const trMax=(micMode===0)?2.0:1.8;
+const trMin=(micMode===0)?-2.0:-6.0;
+const mdMin=(micMode===0)?-1.5:-2.0;
 for(const st of [-0.8,-0.3,-0.1,0.1,0.3,0.8]){
-const ntr=Math.round(clampCal(next.treb_trim+st,-9.5,2.6)*10)/10;
+const ntr=Math.round(clampCal(next.treb_trim+st,trMin,Math.min(trMax,next.mid_trim+(micMode===0?((tonePref==='vocal')?0.0:-0.5):4.0)))*10)/10;
 if(evalCost(next.bands,next.treb_bands,ntr,next.mid_trim)<evalCost(next.bands,next.treb_bands,next.treb_trim,next.mid_trim))next.treb_trim=ntr;
 }
 for(const sm of [-0.4,-0.15,0.15,0.4]){
-const nmd=Math.round(clampCal(next.mid_trim+sm,-2.0,2.0)*10)/10;
-if(evalCost(next.bands,next.treb_bands,next.treb_trim,nmd)<evalCost(next.bands,next.treb_bands,next.treb_trim,next.mid_trim))next.mid_trim=nmd;
+const nmd=Math.round(clampCal(next.mid_trim+sm,mdMin,2.0)*10)/10;
+const effMinTr=(micMode===0)?nmd+((tonePref==='vocal')?0.0:-0.5):10.0;
+if(next.treb_trim<=effMinTr+0.01&&evalCost(next.bands,next.treb_bands,next.treb_trim,nmd)<evalCost(next.bands,next.treb_bands,next.treb_trim,next.mid_trim))next.mid_trim=nmd;
 }
 }
 next.preamp=calcSafePreampCal(next.bands,next.mid_trim,next.treb_bands,next.treb_trim);
@@ -6339,32 +6540,34 @@ return next;
 function solveInitialCandidate(rawD,phWin,xoFc,boxInfo,micMode,tonePref,drvInfo){
 const pts=rawD.pts||[],amb=rawD.amb||-70;
 const bx=boxInfo||analyzeBoxPhysics(null,rawD);
-const pk0=bx.res1_hz||280,pk1=bx.res2_hz||400;
+const pk0=bx.res1_hz||900,pk1=bx.res2_hz||315;
+const resLow=(pk1>=242&&pk1<=365)?pk1:((pk0>=242&&pk0<=365)?pk0:315);
+const resHi=(pk0>=740&&pk0<=930)?pk0:((pk1>=740&&pk1<=930)?pk1:890);
 const seedBands=[
-[0,Math.max(50,Math.min(72,Math.round((bx.fb_hz||64)*0.94))),0.75,2.0,1],
-[0,136,0.85,0.2,1],
-[0,198,1.35,-1.5,1],
-[0,(pk0>=242&&pk0<=365)?pk0:315,Math.min(2.0,bx.res1_q||1.65),(pk0>=242&&pk0<=365)?-Math.min(11.0,Math.max(4.5,(bx.res1_db||8)*0.90)):-9.2,1],
-[0,(pk1>=368&&pk1<=435)?pk1:390,1.95,(pk1>=368&&pk1<=435)?-Math.min(10.0,Math.max(3.0,(bx.res2_db||7)*0.85)):-4.2,1],
-[0,485,1.55,1.8,1],
-[0,680,1.65,-4.5,1],
-[0,960,1.00,1.0,1],
-[0,Math.round(xoFc*0.80),1.35,-0.8,1],
-[0,Math.round(xoFc*0.98),1.30,0.0,1]
+[0,Math.max(48,Math.min(72,Math.round((bx.fb_hz||64)*0.96))),0.78,1.4,1],
+[0,118,0.95,0.0,1],
+[0,192,1.50,-3.5,1],
+[0,resLow,2.15,-9.0,1],
+[0,395,2.15,-3.5,1],
+[0,485,1.60,1.0,1],
+[0,resHi,2.20,-8.5,1],
+[0,1250,1.90,-4.5,1],
+[0,Math.round(xoFc*0.80),1.40,-1.2,1],
+[0,Math.round(xoFc*0.95),1.40,-1.2,1]
 ];
 const seedTreb=[
-[0,Math.max(1650,Math.round(xoFc*0.86)),1.05,-0.4,1],
+[0,Math.max(1650,Math.round(xoFc*0.86)),1.05,-0.5,1],
 [0,Math.min(3100,Math.round(xoFc*1.12)),1.35,-1.0,1],
-[0,3100,1.35,-0.6,1],
-[0,3950,1.45,-2.0,1],
-[0,5200,1.75,-2.0,1],
-[0,6500,1.50,0.4,1],
-[0,8100,1.45,-0.6,1],
-[0,10200,1.00,-0.6,1],
-[2,13600,0.70,(tonePref==='warm'?-0.6:(tonePref==='vocal'?0.2:-0.4)),1],
-[0,16000,1.00,0.0,1]
+[0,3150,1.40,-0.6,1],
+[0,4450,1.85,-4.5,1],
+[0,5150,1.85,-5.0,1],
+[0,6800,1.30,-2.5,1],
+[0,8200,1.20,-1.6,1],
+[0,10200,1.00,-1.0,1],
+[2,13400,0.70,(tonePref==='warm'?-0.6:(tonePref==='vocal'?0.2:-0.4)),1],
+[0,15800,1.00,0.0,1]
 ];
-const trimSeed=(drvInfo&&Number.isFinite(drvInfo.sensDelta))?clampCal(drvInfo.sensDelta,-6.0,2.4):(micMode===0?1.8:-1.5);
+const trimSeed=(drvInfo&&Number.isFinite(drvInfo.sensDelta))?drvInfo.sensDelta:(micMode===0?(tonePref==='warm'?-3.0:(tonePref==='vocal'?-1.2:-2.2)):-1.5);
 const seed={preamp:-5.2,treb_trim:trimSeed,mid_trim:0.0,bass_trim:0.0,xo_fc:xoFc,sub_fc:bx.sub_fc||49,xo_slope:2,inv:phWin.inv,sub_en:1,sb_en:0,phase_us:phWin.us,split_peq:true,bands:seedBands,treb_bands:seedTreb};
 return optimizeFromPlant(pts,amb,seed,micMode,tonePref,true,bx,drvInfo);
 }
@@ -6415,8 +6618,8 @@ const st=await fetch(url,{method:'POST',headers:{'Content-Type':'application/jso
 if(!st||!st.ok)throw new Error((st&&st.err)||'HTTP_FAIL');
 return await waitFactoryOp(st.seq||0);
 }
-async function runSingleSweepWait(mode,level,xo,onTick){
-const body=`mode=${encodeURIComponent(mode)}&level=${encodeURIComponent(level)}&xo_fc=${encodeURIComponent(xo)}`;
+async function runSingleSweepWait(mode,level,xo,onTick,ch,keepPwr){
+const body=`mode=${encodeURIComponent(mode)}&level=${encodeURIComponent(level)}&xo_fc=${encodeURIComponent(xo)}&ch=${encodeURIComponent(ch||0)}&keep=${keepPwr?1:0}`;
 const r=await fetch('/api/calib/start',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body}).then(x=>x.json());
 if(!r||!r.ok)throw new Error((r&&r.err)||'SWEEP_START_FAIL');
 while(!wizAbort){
@@ -6445,13 +6648,14 @@ else if(i===activeIdx)el.classList.add('run');
 async function startAutoCalibWizard(){
 if(wizRunning)return;
 clearTimeout(calTimer);
-wizRunning=true;wizAbort=false;wizBest=null;wizPassesRun=0;wizBoxInfo=null;wizDrvInfo=null;wizEssRaw=null;
+wizRunning=true;wizAbort=false;wizBest=null;wizPassesRun=0;wizBoxInfo=null;wizDrvInfo=null;wizEssRaw=null;wizEssRight=null;wizRbData=null;
 wizMicMode=parseInt(document.getElementById('selWizardMic').value||'0',10)||0;
 wizTargetPref=document.getElementById('selWizardTarget').value||'ref';
 wizEnvMode=(document.getElementById('selWizardEnv')?.value)||'noisy';
 wizDriverMode=(document.getElementById('selWizardDriver')?.value)||'auto';
-const boxLv=(wizEnvMode==='noisy')?-13:-15;
-const linLv=(wizEnvMode==='noisy')?-15:-16;
+const isSide=(wizMicMode===0);
+const boxLv=(wizEnvMode==='noisy')?-15:-16;
+const linLv=(wizEnvMode==='noisy')?-16:-17;
 wizPreBackup=captureCurrentP0Backup();
 document.getElementById('btnAutoCalStart').disabled=true;
 document.getElementById('btnAutoCalStop').disabled=false;
@@ -6462,40 +6666,48 @@ renderBoxResPanel(null);
 const pill=document.getElementById('calStatePill');
 const prog=document.getElementById('wizProg');
 try{
-const initXo=wizPreBackup.xo_fc||2500;
+const initXo=Math.max(2400,wizPreBackup.xo_fc||2800);
 setWizStep(1,0);
-pill.textContent='Bước 1/5: Quét cộng hưởng box Fb & méo THD (35–400Hz)...';prog.value=4;
-const boxD=await runSingleSweepWait(7,boxLv,initXo,d=>{prog.value=Math.round((d.pct||0)*0.08);});
-pill.textContent='Bước 1/5: Đang quét đáp tuyến xung ESS & Waterfall CSD (~3s)...';prog.value=10;
-wizEssRaw=await runSingleSweepWait(10,linLv,initXo,d=>{prog.value=8+Math.round((d.pct||0)*0.10);}).catch(()=>null);
-pill.textContent='Bước 1/5: Đang đo đáp tuyến Lock-In chống nhiễu (40–16kHz)...';prog.value=18;
-const rawD=await runSingleSweepWait(0,linLv,initXo,d=>{prog.value=18+Math.round((d.pct||0)*0.12);});
+pill.textContent='Bước 1/5: Quét cộng hưởng BB3 Fb & vách 3D (35–400Hz)...';prog.value=3;
+const boxD=await runSingleSweepWait(7,boxLv,initXo,d=>{prog.value=Math.round((d.pct||0)*0.07);},0,true);
+pill.textContent='Bước 1/5: Kiểm tra rè vách / Rub & Buzz (40–250Hz)...';prog.value=8;
+wizRbData=await runSingleSweepWait(16,-14,initXo,d=>{prog.value=8+Math.round((d.pct||0)*0.05);},isSide?1:0,true).catch(()=>null);
+pill.textContent=isSide?'Bước 1/5: Quét ESS FDW Kênh Trái (khử lược L−R)...':'Bước 1/5: Quét xung ESS FDW & CSD...';prog.value=13;
+wizEssRaw=await runSingleSweepWait(isSide?12:10,linLv,initXo,d=>{prog.value=13+Math.round((d.pct||0)*0.08);},isSide?1:0,true).catch(()=>null);
+if(isSide&&!wizAbort){
+pill.textContent='Bước 1/5: Quét ESS Kênh Phải (so sánh đối xứng)...';prog.value=21;
+wizEssRight=await runSingleSweepWait(13,linLv,initXo,d=>{prog.value=21+Math.round((d.pct||0)*0.04);},2,true).catch(()=>null);
+}
+pill.textContent=isSide?'Bước 1/5: Lock-In Kênh Trái độ phân giải trầm cao...':'Bước 1/5: Lock-In chống nhiễu (40–16kHz)...';prog.value=25;
+const rawLock=await runSingleSweepWait(isSide?4:0,linLv,initXo,d=>{prog.value=25+Math.round((d.pct||0)*0.07);},isSide?1:0,true);
+const rawD=JSON.parse(JSON.stringify(rawLock));
+rawD.pts=buildHybridPts(rawLock,wizEssRaw);
 if(wizEssRaw&&wizEssRaw.ess)rawD.ess=wizEssRaw.ess;
 calLast=rawD;calBase=JSON.parse(JSON.stringify(rawD));drawCalibCanvas();
 document.getElementById('btnCalPin').disabled=false;
 document.getElementById('btnCalCsv').disabled=false;
-wizBoxInfo=analyzeBoxPhysics(boxD,rawD);
+wizBoxInfo=analyzeBoxPhysics(boxD,rawD,wizEssRaw,wizEssRight);
 wizLastEvalBefore=evalCurveQuality(rawD.pts,rawD.amb,wizMicMode,wizTargetPref,null);
 document.getElementById('kpiBefore').textContent=`RMSE ${wizLastEvalBefore.rmse.toFixed(1)}dB (${wizLastEvalBefore.score}%)`;
 renderBoxResPanel(wizBoxInfo,initXo,wizBoxInfo.sub_fc,wizBoxInfo.avg_snr,rawD.max_pk);
 
 setWizStep(2,1);
-let xoCands=Array.from(new Set([2200,initXo,2800])).sort((a,b)=>a-b);
+let xoCands=[2500,2800,3100];
 if(wizDriverMode==='auto'&&!wizAbort){
-pill.textContent='Bước 2/5: Nhận diện củ loa Trầm/Trung (tắt Tweeter)...';prog.value=31;
-const wfD=await runSingleSweepWait(2,linLv,initXo,d=>{prog.value=31+Math.round((d.pct||0)*0.07);});
-pill.textContent='Bước 2/5: Nhận diện củ loa Tweeter (bảo vệ -19dBFS)...';prog.value=38;
-const twD=await runSingleSweepWait(3,-19,initXo,d=>{prog.value=38+Math.round((d.pct||0)*0.05);});
+pill.textContent=isSide?'Bước 2/5: ESS riêng Mid-Bass Trái (ToF & breakup)...':'Bước 2/5: Đo riêng củ Mid-Bass...';prog.value=33;
+const wfD=await runSingleSweepWait(isSide?14:2,linLv,initXo,d=>{prog.value=33+Math.round((d.pct||0)*0.06);},isSide?1:0,true);
+pill.textContent=isSide?'Bước 2/5: ESS riêng Tweeter Trái (ToF & THD)...':'Bước 2/5: Đo riêng Tweeter (-19dBFS)...';prog.value=39;
+const twD=await runSingleSweepWait(isSide?15:3,-19,initXo,d=>{prog.value=39+Math.round((d.pct||0)*0.05);},isSide?1:0,true);
 wizDrvInfo=analyzeBlindDrivers(wfD,twD,wizMicMode);
 xoCands=wizDrvInfo.cands;
 wizLastEvalBefore=evalCurveQuality(rawD.pts,rawD.amb,wizMicMode,wizTargetPref,wizDrvInfo);
 document.getElementById('kpiBefore').textContent=`RMSE ${wizLastEvalBefore.rmse.toFixed(1)}dB (${wizLastEvalBefore.score}%)`;
 }
-let bestXo=xoCands[0]||initXo,bestPh={inv:0,us:45,score:-9999,rip:99};
+let bestXo=xoCands[1]||xoCands[0]||2800,bestPh={inv:0,us:95,score:-9999,rip:99};
 for(let xi=0;xi<xoCands.length&&!wizAbort;xi++){
 const xTest=xoCands[xi];
-pill.textContent=`Bước 2/5: Quét XO ${xTest}Hz & pha 5µs (${xi+1}/${xoCands.length})...`;
-const phD=await runSingleSweepWait(6,linLv,xTest,d=>{prog.value=43+Math.round(((xi+(d.pct||0)/100)/xoCands.length)*15);});
+pill.textContent=`Bước 2/5: Quét Pha Dual-APF XO ${xTest}Hz (0–250µs, ${xi+1}/${xoCands.length})...`;
+const phD=await runSingleSweepWait(6,linLv,xTest,d=>{prog.value=44+Math.round(((xi+(d.pct||0)/100)/xoCands.length)*15);},isSide?1:0,true);
 const candPh=chooseSmoothPhase(phD);
 if(candPh.score>bestPh.score){bestPh=candPh;bestXo=xTest;}
 }
@@ -6515,9 +6727,9 @@ res1_db:bx.res1_db||0,res2_db:bx.res2_db||0,null_db:bx.null_db||0,avg_snr:(wizBe
 for(let pass=1;pass<=4&&!wizAbort;pass++){
 wizPassesRun=pass;
 setWizStep(3,2);
-pill.textContent=`Bước 3/5: Chỉnh 20-Band Dual PEQ vòng ${pass}/4...`;
+pill.textContent=`Bước 3/5: Chỉnh 20-Band Dual PEQ vòng ${pass}/4 (${isSide?'Left-Only':'Both'})...`;
 await postFactoryApi('/api/calib/apply',withBoxPayload(cand));
-const dspLin=await runSingleSweepWait(8,linLv,bestXo,d=>{prog.value=58+Math.round(((pass-1)*6.5)+((d.pct||0)*0.065));});
+const dspLin=await runSingleSweepWait(isSide?17:8,linLv,bestXo,d=>{prog.value=59+Math.round(((pass-1)*6.0)+((d.pct||0)*0.06));},isSide?1:0,true);
 const ev=evalCurveQuality(dspLin.pts,dspLin.amb,wizMicMode,wizTargetPref,wizDrvInfo);
 const improved=(!wizBest)||(ev.rmse<(wizBest.ev.rmse-0.04));
 if(!wizBest||ev.score>wizBest.ev.score||(ev.score===wizBest.ev.score&&ev.rmse<wizBest.ev.rmse)){
@@ -6528,7 +6740,7 @@ document.getElementById('kpiAfter').textContent=`RMSE ${wizBest.ev.rmse.toFixed(
 document.getElementById('kpiPhase').textContent=`XO ${bestXo}Hz · ${wizBest.cand.inv?'180°':'0°'} @ ${wizBest.cand.phase_us}µs · Trim ${wizBest.cand.treb_trim.toFixed(1)}dB`;
 const vEl=document.getElementById('kpiVerdict');
 vEl.textContent=wizBest.ev.label;
-vEl.style.color=wizBest.ev.score>=99?'var(--pri)':(wizBest.ev.score>=95?'var(--pri)':(wizBest.ev.score>=86?'#38bdf8':(wizBest.ev.score>=76?'var(--acc)':'#fda4af')));
+vEl.style.color=wizBest.ev.score>=95?'var(--pri)':(wizBest.ev.score>=86?'#38bdf8':(wizBest.ev.score>=76?'var(--acc)':'#fda4af'));
 document.getElementById('calStatText').textContent=`20-Band EQ ${pass}/4: RMSE ${ev.rmse.toFixed(2)} dB · Điểm ${ev.score}% (SNR ${ev.avgSnr.toFixed(1)}dB)`;
 if(ev.rmse<=0.90||(pass>=2&&staleCount>=1&&ev.rmse<=1.10))break;
 if(pass<4){
@@ -6538,8 +6750,10 @@ for(let bi=0;bi<10;bi++)nextOpt.bands[bi][3]=Math.round(clampCal(0.84*nextOpt.ba
 if(Array.isArray(nextOpt.treb_bands)&&Array.isArray(wizBest.cand.treb_bands)){
 for(let bi=0;bi<10;bi++)nextOpt.treb_bands[bi][3]=Math.round(clampCal(0.84*nextOpt.treb_bands[bi][3]+0.16*wizBest.cand.treb_bands[bi][3],-15.0,6.0)*10)/10;
 }
-nextOpt.treb_trim=Math.round(clampCal(0.84*nextOpt.treb_trim+0.16*wizBest.cand.treb_trim,-9.5,2.6)*10)/10;
-nextOpt.mid_trim=Math.round(clampCal(0.84*nextOpt.mid_trim+0.16*wizBest.cand.mid_trim,-2.5,2.5)*10)/10;
+const trMax=(wizMicMode===0)?((wizTargetPref==='vocal')?0.0:-0.5):1.8;
+const mdMin=(wizMicMode===0)?-0.8:-2.0;
+nextOpt.mid_trim=Math.round(clampCal(0.84*nextOpt.mid_trim+0.16*wizBest.cand.mid_trim,mdMin,2.0)*10)/10;
+nextOpt.treb_trim=Math.round(clampCal(0.84*nextOpt.treb_trim+0.16*wizBest.cand.treb_trim,-5.0,Math.min(trMax,nextOpt.mid_trim+(wizMicMode===0?((wizTargetPref==='vocal')?0.0:-0.5):4.0)))*10)/10;
 nextOpt.preamp=calcSafePreampCal(nextOpt.bands,nextOpt.mid_trim,nextOpt.treb_bands,nextOpt.treb_trim);
 }
 cand=nextOpt;
@@ -6550,13 +6764,13 @@ if(wizBest&&!wizAbort){
 setWizStep(4,3);
 pill.textContent='Bước 4/5: Kiểm chứng Full-DSP (DRC + AGL + Clipper + XO + Excursion)...';
 await postFactoryApi('/api/calib/apply',withBoxPayload(wizBest.cand));
-let finalDsp=await runSingleSweepWait(1,linLv,bestXo,d=>{prog.value=84+Math.round((d.pct||0)*0.09);});
+let finalDsp=await runSingleSweepWait(1,linLv,bestXo,d=>{prog.value=83+Math.round((d.pct||0)*0.09);},isSide?1:0,true);
 let finalEv=evalCurveQuality(finalDsp.pts,finalDsp.amb,wizMicMode,wizTargetPref,wizDrvInfo);
-if(finalEv.score<98&&finalEv.rmse>wizBest.ev.rmse+0.25){
+if(finalEv.score<98&&finalEv.rmse>wizBest.ev.rmse+0.30){
 pill.textContent='Bước 4/5: Bù sai lệch DRC & kiểm chứng lại...';
 const compCand=refineCandidate(wizBest.cand,finalDsp,wizMicMode,wizTargetPref,wizBoxInfo,wizDrvInfo);
 await postFactoryApi('/api/calib/apply',withBoxPayload(compCand));
-const finalDsp2=await runSingleSweepWait(1,linLv,bestXo,d=>{prog.value=93+Math.round((d.pct||0)*0.03);});
+const finalDsp2=await runSingleSweepWait(1,linLv,bestXo,d=>{prog.value=92+Math.round((d.pct||0)*0.03);},isSide?1:0,true);
 const finalEv2=evalCurveQuality(finalDsp2.pts,finalDsp2.amb,wizMicMode,wizTargetPref,wizDrvInfo);
 if(finalEv2.rmse<=finalEv.rmse){
 wizBest={cand:compCand,ev:finalEv2,dspD:finalDsp2};
@@ -6565,8 +6779,8 @@ finalDsp=finalDsp2;finalEv=finalEv2;
 await postFactoryApi('/api/calib/apply',withBoxPayload(wizBest.cand));
 }
 }
-pill.textContent='Bước 4/5: Đo xung ESS hậu chỉnh (Direct 5.5ms & Waterfall CSD)...';
-const essPost=await runSingleSweepWait(11,linLv,bestXo,d=>{prog.value=96+Math.round((d.pct||0)*0.04);}).catch(()=>null);
+pill.textContent='Bước 4/5: Đo xung ESS FDW hậu chỉnh & kiểm tra đuôi ngân vỏ CSD...';
+const essPost=await runSingleSweepWait(isSide?18:11,linLv,bestXo,d=>{prog.value=95+Math.round((d.pct||0)*0.05);},isSide?1:0,false).catch(()=>null);
 if(essPost&&essPost.ess)finalDsp.ess=essPost.ess;
 else if(wizEssRaw&&wizEssRaw.ess)finalDsp.ess=wizEssRaw.ess;
 wizBest.dspD=JSON.parse(JSON.stringify(finalDsp));
@@ -6588,8 +6802,16 @@ dEl.style.display='block';
 const errAt=(ptsA,ambA,rA,f)=>(smoothRelAt(ptsA,ambA,rA,f,0.45)-expectedMicTarget(f,wizMicMode,wizTargetPref)).toFixed(1);
 const rawP=rawD.pts,rAmb=rawD.amb,rR=wizLastEvalBefore.refDb,dspP=wizBest.dspD.pts,dAmb=wizBest.dspD.amb,dR=finalEv.refDb;
 const fmtDelta=(f)=>`${errAt(rawP,rAmb,rR,f)}&rarr;<b>${errAt(dspP,dAmb,dR,f)}dB</b>`;
-const drvTxt=wizDrvInfo?` · <b>Củ loa tự dò:</b> Mid&le;${wizDrvInfo.wfHi}Hz / Treb&ge;${wizDrvInfo.twLo}Hz`:'';
-dEl.innerHTML=`<b>Chẩn đoán 20-Band Dual PEQ (${wizPassesRun} vòng Linear + Kiểm chứng Full-DSP + ESS · Điểm ${finalEv.score}%):</b><br>• <b>Thùng PR Fb:</b> ${wizBoxInfo.fb_hz}Hz (THD ${wizBoxInfo.fb_thd}%) &rarr; <b>Subsonic HPF:</b> ${wizBest.cand.sub_fc}Hz · <b>Vỏ #1/#2:</b> ${wizBoxInfo.res1_hz}Hz (+${wizBoxInfo.res1_db}dB) / ${wizBoxInfo.res2_hz}Hz (+${wizBoxInfo.res2_db}dB) · <b>Null:</b> ${wizBoxInfo.null_hz}Hz${drvTxt}<br>• <b>Trầm (125Hz):</b> ${fmtDelta(125)} · <b>Vỏ #1 (${wizBoxInfo.res1_hz}Hz):</b> ${fmtDelta(wizBoxInfo.res1_hz)} · <b>Trung trầm (560Hz):</b> ${fmtDelta(560)}<br>• <b>Giọng hát (1.1kHz):</b> ${fmtDelta(1120)} · <b>XO (${bestXo}Hz):</b> ${fmtDelta(bestXo)} · <b>Treble (3.5kHz):</b> ${fmtDelta(3550)}<br><small style="color:var(--mut)">Trầm/Trung (10B): ${wizBest.cand.bands[3][1]}Hz (${wizBest.cand.bands[3][3]}dB) &amp; ${wizBest.cand.bands[4][1]}Hz (${wizBest.cand.bands[4][3]}dB) · Cao/Treble (10B): ${wizBest.cand.treb_bands[0][1]}Hz (${wizBest.cand.treb_bands[0][3]}dB) &amp; ${wizBest.cand.treb_bands[3][1]}Hz (${wizBest.cand.treb_bands[3][3]}dB) · XO ${bestXo}Hz LR4, Pha ${wizBest.cand.inv?'180°':'0°'} @ ${wizBest.cand.phase_us}µs, Trim T:${wizBest.cand.treb_trim.toFixed(1)}dB, Preamp ${wizBest.cand.preamp}dB.</small>`;
+const drvTxt=wizDrvInfo?` · <b>Củ loa:</b> Mid&le;${wizDrvInfo.wfHi}Hz / Treb&ge;${wizDrvInfo.twLo}Hz${wizDrvInfo.tofDeltaUs!==null?` · <b>ToF &Delta;t:</b> ${wizDrvInfo.tofDeltaUs}&micro;s (${wizDrvInfo.polMatch===false?'ngược cực IR':'đồng cực IR'})`:''}`:'';
+const lrTxt=(wizBoxInfo.lr_low_db!==null&&wizBoxInfo.lr_low_db!==undefined)?` · <b>Lệch L−R trầm:</b> ${wizBoxInfo.lr_low_db>0?'+':''}${wizBoxInfo.lr_low_db}dB`:'';
+let rbTxt='';
+if(wizRbData&&Array.isArray(wizRbData.rub_buzz)&&wizRbData.rub_buzz.length){
+const worstRb=wizRbData.rub_buzz.reduce((a,b)=>b[5]>a[5]?b:a,wizRbData.rub_buzz[0]);
+const worstHo=wizRbData.rub_buzz.reduce((a,b)=>b[4]>a[4]?b:a,wizRbData.rub_buzz[0]);
+rbTxt=` · <b>Rub&amp;Buzz:</b> ${worstRb[5]>12?`<span style="color:#f59e0b">Rè HF @${worstRb[0].toFixed(0)}Hz (+${worstRb[5].toFixed(1)}dB)</span>`:`HF sạch (max +${worstRb[5].toFixed(1)}dB)`}${worstHo[4]>20?` · H4+ ${worstHo[4].toFixed(0)}%@${worstHo[0].toFixed(0)}Hz`:''}`;
+}
+const csdTxt=(finalDsp.ess&&finalDsp.ess.ring_mid!==undefined)?` · <b>Ngân vỏ CSD:</b> Mid ${finalDsp.ess.ring_mid.toFixed(1)}dB / Hi ${finalDsp.ess.ring_hi.toFixed(1)}dB`:'';
+dEl.innerHTML=`<b>Chẩn đoán Lab 20-Band Dual PEQ (${isSide?'Bipolar Left-Only FDW':'2-Way Both'} · ${wizPassesRun} vòng + Kiểm Full-DSP · Điểm ${finalEv.score}%):</b><br>• <b>Màng PR BB3 Fb:</b> ${wizBoxInfo.fb_hz}Hz (THD thật ${wizBoxInfo.fb_thd}%) &rarr; <b>Subsonic HPF:</b> ${wizBest.cand.sub_fc}Hz · <b>Vách 3D #1/#2:</b> ${wizBoxInfo.res1_hz}Hz (+${wizBoxInfo.res1_db}dB) / ${wizBoxInfo.res2_hz}Hz (+${wizBoxInfo.res2_db}dB)${lrTxt}${rbTxt}${drvTxt}${csdTxt}<br>• <b>Trầm (125Hz):</b> ${fmtDelta(125)} · <b>Vỏ #1 (${wizBoxInfo.res1_hz}Hz):</b> ${fmtDelta(wizBoxInfo.res1_hz)} · <b>Trung trầm (560Hz):</b> ${fmtDelta(560)}<br>• <b>Giọng hát (1.1kHz):</b> ${fmtDelta(1120)} · <b>XO (${bestXo}Hz):</b> ${fmtDelta(bestXo)} · <b>Treble (3.5kHz):</b> ${fmtDelta(3550)}<br><small style="color:var(--mut)">Mid-Bass (10B): ${wizBest.cand.bands[3][1]}Hz (${wizBest.cand.bands[3][3]}dB) &amp; ${wizBest.cand.bands[4][1]}Hz (${wizBest.cand.bands[4][3]}dB) · Tweeter (10B): ${wizBest.cand.treb_bands[0][1]}Hz (${wizBest.cand.treb_bands[0][3]}dB) &amp; ${wizBest.cand.treb_bands[3][1]}Hz (${wizBest.cand.treb_bands[3][3]}dB) · XO ${bestXo}Hz LR4, Dual-APF ${wizBest.cand.inv?'180°':'0°'} @ ${wizBest.cand.phase_us}µs, Trim T:${wizBest.cand.treb_trim.toFixed(1)}dB, Preamp ${wizBest.cand.preamp}dB.</small>`;
 document.getElementById('btnOpenSaveModal').style.display='inline-flex';
 openCalSaveDialog();
 }
@@ -6650,7 +6872,7 @@ const st=await postFactoryApi('/api/calib/factory/save',payload);
 document.getElementById('dlgCalSaveConfirm').close('saved');
 if(st)renderFactoryStatus(st);
 if(window.eqWebSocket&&window.eqWebSocket.readyState===WebSocket.OPEN)window.eqWebSocket.send('#EQ_GET$');
-showToast('✅ Đã lưu đè bản Factory duy nhất & đồng bộ 10 Profile + toàn bộ DSP!', '#10b981');
+showToast('✅ Đã lưu đè bản Factory duy nhất & đồng bộ 14 Profile + toàn bộ DSP!', '#10b981');
 }catch(e){
 showToast('⚠️ Lỗi lưu Factory: '+(e&&e.message||'Error'),'#f43f5e');
 }finally{btn.disabled=false;}
@@ -6730,7 +6952,7 @@ desc.innerHTML=`<div>Đang xem Profile: <b style="color:var(--pri)">${pName}</b>
 if(!dlg.open)dlg.showModal();
 }
 async function execFactoryRestore(pIdx){
-const scope=(pIdx<0)?'TẤT CẢ 10 Profile':(profiles[pIdx]?profiles[pIdx].name:`Profile ${pIdx+1}`);
+const scope=(pIdx<0)?'TẤT CẢ 14 Profile':(profiles[pIdx]?profiles[pIdx].name:`Profile ${pIdx+1}`);
 try{
 const st=await postFactoryApi('/api/calib/factory/restore',{p_idx:pIdx});
 document.getElementById('dlgFactoryReset').close('restored');
@@ -6753,23 +6975,35 @@ ctx.strokeStyle='rgba(255,255,255,0.08)';ctx.lineWidth=1;ctx.font='10px ui-monos
 if(isPh){
 const pts=d.phase.grid;const ys=pts.map(p=>p[3]);const yMax=Math.ceil((Math.max(...ys)+3)/3)*3,yMin=yMax-24;
 for(let db=yMin;db<=yMax;db+=6){const y=pad.t+(yMax-db)/24*gh;ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();ctx.fillText(db+'dB',4,y+3);}
-for(let us=0;us<=150;us+=30){const x=pad.l+(us/150)*gw;ctx.beginPath();ctx.moveTo(x,pad.t);ctx.lineTo(x,h-pad.b);ctx.stroke();ctx.fillText(us+'us',x-10,h-7);}
+for(let us=0;us<=250;us+=50){const x=pad.l+(us/250)*gw;ctx.beginPath();ctx.moveTo(x,pad.t);ctx.lineTo(x,h-pad.b);ctx.stroke();ctx.fillText(us+'us',x-10,h-7);}
 [0,1].forEach(inv=>{
 const arr=pts.filter(p=>p[0]===inv).sort((a,b)=>a[1]-b[1]);if(!arr.length)return;
 ctx.strokeStyle=inv?'#fb7185':'#38bdf8';ctx.lineWidth=2;ctx.beginPath();
-arr.forEach((p,idx)=>{const x=pad.l+(p[1]/150)*gw,y=pad.t+Math.max(0,Math.min(1,(yMax-p[3])/24))*gh;if(idx===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);});
+arr.forEach((p,idx)=>{const x=pad.l+(p[1]/250)*gw,y=pad.t+Math.max(0,Math.min(1,(yMax-p[3])/24))*gh;if(idx===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);});
 ctx.stroke();
 });
+return;
+}
+if(d&&d.mode===16&&Array.isArray(d.rub_buzz)&&d.rub_buzz.length){
+const rb=d.rub_buzz;const fMinRb=38,fMaxRb=260;
+const lxRb=(f)=>pad.l+(Math.log10(Math.max(fMinRb,Math.min(fMaxRb,f))/fMinRb)/Math.log10(fMaxRb/fMinRb))*gw;
+[40,50,63,80,100,125,160,200,250].forEach(f=>{const x=lxRb(f);ctx.beginPath();ctx.moveTo(x,pad.t);ctx.lineTo(x,h-pad.b);ctx.stroke();ctx.fillText(f,x-8,h-7);});
+for(let g=0;g<=40;g+=10){const y=pad.t+(1-g/40)*gh;ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();ctx.fillText(g+'dB',2,y+3);}
+ctx.strokeStyle='#f59e0b';ctx.lineWidth=2.4;ctx.beginPath();
+rb.forEach((p,i)=>{const x=lxRb(p[0]),y=pad.t+(1-Math.max(0,Math.min(40,p[5]))/40)*gh;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);});ctx.stroke();
+ctx.strokeStyle='#fb7185';ctx.lineWidth=1.8;ctx.setLineDash([3,3]);ctx.beginPath();
+rb.forEach((p,i)=>{const x=lxRb(p[0]),y=pad.t+(1-Math.max(0,Math.min(40,p[4]))/40)*gh;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);});ctx.stroke();ctx.setLineDash([]);
+ctx.fillStyle='#f59e0b';ctx.fillText('● Rè HF >1.8kHz (dB trên nền)   ┅ H4+ (%)',pad.l+6,pad.t+11);
 return;
 }
 const fMin=d&&d.mode===7?35:40,fMax=d&&d.mode===7?400:16000;
 const lx=(f)=>pad.l+(Math.log10(Math.max(fMin,Math.min(fMax,f))/fMin)/Math.log10(fMax/fMin))*gw;
 if(!d||d.mode!==7){
-const zLo=(wizMicMode===0)?115:75,zHi=(wizMicMode===0)?4200:10000;
+const zLo=(wizMicMode===0)?75:65,zHi=(wizMicMode===0)?5400:10000;
 const zx1=lx(zLo),zx2=lx(zHi);
 ctx.save();ctx.fillStyle='rgba(16,185,129,0.045)';ctx.fillRect(zx1,pad.t,zx2-zx1,gh);
 ctx.fillStyle='rgba(16,185,129,0.55)';ctx.font='9.5px ui-monospace,monospace';
-ctx.fillText(wizMicMode===0?'Vùng chuẩn micro hông (115Hz–4.2kHz)':'Vùng chuẩn toàn dải (75Hz–10kHz)',zx1+6,pad.t+11);
+ctx.fillText(wizMicMode===0?'Vùng chuẩn Bipolar Left-FDW (75Hz–5.4kHz)':'Vùng chuẩn toàn dải (65Hz–10kHz)',zx1+6,pad.t+11);
 ctx.restore();
 ctx.strokeStyle='rgba(255,255,255,0.08)';ctx.fillStyle='#8e9bb0';ctx.font='10px ui-monospace,monospace';
 }
@@ -6823,7 +7057,7 @@ const card=document.getElementById('csdCard'),cv=document.getElementById('csdCan
 if(!card||!cv)return;
 if(!ess||!ess.valid||!Array.isArray(ess.csd)||!ess.csd.length){card.style.display='none';return;}
 card.style.display='flex';
-if(lbl)lbl.textContent=`ToF: ${Number(ess.tof_ms||0).toFixed(2)} ms · Gate 5.5ms Direct vs 25ms CSD`;
+if(lbl)lbl.textContent=`ToF: ${Number(ess.tof_ms||0).toFixed(2)} ms · Pol ${ess.pol<0?'−':'+'} · ${ess.fdw?'Multi-FDW':'Gate 5.5ms'} · Ring Mid ${Number(ess.ring_mid||0).toFixed(1)}dB / Hi ${Number(ess.ring_hi||0).toFixed(1)}dB`;
 const r=cv.getBoundingClientRect();const w=Math.max(300,Math.round(r.width||720)),h=104;
 if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}
 const ctx=cv.getContext('2d');ctx.clearRect(0,0,w,h);
@@ -6885,10 +7119,11 @@ if(d.running)calTimer=setTimeout(pollAcousticCalib,350);
 async function startAcousticCalib(){
 if(wizRunning)return;
 clearTimeout(calTimer);
-const m=document.getElementById('selCalMode').value;
+const m=parseInt(document.getElementById('selCalMode').value,10);
 const lv=document.getElementById('selCalLevel').value;
-const xo=(typeof crossoverState!=='undefined'&&crossoverState.fc)?crossoverState.fc:2500;
-const body=`mode=${encodeURIComponent(m)}&level=${encodeURIComponent(lv)}&xo_fc=${encodeURIComponent(xo)}`;
+const xo=(typeof crossoverState!=='undefined'&&crossoverState.fc)?crossoverState.fc:2800;
+const ch=(wizMicMode===0&&(m===2||m===3||m===6||m===12||m===14||m===15||m===16||m===17||m===18))?1:(m===13||m===5?2:0);
+const body=`mode=${encodeURIComponent(m)}&level=${encodeURIComponent(lv)}&xo_fc=${encodeURIComponent(xo)}&ch=${encodeURIComponent(ch)}`;
 try{
 const r=await fetch('/api/calib/start',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body}).then(x=>x.json());
 if(r&&r.ok){showToast('🎙️ Bắt đầu quét âm học...', '#38bdf8');pollAcousticCalib();}
@@ -6940,6 +7175,8 @@ function downloadCalibCsv(){
 if(!calLast)return;let csv='';
 if(calLast.mode===6&&calLast.phase&&calLast.phase.grid){
 csv='invert,delay_us,avg_db,fc_db,ripple_db\n'+calLast.phase.grid.map(p=>p.join(',')).join('\n');
+}else if(calLast.mode===16&&calLast.rub_buzz){
+csv='freq_hz,spl_dbfs,thd2_pct,thd3_pct,ho_pct,hf_rattle_db,crest_db\n'+calLast.rub_buzz.map(p=>p.join(',')).join('\n');
 }else if(calLast.pts){
 csv='freq_hz,spl_dbfs,phase_deg,noise_dbfs,thd2_pct,thd3_pct,snr_db\n'+calLast.pts.map(p=>p.join(',')).join('\n');
 }
@@ -6970,5 +7207,1129 @@ window.addEventListener('resize',drawCalibCanvas);
 if(document.readyState==='loading')window.addEventListener('DOMContentLoaded',initCalibPanel);else initCalibPanel();
 </script>
 <script id="_mbSl">(()=>{const s=el=>{if(!el||el.type!=='range')return;const mn=el.min===''?0:+el.min,mx=el.max===''?100:+el.max,v=+el.value||0,p=(mx>mn)?Math.max(0,Math.min(100,(v-mn)*100/(mx-mn))):0;el.style.setProperty('--pct',p.toFixed(1)+'%');};const d=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');if(d&&d.set){Object.defineProperty(HTMLInputElement.prototype,'value',{configurable:true,get:d.get,set:function(v){d.set.call(this,v);if(this.type==='range')s(this);}});}document.addEventListener('input',e=>s(e.target),true);document.addEventListener('change',e=>s(e.target),true);const b=()=>document.querySelectorAll('input[type=range]').forEach(s);if(document.readyState==='loading')addEventListener('DOMContentLoaded',b);else b();addEventListener('load',b);window._syncR=b;})();</script>
+<script id="_dualMicJs">
+const DM_ISO53=[40,45,50,56,63,71,80,90,100,112,125,140,160,180,200,224,250,280,315,355,400,450,500,560,630,710,800,900,1000,1120,1250,1400,1600,1800,2000,2240,2500,2800,3150,3550,4000,4500,5000,5600,6300,7100,8000,9000,10000,11200,12500,14000,16000];
+const dmState={src:'hybrid',method:'mmm',micType:'phone',calTbl:null,calName:'',multiSets:[],mic2Pts:null,mic2Info:null,mic1Pts:null,fusedPts:null,coPeaks:[],verifyPts:null,postReal:false,lrAsymDb:null,lfsInfo:null,mic2LiveCapture:false,proView:'fr',compPts:null,compRec:'',etc:null,etcPeak:null,gd:null,stepPol:1,lrBands:null,dirSpread:null,vuStream:null,vuCtx:null,vuRaf:0,lastSourceLabel:'Dual-Mic Hybrid'};
+const dmClamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,Number.isFinite(v)?v:lo));
+
+function dmIsSecureMic(){return !!(window.isSecureContext&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia);}
+function copyExtOriginFlag(){
+const u=location.origin||'http://magicbox-6239.local';
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(()=>showToast('📋 Đã copy: '+u,'#10b981')).catch(()=>prompt('Copy URL:',u));
+else prompt('Copy URL dán vào chrome://flags:',u);
+}
+function updateCalSourceUI(){
+const src=(document.getElementById('selCalSource')?.value)||'hybrid';
+const meth=(document.getElementById('selExtMethod')?.value)||'mmm';
+dmState.src=src;dmState.method=meth;
+dmState.micType=(document.getElementById('selExtMicType')?.value)||'phone';
+const showExt=(src!=='esp');
+const pnl=document.getElementById('dualMicPanel');if(pnl)pnl.style.display=showExt?'flex':'none';
+const hd=document.getElementById('fldHybridDepth');if(hd)hd.style.display=(src==='hybrid')?'':'none';
+['fldExtMethod','fldExtMicType','fldExtTarget'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display=showExt?'':'none';});
+const espRow=document.getElementById('espMicOptsRow');if(espRow)espRow.style.display=(src==='phone')?'none':'grid';
+const mRow=document.getElementById('extMultiRow');if(mRow)mRow.style.display=(showExt&&meth==='multi')?'flex':'none';
+const sRow=document.getElementById('extSingleClearRow');if(sRow)sRow.style.display=(showExt&&meth!=='multi')?'flex':'none';
+const hint=document.getElementById('extSingleHint');
+if(hint)hint.textContent=(meth==='ess')?'Synced ESS: đặt điện thoại tĩnh 0.6 m trước loa, giữ yên lặng ~7 giây để tách phản xạ phòng (FDW).':'MMM: bấm bắt đầu rồi lia nhẹ điện thoại hình số 8 trước loa trong 15 giây (khử hố mặt bàn 450 Hz).';
+const warn=document.getElementById('extMicWarn');
+const ol=document.getElementById('extOriginLbl');if(ol)ol.textContent=location.origin||'http://magicbox-6239.local';
+if(warn)warn.style.display=(showExt&&!dmIsSecureMic())?'block':'none';
+const btn=document.getElementById('btnAutoCalStart');
+if(btn)btn.textContent=src==='hybrid'?'🎯 Đo 2-Mic & Căn Chỉnh':(src==='phone'?'📱 Đo Mic Ngoài & Căn Chỉnh':'🎯 Đo Mic ESP32 & Căn Chỉnh');
+const st1=document.getElementById('wizSt1'),st2=document.getElementById('wizSt2'),st3=document.getElementById('wizSt3');
+if(src==='phone'){if(st1)st1.textContent='1. Thu Mic 2';if(st2)st2.textContent='2. Giữ XO/Pha';if(st3)st3.textContent='3. Tối ưu 20B';}
+else if(src==='hybrid'){if(st1)st1.textContent='1. Mic 1 + Fb';if(st2)st2.textContent='2. XO/Pha + Mic 2';if(st3)st3.textContent='3. Fusion 20B';}
+else{if(st1)st1.textContent='1. Box Fb & ESS';if(st2)st2.textContent='2. Củ loa, XO & Pha';if(st3)st3.textContent='3. Dual 20B EQ';}
+}
+async function scanExtDevices(){
+if(!dmIsSecureMic()){showToast('⚠️ Cần bật chrome://flags hoặc dùng Import .csv/.wav','#f59e0b');return;}
+try{
+const st=await navigator.mediaDevices.getUserMedia({audio:true});
+st.getTracks().forEach(t=>t.stop());
+const list=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='audioinput');
+const sel=document.getElementById('selExtDevice');
+if(!sel)return;
+const prev=sel.value;
+sel.innerHTML='<option value="">Mặc định trình duyệt</option>'+list.map((d,i)=>`<option value="${d.deviceId}">${(d.label||'Mic '+(i+1)).replace(/</g,'&lt;')}</option>`).join('');
+if(prev)sel.value=prev;
+sel.innerHTML='<option value="">Mặc định trình duyệt</option>'+list.map((d,i)=>{const lbl=d.label||'Mic '+(i+1);const sp=/speakerphone/i.test(lbl);return `<option value="${d.deviceId}">${(sp?lbl+' (Khuyên dùng)':lbl).replace(/</g,'&lt;')}</option>`;}).join('');
+const usbHit=list.find(d=>/umik|imm|dayton|usb|measure|ecm/i.test(d.label||''));
+const spHit=list.find(d=>/speakerphone/i.test(d.label||''));
+if(usbHit){sel.value=usbHit.deviceId;document.getElementById('selExtMicType').value='usb';dmState.micType='usb';}
+else if(spHit&&!prev){sel.value=spHit.deviceId;}
+else if(prev){sel.value=prev;}
+showToast(`🎙️ Tìm thấy ${list.length} micro`,'#10b981');
+}catch(e){showToast('⚠️ Không mở được mic: '+(e.message||e),'#f43f5e');}
+}
+function stopExtMicMonitor(){
+if(dmState.vuRaf){cancelAnimationFrame(dmState.vuRaf);dmState.vuRaf=0;}
+if(dmState.vuStream){dmState.vuStream.getTracks().forEach(t=>t.stop());dmState.vuStream=null;}
+if(dmState.vuCtx){try{dmState.vuCtx.close();}catch(_){}dmState.vuCtx=null;}
+const bar=document.getElementById('extMicVuBar');if(bar)bar.style.width='0%';
+const btn=document.getElementById('btnExtTest');if(btn)btn.textContent='🎚️ Test VU';
+}
+async function dmOpenRawMic(){
+if(!dmIsSecureMic())throw new Error('MIC_HTTP_BLOCKED');
+const devId=document.getElementById('selExtDevice')?.value||'';
+const cons={audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:1,sampleRate:{ideal:48000}}};
+if(devId)cons.audio.deviceId={exact:devId};
+const stream=await navigator.mediaDevices.getUserMedia(cons);
+const tr=stream.getAudioTracks()[0];
+const s=tr&&tr.getSettings?tr.getSettings():{};
+const warnAgc=(s.autoGainControl===true||s.noiseSuppression===true||s.echoCancellation===true);
+return {stream,warnAgc,label:(tr&&tr.label)||'Mic'};
+}
+async function toggleExtMicMonitor(){
+if(dmState.vuStream){stopExtMicMonitor();return;}
+try{
+const {stream,warnAgc,label}=await dmOpenRawMic();
+dmState.vuStream=stream;
+const ctx=new (window.AudioContext||window.webkitAudioContext)({sampleRate:48000});
+if(ctx.state==='suspended')await ctx.resume();
+dmState.vuCtx=ctx;
+const src=ctx.createMediaStreamSource(stream);
+const an=ctx.createAnalyser();an.fftSize=1024;src.connect(an);
+const buf=new Float32Array(an.fftSize);
+const bar=document.getElementById('extMicVuBar'),lbl=document.getElementById('extMicInfoLbl');
+const btn=document.getElementById('btnExtTest');if(btn)btn.textContent='⏹ Dừng VU';
+if(lbl)lbl.textContent=`${label.slice(0,22)}${warnAgc?' · ⚠️ AGC/NS còn bật!':' · RAW OK'}`;
+const tick=()=>{
+if(!dmState.vuStream)return;
+an.getFloatTimeDomainData(buf);
+let pk=0,ss=0;for(let i=0;i<buf.length;i++){const a=Math.abs(buf[i]);if(a>pk)pk=a;ss+=buf[i]*buf[i];}
+const db=20*Math.log10(Math.max(1e-5,Math.sqrt(ss/buf.length)));
+if(bar)bar.style.width=Math.max(0,Math.min(100,(db+65)/60*100))+'%';
+if(pk>0.95&&lbl)lbl.textContent='⚠️ Mic quá lớn / Clipping! Lùi xa hơn';
+dmState.vuRaf=requestAnimationFrame(tick);
+};
+tick();
+}catch(e){showToast('⚠️ '+(e.message==='MIC_HTTP_BLOCKED'?'Cần bật chrome://flags':e.message),'#f43f5e');}
+}
+
+// ── Parsers: Calibration .cal/.txt & REW/RTA CSV ──
+function parseCalText(text){
+const rows=[];
+for(const ln of String(text||'').split(/\r?\n/)){
+const t=ln.trim();if(!t||/^[*#"';\/]/.test(t)||/^[a-zA-Z]/.test(t))continue;
+const m=t.split(/[\s,;]+/).map(Number);
+if(m.length>=2&&Number.isFinite(m[0])&&Number.isFinite(m[1])&&m[0]>=10&&m[0]<=30000&&Math.abs(m[1])<=40)rows.push([m[0],m[1]]);
+}
+rows.sort((a,b)=>a[0]-b[0]);
+return rows.length>=5?rows:null;
+}
+function interpCalDb(tbl,f){
+if(!tbl||!tbl.length)return 0;
+if(f<=tbl[0][0])return tbl[0][1];
+const n=tbl.length;if(f>=tbl[n-1][0])return tbl[n-1][1];
+const lf=Math.log10(f);
+for(let i=1;i<n;i++){
+if(f<=tbl[i][0]){
+const x0=Math.log10(tbl[i-1][0]),x1=Math.log10(tbl[i][0]);
+return tbl[i-1][1]+(tbl[i][1]-tbl[i-1][1])*((lf-x0)/Math.max(1e-9,x1-x0));
+}
+}
+return 0;
+}
+function parseCsvMeasurement(text){
+const raw=[];
+for(const ln of String(text||'').split(/\r?\n/)){
+const t=ln.trim();if(!t||/^[*#"';\/]/.test(t)||/^[a-zA-Z]/.test(t))continue;
+const m=t.split(/[\s,;]+/).map(Number);
+if(m.length>=2&&Number.isFinite(m[0])&&Number.isFinite(m[1])&&m[0]>=15&&m[0]<=24000)raw.push([m[0],m[1]]);
+}
+if(raw.length<8)return null;
+raw.sort((a,b)=>a[0]-b[0]);
+const out=[];
+for(const f of DM_ISO53){
+const lo=f*0.91,hi=f*1.10;let sp=0,cn=0;
+for(const r of raw)if(r[0]>=lo&&r[0]<=hi){sp+=Math.pow(10,r[1]/10);cn++;}
+let db;
+if(cn>0)db=10*Math.log10(Math.max(1e-12,sp/cn));
+else{
+let i=1;while(i<raw.length-1&&raw[i][0]<f)i++;
+const x0=Math.log10(raw[i-1][0]),x1=Math.log10(raw[i][0]),t=dmClamp((Math.log10(f)-x0)/Math.max(1e-9,x1-x0),0,1);
+db=raw[i-1][1]+(raw[i][1]-raw[i-1][1])*t;
+}
+if(dmState.calTbl)db-=interpCalDb(dmState.calTbl,f);
+out.push([f,Math.round(db*100)/100,0,-80,0,0,28]);
+}
+return out;
+}
+
+// ── Fast Iterative Radix-2 FFT + Linear Resampler ──
+function fftRadix2(re,im,inv){
+const n=re.length;
+for(let i=1,j=0;i<n;i++){
+let bit=n>>1;for(;j&bit;bit>>=1)j^=bit;j^=bit;
+if(i<j){let t=re[i];re[i]=re[j];re[j]=t;t=im[i];im[i]=im[j];im[j]=t;}
+}
+for(let len=2;len<=n;len<<=1){
+const ang=(inv?2:-2)*Math.PI/len,wlr=Math.cos(ang),wli=Math.sin(ang),h=len>>1;
+for(let i=0;i<n;i+=len){
+let wr=1,wi=0;
+for(let j=0;j<h;j++){
+const u=i+j,v=u+h,vr=re[v],vi=im[v],tr=wr*vr-wi*vi,ti=wr*vi+wi*vr;
+re[v]=re[u]-tr;im[v]=im[u]-ti;re[u]+=tr;im[u]+=ti;
+const nw=wr*wlr-wi*wli;wi=wr*wli+wi*wlr;wr=nw;
+}
+}
+}
+if(inv){const s=1/n;for(let i=0;i<n;i++){re[i]*=s;im[i]*=s;}}
+}
+function resampleLinear(src,srcFs,dstFs){
+if(!srcFs||Math.abs(srcFs-dstFs)<10)return src;
+const n=Math.max(1,Math.floor(src.length*dstFs/srcFs)),out=new Float32Array(n),r=srcFs/dstFs;
+for(let i=0;i<n;i++){const x=i*r,i0=Math.floor(x),i1=Math.min(src.length-1,i0+1),f=x-i0;out[i]=src[i0]+(src[i1]-src[i0])*f;}
+return out;
+}
+function makeHann(n){const w=new Float64Array(n);for(let i=0;i<n;i++)w[i]=0.5*(1-Math.cos(2*Math.PI*i/(n-1)));return w;}
+function binPowerAt(mag2,fftN,fs,f){
+const df=fs/fftN,k0=Math.max(1,Math.floor(f*0.91/df)),k1=Math.min((fftN>>1)-1,Math.ceil(f*1.10/df));
+let sp=0,cn=0;for(let k=k0;k<=k1;k++){sp+=mag2[k];cn++;}
+return cn>0?sp/cn:1e-13;
+}
+function analyzePinkStream(sigBuf,noiseBuf,fs,calTbl){
+const N=8192,hop=4096,win=makeHann(N),re=new Float64Array(N),im=new Float64Array(N);
+let wNorm=0;for(let i=0;i<N;i++)wNorm+=win[i]*win[i];
+const invNorm=1/wNorm;
+const avgBins=(buf)=>{
+const acc=new Float64Array(N>>1),frames=[];
+for(let off=0;off+N<=buf.length;off+=hop){
+let e=0;for(let i=0;i<N;i++){const v=buf[off+i]*win[i];re[i]=v;im[i]=0;e+=v*v;}
+frames.push({off,e:10*Math.log10(Math.max(1e-12,e*invNorm))});
+}
+if(!frames.length)return {psd:acc,cleanPct:0,nClean:0,ambDb:-80};
+const sortedE=frames.map(x=>x.e).sort((a,b)=>a-b);
+const med=sortedE[Math.floor(sortedE.length/2)];
+let kept=0;
+for(const fr of frames){
+if(fr.e>med+10.0)continue; // Reject transient speech/door/desk spikes!
+for(let i=0;i<N;i++){re[i]=buf[fr.off+i]*win[i];im[i]=0;}
+fftRadix2(re,im,false);
+for(let k=0;k<(N>>1);k++)acc[k]+=(re[k]*re[k]+im[k]*im[k])*invNorm;
+kept++;
+}
+if(kept>0)for(let k=0;k<(N>>1);k++)acc[k]/=kept;
+return {psd:acc,cleanPct:Math.round(kept*100/frames.length),nClean:kept,ambDb:med};
+};
+const nf=noiseBuf&&noiseBuf.length>=N?avgBins(noiseBuf):{psd:new Float64Array(N>>1),cleanPct:100,nClean:0,ambDb:-80};
+const sg=avgBins(sigBuf);
+const pts=[];let snrSum=0,snrCnt=0;
+for(const f of DM_ISO53){
+const pSig=binPowerAt(sg.psd,N,fs,f),pNoi=binPowerAt(nf.psd,N,fs,f);
+// Pink noise energy is equal per octave -> multiply PSD by f for flat acoustic reference!
+const pSub=Math.max(1e-13,pSig-pNoi);
+const db=10*Math.log10(pSub*f)-(calTbl?interpCalDb(calTbl,f):0);
+const noiDb=10*Math.log10(Math.max(1e-13,pNoi*f));
+const snr=Math.max(0,10*Math.log10(Math.max(1e-12,pSig)/Math.max(1e-13,pNoi)));
+if(f>=100&&f<=8000){snrSum+=snr;snrCnt++;}
+pts.push([f,Math.round(db*100)/100,0,Math.round(noiDb*10)/10,0,0,Math.round(snr*10)/10]);
+}
+return {pts,cleanPct:sg.cleanPct,avgSnr:snrCnt?snrSum/snrCnt:20,ambDb:nf.ambDb};
+}
+
+// ── Synced ESS: 2.0-3.6kHz chirp lock + 6.0s 35-21000Hz log sweep deconvolution + 6ms FDW ──
+function analyzeSyncedEss(rawSig,srcFs,calTbl){
+const fs=48000,sig=resampleLinear(rawSig,srcFs,fs);
+const CH_N=7200,SW_N=288000,GAP_N=12000; // Matches firmware CAL_ESS_SYNC (mode 20)
+// 1. Build chirp template & search peak in first 5.4s via FFT cross-correlation (N=262144)
+const FN=262144,cr=new Float64Array(FN),ci=new Float64Array(FN),sr=new Float64Array(FN),si=new Float64Array(FN);
+const dur=CH_N/fs,f1c=2000,f2c=3600;
+for(let i=0;i<CH_N;i++){
+const t=i/fs,env=i<480?0.5*(1-Math.cos(Math.PI*(i+1)/480)):(i>=CH_N-480?0.5*(1-Math.cos(Math.PI*(CH_N-i)/480)):1);
+cr[i]=Math.sin(2*Math.PI*(f1c*t+0.5*(f2c-f1c)*t*t/dur))*env;
+}
+const srLen=Math.min(sig.length,FN);for(let i=0;i<srLen;i++)sr[i]=sig[i];
+fftRadix2(cr,ci,false);fftRadix2(sr,si,false);
+for(let k=0;k<FN;k++){const a=sr[k],b=si[k],c=cr[k],d=-ci[k];sr[k]=a*c-b*d;si[k]=a*d+b*c;}
+fftRadix2(sr,si,true);
+let bestI=0,bestV=0;for(let i=0;i<Math.min(FN,Math.max(1,sig.length-SW_N));i++){const v=Math.abs(sr[i]);if(v>bestV){bestV=v;bestI=i;}}
+const swStart=bestI+CH_N+GAP_N;
+if(swStart+SW_N>sig.length+4800)throw new Error('Không tìm thấy chirp đồng bộ (thử tăng âm lượng hoặc lại gần hơn)');
+// 2. Deconvolve 6s ESS using matched inverse filter in N=524288 FFT
+const EN=524288,xr=new Float64Array(EN),xi=new Float64Array(EN),ir=new Float64Array(EN),ii=new Float64Array(EN);
+const swF1=35,swF2=21000,lnR=Math.log(swF2/swF1),swK=SW_N/lnR,w1fs=2*Math.PI*swF1/fs;
+let ph=0,invNorm=0;
+for(let i=0;i<SW_N;i++){
+const env=i<960?0.5*(1-Math.cos(Math.PI*(i+1)/960)):(i>=SW_N-960?0.5*(1-Math.cos(Math.PI*(SW_N-i)/960)):1);
+const s=Math.sin(ph)*env;
+ph+=w1fs*Math.exp(i/swK);
+const decay=Math.exp((i-SW_N)/swK);
+ir[SW_N-1-i]=s*decay;invNorm+=s*s*decay;
+const srcIdx=swStart+i;if(srcIdx>=0&&srcIdx<sig.length)xr[i]=sig[srcIdx];
+}
+fftRadix2(xr,xi,false);fftRadix2(ir,ii,false);
+const invScale=1/Math.max(1e-6,invNorm);
+for(let k=0;k<EN;k++){const a=xr[k],b=xi[k],c=ir[k],d=ii[k];xr[k]=(a*c-b*d)*invScale;xi[k]=(a*d+b*c)*invScale;}
+fftRadix2(xr,xi,true);
+// Find impulse peak near SW_N-1
+let pkI=SW_N-1,pkV=0;for(let i=Math.max(0,SW_N-12000);i<Math.min(EN,SW_N+12000);i++){const v=Math.abs(xr[i]);if(v>pkV){pkV=v;pkI=i;}}
+// Noise tail estimate (200ms after impulse)
+let nSq=0,nCnt=0;for(let i=pkI+9600;i<Math.min(EN,pkI+19200);i++){nSq+=xr[i]*xr[i];nCnt++;}
+const nDb=10*Math.log10(Math.max(1e-13,nCnt?nSq/nCnt:1e-13));
+// 3. Multi-Scale FDW Direct IR window (16384 FFT: 48ms low -> 6ms high removes wall/desk reflections!)
+const WN=16384,wr=new Float64Array(WN),wi=new Float64Array(WN),magTot=new Float64Array(WN>>1);
+const scales=[2304,1152,576,288]; // 48ms, 24ms, 12ms, 6ms
+const mScales=scales.map(wl=>{
+wr.fill(0);wi.fill(0);
+const pre=Math.min(32,wl>>3);
+for(let i=-pre;i<wl;i++){
+const src=pkI+i;if(src<0||src>=EN)continue;
+const w=i<0?0.5*(1-Math.cos(Math.PI*(i+pre+1)/(pre+1))):(i>wl*0.75?0.5*(1-Math.cos(Math.PI*(wl-i)/(wl*0.25))):1);
+wr[i+pre]=xr[src]*w;
+}
+fftRadix2(wr,wi,false);
+const out=new Float64Array(WN>>1);for(let k=0;k<(WN>>1);k++)out[k]=wr[k]*wr[k]+wi[k]*wi[k];
+return out;
+});
+// Un-gated total for SNR ref
+wr.fill(0);wi.fill(0);for(let i=-48;i<8192;i++){const s=pkI+i;if(s>=0&&s<EN)wr[i+48]=xr[s];}
+fftRadix2(wr,wi,false);for(let k=0;k<(WN>>1);k++)magTot[k]=wr[k]*wr[k]+wi[k]*wi[k];
+const pts=[];let snrS=0,snrC=0;
+for(const f of DM_ISO53){
+const scIdx=f<250?0:(f<700?1:(f<2200?2:3));
+const pDir=binPowerAt(mScales[scIdx],WN,fs,f);
+const pTot=binPowerAt(magTot,WN,fs,f);
+const db=10*Math.log10(Math.max(1e-13,pDir))-(calTbl?interpCalDb(calTbl,f):0);
+const snr=Math.max(0,10*Math.log10(Math.max(1e-12,pTot))-nDb-10);
+if(f>=100&&f<=8000){snrS+=snr;snrC++;}
+pts.push([f,Math.round(db*100)/100,0,Math.round(nDb*10)/10,0,0,Math.round(snr*10)/10]);
+}
+// 4. ETC (0..30ms, 60 bins @ 0.5ms) + Group Delay (complex unwrapped phase) + Step Polarity
+const etc=[];let etcMax=-99,etcPkMs=0;
+const pkRef=Math.max(1e-8,pkV);
+for(let bi=0;bi<60;bi++){
+const s0=pkI+bi*24;let mx=0;for(let k=0;k<24;k++){const idx=s0+k;if(idx>=0&&idx<EN){const a=Math.abs(xr[idx]);if(a>mx)mx=a;}}
+const db=Math.max(-45,20*Math.log10(Math.max(1e-4,mx/pkRef)));
+etc.push(Math.round(db*10)/10);
+if(bi>=4&&db>etcMax){etcMax=db;etcPkMs=Math.round((bi*0.5)*10)/10;}
+}
+const stepPol=(xr[pkI]>=0)?1:-1;
+// Complex FFT on 1152-sample (24ms) direct IR for smooth Group Delay
+wr.fill(0);wi.fill(0);const gdWl=1152,gdPre=32;
+for(let i=-gdPre;i<gdWl;i++){const src=pkI+i;if(src>=0&&src<EN){const w=i<0?0.5*(1-Math.cos(Math.PI*(i+gdPre+1)/(gdPre+1))):(i>gdWl*0.75?0.5*(1-Math.cos(Math.PI*(gdWl-i)/(gdWl*0.25))):1);wr[i+gdPre]=xr[src]*w;}}
+fftRadix2(wr,wi,false);
+const gd=[];const dfGd=fs/WN;let prevPh=0,prevK=0,gdBase=[];
+for(const f of DM_ISO53){
+const k=Math.max(2,Math.min((WN>>1)-2,Math.round(f/dfGd)));
+const ph0=Math.atan2(wi[k-1],wr[k-1]),ph1=Math.atan2(wi[k+1],wr[k+1]);
+let dph=ph1-ph0;while(dph>Math.PI)dph-=2*Math.PI;while(dph<-Math.PI)dph+=2*Math.PI;
+const gMs=Math.max(-4,Math.min(12,-dph/(2*2*Math.PI*dfGd)*1000));
+if(f>=1000&&f<=3000)gdBase.push(gMs);
+gd.push([f,Math.round(gMs*100)/100]);
+prevPh=ph1;prevK=k;
+}
+gdBase.sort((a,b)=>a-b);const gRef=gdBase.length?gdBase[Math.floor(gdBase.length/2)]:0;
+gd.forEach(g=>{g[1]=Math.round((g[1]-gRef)*100)/100;});
+const etcPeak={ms:etcPkMs,db:Math.round(etcMax*10)/10,cm:Math.round(etcPkMs*34.3)};
+return {pts,cleanPct:100,avgSnr:snrC?snrS/snrC:28,ambDb:nDb,chirpLagMs:Math.round(bestI*1000/fs),etc,etcPeak,gd,stepPol};
+}
+
+function powerAvgPoints(sets){
+if(!sets||!sets.length)return null;
+if(sets.length===1)return JSON.parse(JSON.stringify(sets[0]));
+// Align each set to its own 300-3000Hz median before power-averaging so slight distance changes don't skew!
+const norms=sets.map(pts=>{
+const m=pts.filter(p=>p[0]>=300&&p[0]<=3000).map(p=>p[1]).sort((a,b)=>a-b);
+return m.length?m[Math.floor(m.length/2)]:0;
+});
+const refOut=norms[0];
+return DM_ISO53.map((f,i)=>{
+let sp=0,sn=0,cn=0;
+sets.forEach((pts,si)=>{
+const p=pts[i];if(!p)return;
+sp+=Math.pow(10,(p[1]-norms[si])/10);sn+=(p[6]||20);cn++;
+});
+const db=refOut+10*Math.log10(Math.max(1e-12,sp/Math.max(1,cn)));
+return [f,Math.round(db*100)/100,0,-75,0,0,Math.round((sn/Math.max(1,cn))*10)/10];
+});
+}
+
+// ── Real Human-Ear Target Curves for Mic 2 / Dual-Mic ──
+function extTargetDb(freq,pref){
+let t=0;
+if(pref==='flat'){
+if(freq<70)t-=6*Math.pow((70-Math.max(38,freq))/32,1.5);
+if(freq>200)t-=Math.min(2.2,0.32*Math.log2(freq/200));
+return t;
+}
+if(freq<68)t-=7.5*Math.pow((68-Math.max(38,freq))/30,1.6);
+const bBoost=pref==='warm'?3.0:(pref==='vocal'?0.4:2.0);
+if(freq>=52&&freq<=180)t+=bBoost*Math.sin(Math.PI*dmClamp((freq-50)/132,0,1));
+const tilt=pref==='warm'?0.90:(pref==='vocal'?0.55:0.70);
+if(freq>250)t-=Math.min(5.0,tilt*Math.log2(freq/250));
+if(pref==='vocal'&&freq>=900&&freq<=2600)t+=1.5*Math.sin(Math.PI*dmClamp((freq-900)/1700,0,1));
+if(pref==='vocal'&&freq>=4800&&freq<=8200)t-=1.4*Math.sin(Math.PI*dmClamp((freq-4800)/3400,0,1));
+if(pref==='ref'&&freq>=2400&&freq<=4200)t-=1.0*Math.sin(Math.PI*dmClamp((freq-2400)/1800,0,1));
+return t;
+}
+
+// ── Dual-Mic Spatial Fusion + Co-Peak Detector ──
+function fuseDualMicCurves(mic1Pts,mic2Pts,mic2Type,calLoaded){
+if(!mic2Pts||!mic2Pts.length)return {pts:mic1Pts||[],coPeaks:[]};
+if(!mic1Pts||!mic1Pts.length)return {pts:mic2Pts,coPeaks:[]};
+const medRef=(pts,lo,hi)=>{const a=pts.filter(p=>p[0]>=lo&&p[0]<=hi).map(p=>p[1]).sort((x,y)=>x-y);return a.length?a[Math.floor(a.length/2)]:0;};
+const r1=medRef(mic1Pts,150,400),r2=medRef(mic2Pts,150,400);
+const off1to2=r2-r1; // Align Mic 1 sub/low-mid SPL cleanly to Mic 2's listening-position scale
+const isCalUsb=(mic2Type==='usb'||calLoaded);
+const findAt=(pts,f)=>pts.reduce((a,b)=>Math.abs(b[0]-f)<Math.abs(a[0]-f)?b:a,pts[0]);
+const fused=[],coPeaks=[];
+for(const p2 of mic2Pts){
+const f=p2[0],p1=findAt(mic1Pts,f);
+const y1=p1[1]+off1to2,y2=p2[1];
+let w2=1.0;
+if(!isCalUsb){
+if(f<80)w2=0.10;
+else if(f<=150)w2=0.10+0.90*((f-80)/70); // Smooth 60/40 crossfade around 115 Hz
+else if(f>10000)w2=0.90;
+}
+const y=(1-w2)*y1+w2*y2;
+const thd2=p1[4]||0,thd3=p1[5]||0,snr=Math.max(p2[6]||18,f<150?p1[6]||18:0);
+fused.push([f,Math.round(y*100)/100,0,p2[3]||-75,thd2,thd3,snr]);
+}
+// Co-peak detector: find real enclosure resonances (180..1050 Hz) visible on BOTH Mic 1 and Mic 2!
+const m1Base=medRef(mic1Pts,180,1050),m2Base=medRef(mic2Pts,180,1050);
+for(let i=2;i<fused.length-2;i++){
+const f=fused[i][0];if(f<180||f>1050)continue;
+const p1=findAt(mic1Pts,f),p2=mic2Pts[i];
+const loc1=(p1[1]-m1Base),loc2=(p2[1]-m2Base);
+const isLocalMax=p2[1]>=mic2Pts[i-1][1]&&p2[1]>=mic2Pts[i+1][1];
+if(isLocalMax&&loc1>2.2&&loc2>2.2)coPeaks.push({fc:Math.round(f),prom:Math.round(((loc1*0.3+loc2*0.7))*10)/10});
+}
+return {pts:fused,coPeaks};
+}
+
+// ── Anti-Muffle Balanced 20-Band Solver for External / Fusion Curves ──
+function solveExternalBalanced(pts,xoFc,phWin,bx,micType,calLoaded,pref,baseCand,coPeaks){
+const isCalUsb=(micType==='usb'||calLoaded);
+const loOpt=isCalUsb?48:(micType==='laptop'?180:130);
+const hiOpt=isCalUsb?16000:(micType==='laptop'?7000:8500);
+const midBand=pts.filter(p=>p[0]>=250&&p[0]<=2500).map(p=>p[1]).sort((a,b)=>a-b);
+const refDb=midBand.length?midBand[Math.floor(midBand.length/2)]:0;
+const cur={
+preamp:-4.0,treb_trim:0.0,mid_trim:0.0,bass_trim:0.0,
+xo_fc:xoFc,sub_fc:(bx&&bx.sub_fc)||49,xo_slope:2,inv:phWin.inv,sub_en:1,sb_en:0,phase_us:phWin.us,split_peq:true,
+bands:CAL_OEM_DEF.map(b=>[...b]),treb_bands:CAL_OEM_TREB_DEF.map(b=>[...b])
+};
+if(baseCand&&Array.isArray(baseCand.bands)&&baseCand.bands.length>=10){
+for(let i=0;i<10;i++)cur.bands[i]=[baseCand.bands[i][0],baseCand.bands[i][1],baseCand.bands[i][2],0,1];
+}
+// Co-peaks confirmed by BOTH mics get up to -6.0 dB surgical cut; normal bands capped smoothly [-4.5, +2.8] dB!
+const cpList=Array.isArray(coPeaks)?coPeaks:[];
+const isCo=(fc)=>cpList.some(c=>Math.abs(Math.log2(Math.max(40,fc)/Math.max(40,c.fc)))<0.35);
+const mbMin=cur.bands.map((b,i)=>i<2?-1.5:(isCo(b[1])?-6.0:-4.5));
+const mbMax=[isCalUsb?3.5:1.8,isCalUsb?2.8:1.5,2.2,1.5,2.2,2.5,1.5,2.8,2.8,2.8];
+const twMin=[-3.5,-3.5,-4.0,-5.0,-4.5,-4.0,isCalUsb?-4.0:-2.0,isCalUsb?-3.5:-2.0,isCalUsb?-3.5:-2.0,isCalUsb?-3.0:-1.8];
+const twMax=[2.5,2.5,2.5,1.8,2.0,isCalUsb?3.0:2.2,isCalUsb?3.0:2.0,isCalUsb?3.5:2.0,isCalUsb?3.5:2.0,isCalUsb?3.0:1.8];
+const valid=pts.filter(p=>p[0]>=loOpt&&p[0]<=hiOpt);
+const errAt=(B,T,trv,mdv)=>{
+const ys=pts.map(p=>{
+const r4=Math.pow(p[0]/xoFc,4),wT=p[0]>xoFc*0.32?r4/(1+r4):0,wM=1-wT;
+let em=0,et=0;
+for(let i=0;i<10;i++)if(B[i][4])em+=calcBiquadMagDb(B[i][0],B[i][1],B[i][2],B[i][3],p[0]);
+for(let i=0;i<10;i++)if(T[i][4])et+=calcBiquadMagDb(T[i][0],T[i][1],T[i][2],T[i][3],p[0]);
+return p[1]+wM*(em+mdv)+wT*(et+trv);
+});
+const mvs=pts.map((p,i)=>p[0]>=250&&p[0]<=2500?ys[i]:null).filter(x=>x!==null).sort((a,b)=>a-b);
+const rD=mvs.length?mvs[Math.floor(mvs.length/2)]:refDb;
+let sw=0,ss=0;
+for(const vp of valid){
+const idx=pts.indexOf(vp);
+const w=(vp[0]>=150&&vp[0]<=6000)?1.2:0.75;
+const e=(ys[idx]-rD)-extTargetDb(vp[0],pref);
+sw+=w;ss+=w*e*e;
+}
+let reg=0;
+for(let i=0;i<10;i++)reg+=0.012*B[i][3]*B[i][3]+0.012*T[i][3]*T[i][3];
+return (sw?Math.sqrt(ss/sw):9.9)+reg+0.04*(trv*trv+mdv*mdv);
+};
+for(let it=0;it<14;it++){
+for(let i=0;i<10;i++){
+let bg=cur.bands[i][3],bc=errAt(cur.bands,cur.treb_bands,cur.treb_trim,cur.mid_trim);
+for(const sg of [-1.5,-0.6,-0.2,0.2,0.6,1.5]){
+cur.bands[i][3]=dmClamp(bg+sg,mbMin[i],mbMax[i]);
+const c=errAt(cur.bands,cur.treb_bands,cur.treb_trim,cur.mid_trim);if(c<bc){bc=c;bg=cur.bands[i][3];}
+}
+cur.bands[i][3]=Math.round(bg*10)/10;
+}
+for(let i=0;i<10;i++){
+let bg=cur.treb_bands[i][3],bc=errAt(cur.bands,cur.treb_bands,cur.treb_trim,cur.mid_trim);
+for(const sg of [-1.5,-0.6,-0.2,0.2,0.6,1.5]){
+cur.treb_bands[i][3]=dmClamp(bg+sg,twMin[i],twMax[i]);
+const c=errAt(cur.bands,cur.treb_bands,cur.treb_trim,cur.mid_trim);if(c<bc){bc=c;bg=cur.treb_bands[i][3];}
+}
+cur.treb_bands[i][3]=Math.round(bg*10)/10;
+}
+for(const st of [-0.6,-0.2,0.2,0.6]){
+const nt=Math.round(dmClamp(cur.treb_trim+st,-3.0,3.0)*10)/10;
+if(errAt(cur.bands,cur.treb_bands,nt,cur.mid_trim)<errAt(cur.bands,cur.treb_bands,cur.treb_trim,cur.mid_trim))cur.treb_trim=nt;
+}
+}
+cur.preamp=calcSafePreampCal(cur.bands,cur.mid_trim,cur.treb_bands,cur.treb_trim);
+// Compute before/after RMSE + score
+const evalSet=(B,T,trv,mdv)=>{
+const ys=pts.map(p=>{
+const r4=Math.pow(p[0]/xoFc,4),wT=p[0]>xoFc*0.32?r4/(1+r4):0,wM=1-wT;
+let em=0,et=0;
+if(B)for(let i=0;i<10;i++)if(B[i][4])em+=calcBiquadMagDb(B[i][0],B[i][1],B[i][2],B[i][3],p[0]);
+if(T)for(let i=0;i<10;i++)if(T[i][4])et+=calcBiquadMagDb(T[i][0],T[i][1],T[i][2],T[i][3],p[0]);
+return p[1]+wM*(em+mdv)+wT*(et+trv);
+});
+const mvs=pts.map((p,i)=>p[0]>=250&&p[0]<=2500?ys[i]:null).filter(x=>x!==null).sort((a,b)=>a-b);
+const rD=mvs.length?mvs[Math.floor(mvs.length/2)]:refDb;
+let sw=0,ss=0;
+for(const vp of valid){const idx=pts.indexOf(vp);const e=(ys[idx]-rD)-extTargetDb(vp[0],pref);sw+=1;ss+=e*e;}
+const rmse=sw?Math.sqrt(ss/sw):5.0;
+const score=Math.round(dmClamp(100-rmse*6.5,25,99));
+return {rmse,score,refDb:rD,avgSnr:28,label:score>=93?'Rất tốt':(score>=82?'Tốt':(score>=70?'Gần OK':'Cần chỉnh'))};
+};
+const ev0=evalSet(null,null,0,0),ev1=evalSet(cur.bands,cur.treb_bands,cur.treb_trim,cur.mid_trim);
+return {cand:cur,evBefore:ev0,evAfter:ev1};
+}
+
+// ── LittleFS Persistence (/calib_mic2.json & /calib_mic2.cal) ──
+function dmFmtTime(ts){
+if(!ts)return '';
+try{const d=new Date(ts);return d.toLocaleTimeString('vi-VN',{hour12:false});}catch(_){return '';}
+}
+function dmCompactPts(pts){
+if(!Array.isArray(pts)||!pts.length)return null;
+return pts.map(p=>[Math.round(p[0]),Math.round(p[1]*10)/10,Math.round((p[6]||0)*10)/10]);
+}
+function dmExpandPts(arr){
+if(!Array.isArray(arr)||!arr.length)return null;
+return arr.map(p=>[p[0],p[1],0,-75,0,0,p.length>=3?p[2]:24]);
+}
+function renderMic2LfsStatus(msg,col){
+const el=document.getElementById('extLfsStatus');if(!el)return;
+el.textContent=msg;el.style.color=col||'var(--mut)';
+}
+async function saveCalToEsp(text,name){
+try{
+if(!text||text.length>4095)return false;
+const r=await fetch('/api/calib/mic2/cal',{method:'POST',headers:{'Content-Type':'text/plain'},body:text}).then(x=>x.json()).catch(()=>null);
+if(r&&r.ok){await new Promise(z=>setTimeout(z,180));return true;}
+}catch(_){}
+return false;
+}
+async function saveMic2ToEsp(meta){
+try{
+if(!dmState.mic2Pts||dmState.mic2Pts.length<8)return false;
+const payload={
+ts:Date.now(),
+src:dmState.src||'hybrid',
+method:(meta&&meta.method)||dmState.method||'mmm',
+micType:dmState.micType||'phone',
+snr:Math.round(((meta&&meta.avgSnr)||(dmState.mic2Info&&dmState.mic2Info.avgSnr)||0)*10)/10,
+cleanPct:Math.round((meta&&meta.cleanPct)||(dmState.mic2Info&&dmState.mic2Info.cleanPct)||100),
+ambDb:Math.round(((meta&&meta.ambDb)||(dmState.mic2Info&&dmState.mic2Info.ambDb)||-70)*10)/10,
+multiCount:dmState.multiSets?dmState.multiSets.length:0,
+calName:dmState.calName||'',
+coPeaks:dmState.coPeaks||[],
+pts:dmCompactPts(dmState.mic2Pts)
+};
+if(dmState.mic1Pts&&dmState.mic1Pts.length>=8)payload.m1=dmCompactPts(dmState.mic1Pts);
+if(dmState.verifyPts&&dmState.verifyPts.length>=8)payload.vp=dmCompactPts(dmState.verifyPts);
+if(Number.isFinite(dmState.lrAsymDb))payload.asym=Math.round(dmState.lrAsymDb*100)/100;
+if(dmState.compPts)payload.comp=dmState.compPts;
+if(dmState.lrBands)payload.lrb=dmState.lrBands;
+if(dmState.etcPeak)payload.epk=dmState.etcPeak;
+if(meta&&Number.isFinite(meta.sb))payload.sb=Math.round(meta.sb);
+if(meta&&Number.isFinite(meta.sa))payload.sa=Math.round(meta.sa);
+let body=JSON.stringify(payload);
+if(body.length>8100){delete payload.m1;body=JSON.stringify(payload);}
+if(body.length>8100){delete payload.vp;body=JSON.stringify(payload);}
+renderMic2LfsStatus('💾 Đang lưu vào LittleFS ESP32...','#fbbf24');
+const r=await fetch('/api/calib/mic2',{method:'POST',headers:{'Content-Type':'application/json'},body}).then(x=>x.json()).catch(()=>null);
+if(!r||!r.ok){renderMic2LfsStatus('⚠️ Lưu LittleFS lỗi: '+((r&&r.err)||'HTTP'),'#f43f5e');return false;}
+await new Promise(z=>setTimeout(z,240));
+const chk=await fetch('/api/calib/mic2?t='+Date.now(),{cache:'no-store'}).then(x=>x.json()).catch(()=>null);
+if(chk&&chk.ok&&chk.saved){
+dmState.lfsInfo=chk;
+renderMic2LfsStatus(`✅ Đã lưu ESP32 (${(chk.bytes/1024).toFixed(1)}KB) · ${String(payload.method).toUpperCase()} · ${payload.micType.toUpperCase()} · SNR ${payload.snr}dB · ${dmFmtTime(payload.ts)} · trống ${Math.round((chk.lfs_free||0)/1024)}KB`,'var(--pri)');
+return true;
+}
+renderMic2LfsStatus('⚠️ Chưa xác nhận được file /calib_mic2.json trên ESP32','#fbbf24');
+return false;
+}catch(e){
+renderMic2LfsStatus('⚠️ Lỗi lưu LittleFS: '+(e.message||e),'#f43f5e');
+return false;
+}
+}
+async function loadMic2FromEsp(silent){
+try{
+const r=await fetch('/api/calib/mic2?t='+Date.now(),{cache:'no-store'}).then(x=>x.json()).catch(()=>null);
+if(!r||!r.ok){if(!silent)renderMic2LfsStatus('⚠️ Không đọc được /api/calib/mic2','#f43f5e');return false;}
+dmState.lfsInfo=r;
+if(r.has_cal&&!dmState.calTbl){
+const ct=await fetch('/api/calib/mic2/cal?t='+Date.now(),{cache:'no-store'}).then(x=>x.ok?x.text():'').catch(()=>'');
+const tbl=ct?parseCalText(ct):null;
+if(tbl){dmState.calTbl=tbl;const b=document.getElementById('extCalBadge');if(b){b.style.display='inline-flex';b.textContent=`ESP32 .cal (${tbl.length}p)`;}}
+}
+if(!r.saved||!r.data){
+renderMic2LfsStatus(`💾 Chưa có dữ liệu Mic 2 trên ESP32 · LittleFS trống ${Math.round((r.lfs_free||0)/1024)}KB${r.has_cal?' · Có .cal':''}`,'#fbbf24');
+return false;
+}
+const d=r.data;
+if(Array.isArray(d.pts)&&d.pts.length>=8){
+dmState.mic2Pts=dmExpandPts(d.pts);
+dmState.mic2Info={avgSnr:d.snr||0,cleanPct:d.cleanPct||100,ambDb:d.ambDb||-70,method:d.method||'SAVED'};
+dmState.mic2LiveCapture=false;
+if(Array.isArray(d.m1)&&d.m1.length>=8)dmState.mic1Pts=dmExpandPts(d.m1);
+if(Array.isArray(d.vp)&&d.vp.length>=8){dmState.verifyPts=dmExpandPts(d.vp);dmState.postReal=true;}
+if(Array.isArray(d.coPeaks))dmState.coPeaks=d.coPeaks;
+if(Number.isFinite(d.asym))dmState.lrAsymDb=d.asym;
+if(Array.isArray(d.comp)){dmState.compPts=d.comp;dmState.compRec=analyzeCompression(d.comp);}
+if(Array.isArray(d.lrb))dmState.lrBands=d.lrb;
+if(d.epk)dmState.etcPeak=d.epk;
+if(d.calName)dmState.calName=d.calName;
+const lbl=document.getElementById('extMicInfoLbl');
+if(lbl)lbl.textContent=`✅ Từ ESP32 (${String(d.method||'').toUpperCase()} · ${String(d.micType||'').toUpperCase()}) · SNR ${Number(d.snr||0).toFixed(1)}dB · sạch ${d.cleanPct||100}%`;
+if(d.micType&&document.getElementById('selExtMicType')){document.getElementById('selExtMicType').value=d.micType;dmState.micType=d.micType;}
+calLast=calLast||{mode:0,amb:-70,pts:dmState.mic2Pts};
+drawCalibCanvas();
+}
+renderMic2LfsStatus(`✅ Đã lưu ESP32 (${((r.bytes||0)/1024).toFixed(1)}KB) · ${String(d.method||'').toUpperCase()} · ${String(d.micType||'').toUpperCase()} · SNR ${d.snr||0}dB${Number.isFinite(d.sa)?` · ${d.sb||0}%→${d.sa}%`:''} · ${dmFmtTime(d.ts)}`,'var(--pri)');
+if(!silent)showToast('📥 Đã đồng bộ dữ liệu Mic 2 từ LittleFS ESP32','#10b981');
+return true;
+}catch(_){if(!silent)renderMic2LfsStatus('⚠️ Lỗi đồng bộ ESP32','#f43f5e');return false;}
+}
+async function clearMic2OnEsp(withCal){
+try{
+await fetch('/api/calib/mic2/clear'+(withCal?'?cal=1':''),{method:'POST'}).catch(()=>{});
+await new Promise(z=>setTimeout(z,180));
+await loadMic2FromEsp(true);
+}catch(_){}
+}
+
+// ── File handlers (.cal/.txt, .csv/.frd, .wav/.m4a/.mp3) ──
+async function handleCalFileUpload(inp){
+const f=inp&&inp.files&&inp.files[0];if(!f)return;
+const rawTxt=await f.text();
+const tbl=parseCalText(rawTxt);
+if(!tbl){showToast('⚠️ File .cal không hợp lệ (cần ≥5 dòng freq dB)','#f43f5e');inp.value='';return;}
+dmState.calTbl=tbl;dmState.calName=f.name;
+document.getElementById('selExtMicType').value='usb';dmState.micType='usb';
+const b=document.getElementById('extCalBadge');if(b){b.style.display='inline-flex';b.textContent=`${f.name.slice(0,14)} (${tbl.length}p)`;}
+const saved=await saveCalToEsp(rawTxt,f.name);
+showToast(`✅ Đã nạp ${f.name} (${tbl.length}p)${saved?' · Đã lưu ESP32':''}`,'#10b981');
+inp.value='';
+}
+async function handleExtImportUpload(inp){
+const f=inp&&inp.files&&inp.files[0];if(!f)return;
+const lbl=document.getElementById('extMicInfoLbl');
+try{
+if(/\.(csv|txt|frd)$/i.test(f.name)){
+const pts=parseCsvMeasurement(await f.text());
+if(!pts)throw new Error('Không đọc được cột freq,dB');
+dmState.mic2Pts=pts;dmState.mic2Info={cleanPct:100,avgSnr:30,method:'CSV'};dmState.mic2LiveCapture=false;dmState.verifyPts=null;dmState.postReal=false;
+if(lbl)lbl.textContent=`✅ Import ${f.name} (${pts.length} điểm)`;
+await saveMic2ToEsp({method:'CSV',avgSnr:30,cleanPct:100});
+showToast(`📥 Đã nạp & lưu dữ liệu đo ${f.name}`,'#10b981');
+}else{
+const arr=await f.arrayBuffer();
+const ctx=new (window.AudioContext||window.webkitAudioContext)();
+const buf=await ctx.decodeAudioData(arr);
+const ch=buf.getChannelData(0);
+const res=dmState.method==='ess'?analyzeSyncedEss(ch,buf.sampleRate,dmState.calTbl):analyzePinkStream(resampleLinear(ch,buf.sampleRate,48000),null,48000,dmState.calTbl);
+await ctx.close();
+dmState.mic2Pts=res.pts;dmState.mic2Info=res;dmState.mic2LiveCapture=false;dmState.verifyPts=null;dmState.postReal=false;
+if(lbl)lbl.textContent=`✅ WAV ${f.name.slice(0,16)} · SNR ${res.avgSnr.toFixed(1)}dB · sạch ${res.cleanPct}%`;
+await saveMic2ToEsp(Object.assign({},res,{method:'WAV'}));
+showToast(`📥 Đã phân tích & lưu ${f.name}`,'#10b981');
+}
+calLast=calLast||{mode:0,amb:-70,pts:dmState.mic2Pts};
+drawCalibCanvas();
+}catch(e){showToast('⚠️ Lỗi import: '+(e.message||e),'#f43f5e');}
+inp.value='';
+}
+async function clearExtData(){
+dmState.multiSets=[];dmState.mic2Pts=null;dmState.mic2Info=null;dmState.fusedPts=null;dmState.coPeaks=[];dmState.verifyPts=null;dmState.postReal=false;dmState.mic2LiveCapture=false;dmState.lrAsymDb=null;
+const pc=document.getElementById('extPtCnt');if(pc)pc.textContent='0';
+const lbl=document.getElementById('extMicInfoLbl');if(lbl)lbl.textContent='Đã xóa dữ liệu Mic 2';
+await clearMic2OnEsp(false);
+drawCalibCanvas();
+}
+
+// ── Live Recording from Browser Mic + ESP32 Playback (mode 19 Pink / mode 20 Synced ESS) ──
+async function recordWithEspSignal(mode,chMode,durSec,onProg,xoFc){
+stopExtMicMonitor();
+const {stream,warnAgc}=await dmOpenRawMic();
+const ctx=new (window.AudioContext||window.webkitAudioContext)({sampleRate:48000});
+if(ctx.state==='suspended')await ctx.resume();
+const src=ctx.createMediaStreamSource(stream);
+const proc=ctx.createScriptProcessor(4096,1,1);
+const noiseChunks=[],sigChunks=[];let phase='noise',nLen=0,sLen=0;
+const bar=document.getElementById('extMicVuBar');
+proc.onaudioprocess=(e)=>{
+const d=e.inputBuffer.getChannelData(0),cp=new Float32Array(d);
+let ss=0;for(let i=0;i<d.length;i++)ss+=d[i]*d[i];
+const db=20*Math.log10(Math.max(1e-5,Math.sqrt(ss/d.length)));
+if(bar)bar.style.width=Math.max(0,Math.min(100,(db+65)/60*100))+'%';
+if(phase==='noise'){noiseChunks.push(cp);nLen+=cp.length;}
+else if(phase==='sig'){sigChunks.push(cp);sLen+=cp.length;}
+};
+src.connect(proc);proc.connect(ctx.destination);
+const concat=(arr,tot)=>{const o=new Float32Array(tot);let k=0;for(const c of arr){o.set(c,k);k+=c.length;}return o;};
+try{
+if(onProg)onProg('Đang đo nhiễu phòng nền (2.2s)...',5);
+await new Promise(r=>setTimeout(r,2200));
+phase='sig';
+const body=`mode=${mode}&level=-15&xo_fc=${encodeURIComponent(xoFc||2500)}&ch=${chMode}&keep=0&dur=${durSec}`;
+const st=await fetch('/api/calib/start',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body}).then(r=>r.json());
+if(!st||!st.ok)throw new Error((st&&st.err)||'ESP_BUSY');
+const waitMs=(mode===20?11500:(durSec*1000+2500));
+const t0=Date.now();
+while(Date.now()-t0<waitMs){
+if(wizAbort){await fetch('/api/calib/stop',{method:'POST'}).catch(()=>{});throw new Error('USER_STOP');}
+await new Promise(r=>setTimeout(r,250));
+const pct=Math.min(98,Math.round((Date.now()-t0)*100/waitMs));
+if(onProg)onProg(mode===20?'Giữ yên điện thoại (Synced ESS)...':`Lia nhẹ điện thoại hình số 8 (${Math.ceil((waitMs-(Date.now()-t0))/1000)}s)...`,pct);
+const ds=await fetch('/api/calib/status?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).catch(()=>null);
+if(ds&&!ds.running&&ds.done&&Date.now()-t0>2500){await new Promise(r=>setTimeout(r,350));break;}
+}
+phase='done';
+const rawN=resampleLinear(concat(noiseChunks,nLen),ctx.sampleRate,48000);
+const rawS=resampleLinear(concat(sigChunks,sLen),ctx.sampleRate,48000);
+const res=(mode===20)?analyzeSyncedEss(rawS,48000,dmState.calTbl):analyzePinkStream(rawS,rawN,48000,dmState.calTbl);
+res.warnAgc=warnAgc;
+return res;
+}finally{
+try{proc.disconnect();src.disconnect();}catch(_){}
+stream.getTracks().forEach(t=>t.stop());
+try{await ctx.close();}catch(_){}
+if(bar)bar.style.width='0%';
+}
+}
+async function captureNextMultiPoint(){
+if(dmState.multiSets.length>=5){showToast('Đã đủ tối đa 5 điểm (xóa bớt để đo lại)','#fbbf24');return;}
+const lbl=document.getElementById('extMicInfoLbl');
+try{
+const res=await recordWithEspSignal(19,0,6,(m)=>{if(lbl)lbl.textContent=m;});
+dmState.multiSets.push(res.pts);
+dmState.dirSpread=calcDirectivitySpread(dmState.multiSets);
+dmState.mic2Pts=powerAvgPoints(dmState.multiSets);
+dmState.mic2Info=Object.assign({},res,{method:'MULTI'});
+dmState.mic2LiveCapture=true;dmState.verifyPts=null;dmState.postReal=false;
+document.getElementById('extPtCnt').textContent=String(dmState.multiSets.length);
+if(lbl)lbl.textContent=`✅ Điểm ${dmState.multiSets.length}/5 · SNR ${res.avgSnr.toFixed(1)}dB · sạch ${res.cleanPct}%${res.warnAgc?' · ⚠️ AGC bật':''}`;
+await saveMic2ToEsp(dmState.mic2Info);
+calLast=calLast||{mode:0,amb:-70,pts:dmState.mic2Pts};
+drawCalibCanvas();
+showToast(`✅ Đã thu & lưu điểm ${dmState.multiSets.length}/5 lên ESP32`,'#10b981');
+}catch(e){showToast('⚠️ '+(e.message==='MIC_HTTP_BLOCKED'?'Cần bật chrome://flags':e.message),'#f43f5e');}
+}
+async function captureExtMicStandalone(){
+const lbl=document.getElementById('extMicInfoLbl'),meth=document.getElementById('selExtMethod')?.value||'mmm';
+try{
+const res=await recordWithEspSignal(meth==='ess'?20:19,0,15,(m)=>{if(lbl)lbl.textContent=m;});
+dmState.mic2Pts=res.pts;dmState.mic2Info=Object.assign({},res,{method:meth.toUpperCase()});if(res.etc){dmState.etc=res.etc;dmState.etcPeak=res.etcPeak;dmState.gd=res.gd;dmState.stepPol=res.stepPol||1;}
+dmState.mic2LiveCapture=true;dmState.verifyPts=null;dmState.postReal=false;
+if(lbl)lbl.textContent=`✅ Mic 2 (${meth.toUpperCase()}) · SNR ${res.avgSnr.toFixed(1)}dB · sạch ${res.cleanPct}%${res.warnAgc?' · ⚠️ AGC bật':''}`;
+await saveMic2ToEsp(dmState.mic2Info);
+calLast=calLast||{mode:0,amb:-70,pts:res.pts};
+drawCalibCanvas();
+showToast('✅ Đã thu & lưu Mic 2 lên ESP32!','#10b981');
+}catch(e){showToast('⚠️ '+(e.message==='MIC_HTTP_BLOCKED'?'Cần bật chrome://flags hoặc Import .wav/.csv':e.message),'#f43f5e');}
+}
+
+// ── Eval & Closed-Loop Micro-Refine for real post-EQ Mic 2 verification ──
+function evalExtCurveReal(pts,micType,calLoaded,pref){
+const isCalUsb=(micType==='usb'||calLoaded);
+const loOpt=isCalUsb?48:(micType==='laptop'?180:130);
+const hiOpt=isCalUsb?16000:(micType==='laptop'?7000:8500);
+const mid=pts.filter(p=>p[0]>=250&&p[0]<=2500).map(p=>p[1]).sort((a,b)=>a-b);
+const rD=mid.length?mid[Math.floor(mid.length/2)]:0;
+const valid=pts.filter(p=>p[0]>=loOpt&&p[0]<=hiOpt);
+let ss=0;
+for(const vp of valid){const e=(vp[1]-rD)-extTargetDb(vp[0],pref);ss+=e*e;}
+const rmse=valid.length?Math.sqrt(ss/valid.length):5.0;
+const score=Math.round(dmClamp(100-rmse*6.5,25,99));
+return {rmse,score,refDb:rD,avgSnr:28,label:score>=93?'Rất tốt':(score>=82?'Tốt':(score>=70?'Gần OK':'Cần chỉnh'))};
+}
+function microRefineFromVerify(prevCand,postPts,micType,calLoaded,pref,coPeaks){
+const cand=JSON.parse(JSON.stringify(prevCand));
+const isCalUsb=(micType==='usb'||calLoaded);
+const loOpt=isCalUsb?48:(micType==='laptop'?180:130);
+const hiOpt=isCalUsb?16000:(micType==='laptop'?7000:8500);
+const mid=postPts.filter(p=>p[0]>=250&&p[0]<=2500).map(p=>p[1]).sort((a,b)=>a-b);
+const rD=mid.length?mid[Math.floor(mid.length/2)]:0;
+const cpList=Array.isArray(coPeaks)?coPeaks:[];
+const isCo=(fc)=>cpList.some(c=>Math.abs(Math.log2(Math.max(40,fc)/Math.max(40,c.fc)))<0.35);
+const residAt=(fc)=>{
+const near=postPts.filter(p=>Math.abs(Math.log2(Math.max(40,p[0])/Math.max(40,fc)))<0.22);
+if(!near.length)return 0;
+let sm=0;near.forEach(p=>{sm+=(p[1]-rD)-extTargetDb(p[0],pref);});
+return sm/near.length;
+};
+for(let i=0;i<10;i++){
+const fc=cand.bands[i][1];if(fc<loOpt||fc>hiOpt)continue;
+const lo=i<2?-1.5:(isCo(fc)?-6.0:-4.5),hi=i<2?(isCalUsb?3.2:1.8):2.5;
+cand.bands[i][3]=Math.round(dmClamp(cand.bands[i][3]-0.50*residAt(fc),lo,hi)*10)/10;
+}
+for(let i=0;i<10;i++){
+const fc=cand.treb_bands[i][1];if(fc<loOpt||fc>hiOpt)continue;
+const lo=(i>=6&&!isCalUsb)?-2.0:-4.5,hi=(i>=6&&!isCalUsb)?2.0:3.0;
+cand.treb_bands[i][3]=Math.round(dmClamp(cand.treb_bands[i][3]-0.45*residAt(fc),lo,hi)*10)/10;
+}
+cand.preamp=calcSafePreampCal(cand.bands,cand.mid_trim,cand.treb_bands,cand.treb_trim);
+return cand;
+}
+
+function setProChartView(v){
+dmState.proView=v||'fr';
+document.querySelectorAll('#proViewTabs button[data-proview]').forEach(b=>{
+b.classList.toggle('pri',b.dataset.proview===dmState.proView);
+});
+drawCalibCanvas();
+}
+function calcLrBandBalance(essL,essR){
+if(!essL||!essR||!Array.isArray(essL.pts)||!Array.isArray(essR.pts))return null;
+const bands=[['Bass',63,160],['Low-Mid',180,450],['Mid',500,1500],['Presence',1800,4000],['Treble',4500,12000]];
+return bands.map(([name,lo,hi])=>{
+const ds=[];
+for(let i=0;i<Math.min(essL.pts.length,essR.pts.length);i++){
+const pl=essL.pts[i],pr=essR.pts[i];
+if(pl[0]>=lo&&pl[0]<=hi&&Number.isFinite(pl[1])&&Number.isFinite(pr[1]))ds.push(pl[1]-pr[1]);
+}
+if(!ds.length)return {name,diff:0,warn:false};
+ds.sort((a,b)=>a-b);const m=ds[Math.floor(ds.length/2)];
+return {name,diff:Math.round(m*100)/100,warn:Math.abs(m)>3.0};
+});
+}
+function calcDirectivitySpread(sets){
+if(!Array.isArray(sets)||sets.length<2)return null;
+const norms=sets.map(pts=>{const m=pts.filter(p=>p[0]>=300&&p[0]<=2500).map(p=>p[1]).sort((a,b)=>a-b);return m.length?m[Math.floor(m.length/2)]:0;});
+let ss=0,cnt=0;
+DM_ISO53.forEach((f,i)=>{
+if(f<250||f>8000)return;
+const vals=sets.map((pts,si)=>pts[i]?pts[i][1]-norms[si]:null).filter(v=>v!==null&&Number.isFinite(v));
+if(vals.length<2)return;
+const mean=vals.reduce((a,b)=>a+b,0)/vals.length;
+vals.forEach(v=>{ss+=(v-mean)*(v-mean);cnt++;});
+});
+const std=cnt?Math.sqrt(ss/cnt):0;
+return {std:Math.round(std*100)/100,n:sets.length,label:std<=2.0?'Rất đều':(std<=3.5?'Tốt':'Phân tán rộng')};
+}
+function analyzeCompression(compPts){
+if(!Array.isArray(compPts)||!compPts.length)return '';
+const bass=compPts.filter(c=>c[0]>=56&&c[0]<=90);
+const worstC=bass.length?Math.min(...bass.map(c=>c[3])):0;
+const worstT=bass.length?Math.max(...bass.map(c=>c[5])):0;
+const mid=compPts.filter(c=>c[0]>=125&&c[0]<=1000);
+const midC=mid.length?Math.min(...mid.map(c=>c[3])):0;
+const tips=[];
+if(worstC<-2.5)tips.push(`Bass nén ${worstC.toFixed(1)}dB @ -9dBFS → nên tăng Subsonic +3..5Hz / hạ DRC Low`);
+else if(worstC<-1.2)tips.push(`Bass nén nhẹ ${worstC.toFixed(1)}dB @ -9dBFS (ổn)`);
+else tips.push(`Bass tuyến tính tốt (${worstC.toFixed(1)}dB)`);
+if(worstT>8)tips.push(`THD3 bass ${worstT.toFixed(1)}% (cao) → bật Excursion Limiter`);
+if(midC<-2.0)tips.push(`Mid nén ${midC.toFixed(1)}dB → kiểm tra Clipper/AGL`);
+return tips.join(' · ');
+}
+function calcLrAsymDb(essL,essR){
+if(!essL||!essR||!Array.isArray(essL.pts)||!Array.isArray(essR.pts))return null;
+const diffs=[];
+for(let i=0;i<Math.min(essL.pts.length,essR.pts.length);i++){
+const pl=essL.pts[i],pr=essR.pts[i];
+if(pl[0]>=250&&pl[0]<=4000&&Number.isFinite(pl[1])&&Number.isFinite(pr[1]))diffs.push(Math.abs(pl[1]-pr[1]));
+}
+if(diffs.length<6)return null;
+diffs.sort((a,b)=>a-b);
+return diffs[Math.floor(diffs.length/2)];
+}
+
+// ── A/B Quick Listening inside Save Dialog ──
+async function abPreviewCal(which){
+try{
+if(which==='null'){
+if(window.eqWebSocket&&window.eqWebSocket.readyState===WebSocket.OPEN)window.eqWebSocket.send('#EQ_SELECT_PROFILE$1');
+showToast('🔊 Nghe thử: Raw Null (loa mộc, giữ XO bảo vệ)','#94a3b8');
+}else if(which==='old'&&wizPreBackup){
+await postFactoryApi('/api/calib/apply',wizPreBackup);
+showToast('🔊 Nghe thử: Bản cũ trước khi đo','#fbbf24');
+}else if(which==='new'&&wizBest){
+await postFactoryApi('/api/calib/apply',wizBest.cand);
+showToast('🔊 Nghe thử: Bản mới vừa căn chỉnh','#10b981');
+}
+}catch(e){showToast('⚠️ Lỗi chuyển A/B','#f43f5e');}
+}
+
+// ── Override startAutoCalibWizard for 3-mode dispatch (ESP32 Only / Phone Only / Full & Fast Dual-Mic Hybrid) ──
+const _origStartAutoCalibWizard=window.startAutoCalibWizard;
+window.startAutoCalibWizard=async function(){
+const src=(document.getElementById('selCalSource')?.value)||'hybrid';
+if(src==='esp'){dmState.lastSourceLabel='ESP32 Only';return _origStartAutoCalibWizard();}
+if(wizRunning)return;
+wizRunning=true;wizAbort=false;wizBest=null;wizPassesRun=0;dmState.verifyPts=null;dmState.postReal=false;dmState.lrAsymDb=null;
+const pill=document.getElementById('calStatePill'),prog=document.getElementById('wizProg');
+const pref=(document.getElementById('selExtTarget')?.value)||'ref';
+const meth=(document.getElementById('selExtMethod')?.value)||'mmm';
+const mType=(document.getElementById('selExtMicType')?.value)||'phone';
+const isFull=(src==='hybrid'&&((document.getElementById('selHybridDepth')?.value)||'full')==='full');
+wizPreBackup=captureCurrentP0Backup();
+document.getElementById('btnAutoCalStart').disabled=true;
+document.getElementById('btnAutoCalStop').disabled=false;
+document.getElementById('btnOpenSaveModal').style.display='none';
+document.getElementById('wizDiagText').style.display='none';
+try{
+let xoFc=wizPreBackup.xo_fc||2500,phWin={inv:wizPreBackup.inv||1,us:wizPreBackup.phase_us||5};
+let bx=wizBoxInfo||{fb_hz:64,fp_hz:70,sub_fc:wizPreBackup.sub_fc||49,res1_hz:315,res2_hz:900,null_hz:450,res1_db:0,res2_db:0,null_db:0,fb_thd:3.7};
+let essL=null,essR=null,essPost=null,drvInfo=null,nStepsDone=0;
+if(src==='hybrid'){
+setWizStep(1,0);
+pill.textContent=`[1/${isFull?10:5}] Mic 1 ESP32: Quét Fb & cộng hưởng thùng (35–400Hz)...`;prog.value=4;
+const boxD=await runSingleSweepWait(7,-15,xoFc,d=>{prog.value=Math.round((d.pct||0)*0.08);},0,true);nStepsDone++;
+pill.textContent=`[2/${isFull?11:5}] Mic 1 ESP32: Rub & Buzz (40–250Hz)...`;
+wizRbData=await runSingleSweepWait(16,-14,xoFc,d=>{prog.value=8+Math.round((d.pct||0)*0.05);},1,true).catch(()=>null);nStepsDone++;
+if(isFull&&!wizAbort){
+pill.textContent='[3/11] Mic 1 ESP32: Nén động (-24/-15/-9 dBFS)...';
+const compD=await runSingleSweepWait(21,-15,xoFc,d=>{prog.value=13+Math.round((d.pct||0)*0.05);},1,true).catch(()=>null);nStepsDone++;
+if(compD&&Array.isArray(compD.comp)&&compD.comp.length){dmState.compPts=compD.comp;dmState.compRec=analyzeCompression(compD.comp);}
+pill.textContent='[4/11] Mic 1 ESP32: ESS Kênh Trái (FDW + CSD ngân vỏ 3D)...';
+essL=await runSingleSweepWait(12,-16,xoFc,d=>{prog.value=18+Math.round((d.pct||0)*0.06);},1,true).catch(()=>null);nStepsDone++;
+wizEssRaw=essL;
+pill.textContent='[5/11] Mic 1 ESP32: ESS Kênh Phải (so đối xứng Bipolar)...';
+essR=await runSingleSweepWait(13,-16,xoFc,d=>{prog.value=24+Math.round((d.pct||0)*0.04);},2,true).catch(()=>null);nStepsDone++;
+wizEssRight=essR;dmState.lrAsymDb=calcLrAsymDb(essL,essR);dmState.lrBands=calcLrBandBalance(essL,essR);
+}
+pill.textContent=`[${isFull?6:3}/${isFull?11:5}] Mic 1 ESP32: Lock-In thô Trái (40–16kHz)...`;
+const lockL=await runSingleSweepWait(4,-16,xoFc,d=>{prog.value=(isFull?27:14)+Math.round((d.pct||0)*0.08);},1,true);nStepsDone++;
+dmState.mic1Pts=(isFull&&essL&&typeof buildHybridPts==='function')?buildHybridPts(lockL,essL):(lockL.pts||[]);
+bx=analyzeBoxPhysics(boxD,lockL,essL,essR);wizBoxInfo=bx;
+setWizStep(2,1);
+let xoCands=[xoFc];
+if(isFull&&!wizAbort){
+pill.textContent='[7/11] Mic 1 ESP32: Tách củ Mid-Bass Trái (ToF & breakup)...';
+const wfD=await runSingleSweepWait(14,-16,xoFc,d=>{prog.value=35+Math.round((d.pct||0)*0.06);},1,true).catch(()=>null);nStepsDone++;
+pill.textContent='[8/11] Mic 1 ESP32: Tách củ Tweeter Trái (ToF & THD)...';
+const twD=await runSingleSweepWait(15,-19,xoFc,d=>{prog.value=41+Math.round((d.pct||0)*0.05);},1,true).catch(()=>null);nStepsDone++;
+if(wfD&&twD&&typeof analyzeBlindDrivers==='function'){drvInfo=analyzeBlindDrivers(wfD,twD,0);if(drvInfo&&Array.isArray(drvInfo.cands)&&drvInfo.cands.length)xoCands=drvInfo.cands;wizDrvInfo=drvInfo;}
+}
+let bestSc=-9999;
+for(let xi=0;xi<xoCands.length&&!wizAbort;xi++){
+const xTest=xoCands[xi],keepNext=(xi<xoCands.length-1);
+pill.textContent=`[${isFull?9:4}/${isFull?11:5}] Mic 1 ESP32: Pha Dual-APF XO ${xTest}Hz (${xi+1}/${xoCands.length})...`;
+const phD=await runSingleSweepWait(6,-16,xTest,d=>{prog.value=46+Math.round(((xi+(d.pct||0)/100)/xoCands.length)*14);},1,keepNext);
+const cPh=chooseSmoothPhase(phD);
+if(cPh.score>bestSc){bestSc=cPh.score;phWin=cPh;xoFc=xTest;}
+}
+nStepsDone++;
+}else{
+setWizStep(2,1);dmState.mic1Pts=null;
+const f0=(eqFactoryState&&eqFactoryState.factory)?eqFactoryState.factory:null;
+if(f0){xoFc=f0.xo_fc||xoFc;phWin={inv:f0.inv||0,us:f0.phase_us||0};bx=Object.assign(bx,f0.box||{});}
+}
+// Step Mic 2: reuse already captured / synced LittleFS data or capture live
+let m2Pts=dmState.mic2Pts,m2Info=dmState.mic2Info;
+let canLiveVerify=false;
+if(!m2Pts){
+setWizStep(src==='hybrid'?2:1,src==='hybrid'?1:0);
+const res=await recordWithEspSignal(meth==='ess'?20:19,0,15,(msg,pct)=>{pill.textContent=`[${src==='hybrid'?(isFull?10:5):1}] Mic 2: ${msg}`;prog.value=(src==='hybrid'?60:10)+Math.round(pct*(src==='hybrid'?0.18:0.55));},xoFc);
+m2Pts=res.pts;m2Info=Object.assign({},res,{method:meth.toUpperCase()});
+dmState.mic2Pts=m2Pts;dmState.mic2Info=m2Info;dmState.mic2LiveCapture=true;canLiveVerify=true;if(res.etc){dmState.etc=res.etc;dmState.etcPeak=res.etcPeak;dmState.gd=res.gd;dmState.stepPol=res.stepPol||1;}
+const lbl=document.getElementById('extMicInfoLbl');
+if(lbl)lbl.textContent=`✅ Mic 2 (${meth.toUpperCase()}) · SNR ${res.avgSnr.toFixed(1)}dB · sạch ${res.cleanPct}%`;
+nStepsDone++;
+}else if(dmState.mic2LiveCapture&&dmIsSecureMic()){
+canLiveVerify=true;
+}
+setWizStep(3,2);pill.textContent='Fusion không gian & giải 20-Band chống ồm...';prog.value=80;
+const fus=(src==='hybrid')?fuseDualMicCurves(dmState.mic1Pts,m2Pts,mType,!!dmState.calTbl):{pts:m2Pts,coPeaks:[]};
+dmState.fusedPts=fus.pts;dmState.coPeaks=fus.coPeaks||[];
+let solved=solveExternalBalanced(fus.pts,xoFc,phWin,bx,mType,!!dmState.calTbl,pref,wizPreBackup,dmState.coPeaks);
+let bestCand=solved.cand,finalEv=solved.evAfter,passCnt=1;
+await postFactoryApi('/api/calib/apply',Object.assign({},bestCand,{box:bx}));
+
+// Step 10: Closed-Loop Verification (Mic 1 ESS CSD post + Mic 2 Full-DSP real measurement + Micro-Refine!)
+if((isFull||canLiveVerify)&&!wizAbort){
+setWizStep(4,3);
+if(src==='hybrid'&&isFull){
+pill.textContent='[11/11] Mic 1 ESP32: Hậu kiểm ESS FDW & đuôi ngân vỏ CSD...';prog.value=85;
+essPost=await runSingleSweepWait(18,-16,xoFc,d=>{prog.value=85+Math.round((d.pct||0)*0.04);},1,false).catch(()=>null);
+nStepsDone++;
+}
+if(canLiveVerify&&!wizAbort){
+const vMode=(meth==='ess')?20:19;
+pill.textContent='Hậu kiểm vòng kín Mic 2 (ch=1 Full-DSP)...';prog.value=89;
+const post1=await recordWithEspSignal(vMode,1,8,(msg,pct)=>{pill.textContent='Hậu kiểm Mic 2: '+msg;prog.value=89+Math.round(pct*0.05);},xoFc).catch(()=>null);
+if(post1&&post1.pts){
+const ev1=evalExtCurveReal(post1.pts,mType,!!dmState.calTbl,pref);
+dmState.verifyPts=post1.pts;dmState.postReal=true;finalEv=ev1;passCnt=2;
+if(ev1.score<92&&ev1.rmse>solved.evAfter.rmse+0.75&&!wizAbort){
+pill.textContent='Bù vi mô vòng kín & đo xác nhận lại...';prog.value=95;
+const refC=microRefineFromVerify(bestCand,post1.pts,mType,!!dmState.calTbl,pref,dmState.coPeaks);
+await postFactoryApi('/api/calib/apply',Object.assign({},refC,{box:bx}));
+const post2=await recordWithEspSignal(vMode,1,8,(msg)=>{pill.textContent='Xác nhận lần 2: '+msg;},xoFc).catch(()=>null);
+if(post2&&post2.pts){
+const ev2=evalExtCurveReal(post2.pts,mType,!!dmState.calTbl,pref);
+if(ev2.rmse<=ev1.rmse){bestCand=refC;finalEv=ev2;dmState.verifyPts=post2.pts;passCnt=3;}
+else{await postFactoryApi('/api/calib/apply',Object.assign({},bestCand,{box:bx}));}
+}else{await postFactoryApi('/api/calib/apply',Object.assign({},bestCand,{box:bx}));}
+}
+}
+}
+}
+wizBoxInfo=bx;wizLastEvalBefore=solved.evBefore;wizLastEvalAfter=finalEv;wizPassesRun=passCnt;
+const dspObj={mode:0,amb:-75,pts:dmState.verifyPts||fus.pts};
+if(essPost&&essPost.ess)dspObj.ess=essPost.ess;
+else if(essL&&essL.ess)dspObj.ess=essL.ess;
+wizBest={cand:bestCand,ev:finalEv,dspD:dspObj};
+calLast=dspObj;calBase={mode:0,amb:-75,pts:dmState.mic1Pts||fus.pts};
+dmState.lastSourceLabel=src==='hybrid'?(isFull?`Dual-Mic FULL (${nStepsDone} phép)`:'Dual-Mic Fast'):'Mic ngoài (giữ XO/Pha Factory)';
+await saveMic2ToEsp(Object.assign({},m2Info||{},{method:(m2Info&&m2Info.method)||meth.toUpperCase(),sb:solved.evBefore.score,sa:finalEv.score}));
+setWizStep(5,5);prog.value=100;
+document.getElementById('kpiBefore').textContent=`RMSE ${solved.evBefore.rmse.toFixed(1)}dB (${solved.evBefore.score}%)`;
+document.getElementById('kpiAfter').textContent=`RMSE ${finalEv.rmse.toFixed(1)}dB (${finalEv.score}%)${dmState.postReal?' ✓':' ~'}`;
+document.getElementById('kpiVerdict').textContent=finalEv.label;
+document.getElementById('kpiPhase').textContent=`XO ${xoFc}Hz · ${phWin.inv?'180°':'0°'} @ ${phWin.us}µs · Trim ${bestCand.treb_trim.toFixed(1)}dB`;
+renderBoxResPanel(bx,xoFc,bestCand.sub_fc,(m2Info&&m2Info.avgSnr)||28,0);
+const dEl=document.getElementById('wizDiagText');dEl.style.display='block';
+const csdStr=(essPost&&essPost.ess)?` · CSD hậu chỉnh Mid <b>${essPost.ess.ring_mid.toFixed(1)}dB</b> / Hi <b>${essPost.ess.ring_hi.toFixed(1)}dB</b>`:'';
+const asymStr=Number.isFinite(dmState.lrAsymDb)?` · Lệch L/R Bipolar: <b>${dmState.lrAsymDb.toFixed(2)} dB</b>`:'';
+dEl.innerHTML=`<b>✅ ${dmState.lastSourceLabel}:</b> RMSE <b>${solved.evBefore.rmse.toFixed(2)} &rarr; ${finalEv.rmse.toFixed(2)} dB</b> (${finalEv.score}% · ${finalEv.label} · ${dmState.postReal?'<b>Đo thật sau EQ</b>':'Mô phỏng chưa có mic live'})<br>• <b>Chống ồm:</b> không đào hố -20 dB · Co-peak trùng cả 2 mic: <b>${dmState.coPeaks.length?dmState.coPeaks.map(p=>p.fc+'Hz (+'+p.prom+'dB)').join(', '):'Không có đỉnh nặng'}</b>${asymStr}${csdStr}<br>• <b>Mic 2:</b> ${m2Info?`SNR ${Number(m2Info.avgSnr||0).toFixed(1)}dB · Khung sạch ${m2Info.cleanPct||100}%`:'OK'}${dmState.calName?` · .cal: <b>${dmState.calName}</b>`:''} · <b>Preamp ${bestCand.preamp}dB</b> · <b>Đã lưu LittleFS</b>${dmState.compRec?`<br>• <b>Nén động:</b> ${dmState.compRec}`:''}${dmState.etcPeak?`<br>• <b>Phản xạ sớm ETC:</b> ${dmState.etcPeak.ms}ms (~${dmState.etcPeak.cm}cm, ${dmState.etcPeak.db}dB) · Pha xung: <b>${dmState.stepPol>0?'+':'−'}</b>`:''}${dmState.dirSpread?` · <b>Hướng phát (${dmState.dirSpread.n} góc):</b> ±${dmState.dirSpread.std}dB (${dmState.dirSpread.label})`:''}`;
+pill.textContent=`✅ Hoàn tất (${finalEv.score}% · ${dmState.lastSourceLabel})`;
+document.getElementById('btnOpenSaveModal').style.display='inline-flex';
+drawCalibCanvas();
+openCalSaveDialog();
+}catch(e){
+if(e&&e.message==='MIC_HTTP_BLOCKED'){
+pill.textContent='⚠️ Cần bật chrome://flags hoặc Import .csv/.wav';
+updateCalSourceUI();
+showToast('⚠️ Android Chrome chặn mic trên HTTP — xem hộp hướng dẫn vàng!','#f59e0b');
+}else if(e&&e.message==='USER_STOP'){pill.textContent='Đã dừng';}
+else{pill.textContent='⚠️ Lỗi: '+(e&&e.message||'Failed');showToast('⚠️ '+(e&&e.message||'Error'),'#f43f5e');}
+}finally{
+wizRunning=false;
+document.getElementById('btnAutoCalStart').disabled=false;
+document.getElementById('btnAutoCalStop').disabled=true;
+}
+};
+
+// ── Clean Unified Dual-Mic Canvas (single dB scale + real closed-loop verify curve!) ──
+const _origDrawCalibCanvas=window.drawCalibCanvas;
+window.drawCalibCanvas=function(){
+const d=calLast;
+if(d&&d.mode===21&&Array.isArray(d.comp)&&d.comp.length){dmState.compPts=d.comp;dmState.compRec=analyzeCompression(d.comp);if(dmState.proView==='fr')dmState.proView='comp';}
+const pv=dmState.proView||'fr';
+if(pv!=='fr'){
+const cv=document.getElementById('calibCanvas');if(!cv)return;
+const r=cv.getBoundingClientRect(),w=Math.max(300,Math.round(r.width||720)),h=220;
+if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}
+const ctx=cv.getContext('2d');ctx.clearRect(0,0,w,h);
+const pad={l:42,r:16,t:22,b:26},gw=w-pad.l-pad.r,gh=h-pad.t-pad.b;
+ctx.font='10px ui-monospace,monospace';ctx.strokeStyle='rgba(255,255,255,0.08)';ctx.fillStyle='#8e9bb0';
+const emptyMsg=(t)=>{ctx.fillStyle='#8e9bb0';ctx.font='12px system-ui,sans-serif';ctx.fillText(t,pad.l+16,h/2);};
+if(pv==='comp'){
+const cp=dmState.compPts;if(!cp||!cp.length)return emptyMsg('Chưa có dữ liệu Compression Test (chạy Hybrid Đầy đủ hoặc chọn mode 21).');
+// Top bars: compression dB (0 down to -8 dB); markers: THD3% @ -9dBFS
+for(let db=0;db>=-8;db-=2){const y=pad.t+(-db/8)*gh;ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();ctx.fillText(db+'dB',4,y+3);}
+const bw=gw/cp.length;
+cp.forEach((c,i)=>{
+const cx=pad.l+i*bw+bw*0.18,sw=bw*0.30;
+const h1=Math.min(gh,Math.max(2,(Math.max(0,-c[2])/8)*gh));
+const h2=Math.min(gh,Math.max(2,(Math.max(0,-c[3])/8)*gh));
+ctx.fillStyle='#38bdf8';ctx.fillRect(cx,pad.t,sw,h1);
+ctx.fillStyle=(c[3]<-2.5?'#f43f5e':'#f59e0b');ctx.fillRect(cx+sw+2,pad.t,sw,h2);
+ctx.fillStyle='#cbd5e1';ctx.fillText(c[0]>=1000?(c[0]/1000)+'k':c[0],cx+2,h-9);
+ctx.fillStyle='#fb7185';ctx.fillText(c[5].toFixed(1)+'%',cx,pad.t+Math.max(h1,h2)+11);
+});
+ctx.fillStyle='#cbd5e1';ctx.fillText('Nén động: ■ -15dB  ■ -9dB (đỏ >2.5dB)  · chữ hồng: THD3% @ -9dB',pad.l,13);
+if(dmState.compRec){ctx.fillStyle='#10b981';ctx.fillText(dmState.compRec.slice(0,78),pad.l,h-20);}
+return;
+}
+if(pv==='gd'){
+if(!dmState.etc&&!dmState.gd)return emptyMsg('Chưa có ETC / Group Delay (thu Mic 2 kiểu Synced ESS hoặc Import WAV ESS).');
+const half=Math.floor(gh*0.48),topG=pad.t,botG=pad.t+half+16,gdH=gh-half-16;
+// Top half: ETC 0..30ms
+if(dmState.etc){
+for(let db=0;db>=-45;db-=15){const y=topG+(-db/45)*half;ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();ctx.fillText(db+'dB',2,y+3);}
+ctx.strokeStyle='#22d3ee';ctx.lineWidth=1.8;ctx.beginPath();
+dmState.etc.forEach((v,i)=>{const x=pad.l+(i/59)*gw,y=topG+(-v/45)*half;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);});ctx.stroke();
+ctx.fillStyle='#22d3ee';ctx.fillText(`ETC (0–30ms) · Dội mạnh: ${dmState.etcPeak?dmState.etcPeak.ms+'ms (~'+dmState.etcPeak.cm+'cm, '+dmState.etcPeak.db+'dB)':'--'} · Cực tính: ${dmState.stepPol>0?'+':'−'}`,pad.l,13);
+}
+// Bottom half: Group Delay (-2..+8ms)
+if(dmState.gd){
+const lx=(f)=>pad.l+(Math.log10(Math.max(40,Math.min(16000,f))/40)/Math.log10(400))*gw;
+for(let ms=-2;ms<=6;ms+=4){const y=botG+((6-ms)/8)*gdH;ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();ctx.fillText(ms+'ms',2,y+3);}
+[63,125,250,500,1000,2500,5000,10000].forEach(f=>{const x=lx(f);ctx.fillText(f>=1000?(f/1000)+'k':f,x-9,h-8);});
+ctx.strokeStyle='#facc15';ctx.lineWidth=2.0;ctx.beginPath();
+dmState.gd.forEach((g,i)=>{const x=lx(g[0]),y=botG+Math.max(0,Math.min(1,(6-g[1])/8))*gdH;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);});ctx.stroke();
+ctx.fillStyle='#facc15';ctx.fillText('Group Delay tương đối (ref 1–3kHz)',pad.l,botG-4);
+}
+return;
+}
+if(pv==='lr'){
+const lb=dmState.lrBands;
+if(!lb&&!dmState.dirSpread)return emptyMsg('Chưa có đối xứng L/R hoặc Multi-Point (chạy Hybrid Đầy đủ hoặc đo ≥2 điểm).');
+if(lb){
+const midY=pad.t+gh*0.5;
+for(let db=6;db>=-6;db-=3){const y=midY-(db/6)*(gh*0.42);ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();ctx.fillText((db>0?'+':'')+db+'dB',2,y+3);}
+const bw=gw/lb.length;
+lb.forEach((b,i)=>{
+const cx=pad.l+i*bw+bw*0.25,sw=bw*0.5,bh=Math.min(gh*0.42,(Math.abs(b.diff)/6)*(gh*0.42));
+ctx.fillStyle=b.warn?'#f43f5e':'#10b981';
+ctx.fillRect(cx,b.diff>=0?midY-bh:midY,sw,Math.max(2,bh));
+ctx.fillStyle='#cbd5e1';ctx.fillText(b.name,cx+2,h-9);
+ctx.fillText((b.diff>0?'+':'')+b.diff.toFixed(1),cx+2,b.diff>=0?midY-bh-4:midY+bh+11);
+});
+ctx.fillStyle='#cbd5e1';ctx.fillText(`Đối xứng Bipolar L−R theo dải (đỏ >3dB · trung vị: ${Number.isFinite(dmState.lrAsymDb)?dmState.lrAsymDb.toFixed(2)+'dB':'--'})`,pad.l,13);
+}
+if(dmState.dirSpread){ctx.fillStyle='#22d3ee';ctx.fillText(`Độ đồng đều hướng phát (${dmState.dirSpread.n} góc): ±${dmState.dirSpread.std} dB · ${dmState.dirSpread.label}`,pad.l,h-22);}
+return;
+}
+}
+if((!dmState.mic2Pts&&!dmState.fusedPts)||(d&&(d.mode===6||d.mode===16||d.mode===7||d.mode===21)))return _origDrawCalibCanvas();
+const cv=document.getElementById('calibCanvas');if(!cv)return;
+const r=cv.getBoundingClientRect();const w=Math.max(300,Math.round(r.width||720)),h=220;
+if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}
+const ctx=cv.getContext('2d');ctx.clearRect(0,0,w,h);
+const pad={l:38,r:14,t:16,b:24},gw=w-pad.l-pad.r,gh=h-pad.t-pad.b;
+const fMin=40,fMax=16000,lx=(f)=>pad.l+(Math.log10(Math.max(fMin,Math.min(fMax,f))/fMin)/Math.log10(fMax/fMin))*gw;
+const yAt=(rel)=>pad.t+Math.max(0,Math.min(1,(15-rel)/36))*gh;
+ctx.strokeStyle='rgba(255,255,255,0.08)';ctx.lineWidth=1;ctx.font='10px ui-monospace,monospace';ctx.fillStyle='#8e9bb0';
+for(let db=15;db>=-21;db-=6){const y=yAt(db);ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();ctx.fillText((db>0?'+':'')+db,6,y+3);}
+[50,100,250,500,1000,2500,5000,10000].forEach(f=>{const x=lx(f);ctx.beginPath();ctx.moveTo(x,pad.t);ctx.lineTo(x,h-pad.b);ctx.stroke();ctx.fillText(f>=1000?(f/1000)+'k':f,x-9,h-7);});
+const isUsb=(dmState.micType==='usb'||!!dmState.calTbl);
+const zLo=isUsb?48:(dmState.micType==='laptop'?180:130),zHi=isUsb?16000:(dmState.micType==='laptop'?7000:8500);
+ctx.save();ctx.fillStyle='rgba(34,211,238,0.05)';ctx.fillRect(lx(zLo),pad.t,lx(zHi)-lx(zLo),gh);
+ctx.fillStyle='rgba(34,211,238,0.65)';ctx.font='9.5px ui-monospace,monospace';
+ctx.fillText((dmState.mic1Pts?'Dual-Mic Fusion (Mic1 <115Hz + Mic2 tai nghe)':'Mic 2 Standalone ('+(isUsb?'USB/.cal':'Phone/Laptop')+')')+(dmState.postReal?' · ✓ Đo thật sau EQ':''),lx(zLo)+6,pad.t+11);
+ctx.restore();
+const pref=(document.getElementById('selExtTarget')?.value)||'ref';
+ctx.save();ctx.strokeStyle='#10b981';ctx.lineWidth=1.8;ctx.setLineDash([4,4]);ctx.beginPath();
+DM_ISO53.forEach((f,i)=>{const x=lx(f),y=yAt(extTargetDb(f,pref));if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);});
+ctx.stroke();ctx.restore();
+const normDraw=(pts,col,dash,lw)=>{
+if(!pts||pts.length<6)return;
+const mid=pts.filter(p=>p[0]>=250&&p[0]<=2500).map(p=>p[1]).sort((a,b)=>a-b);
+const ref=mid.length?mid[Math.floor(mid.length/2)]:0;
+ctx.save();ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.setLineDash(dash||[]);ctx.beginPath();
+pts.forEach((p,i)=>{const x=lx(p[0]),y=yAt(p[1]-ref);if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);});
+ctx.stroke();ctx.restore();
+};
+if(dmState.mic1Pts)normDraw(dmState.mic1Pts,'rgba(250,204,21,0.65)',[4,4],1.5);
+if(dmState.mic2Pts)normDraw(dmState.mic2Pts,'#22d3ee',null,2.0);
+if(dmState.fusedPts)normDraw(dmState.fusedPts,'#f8fafc',null,2.0);
+if(dmState.verifyPts){
+normDraw(dmState.verifyPts,'#38bdf8',null,2.7);
+}else if(dmState.fusedPts&&wizBest&&wizBest.cand){
+const c=wizBest.cand,after=dmState.fusedPts.map(p=>{
+const r4=Math.pow(p[0]/c.xo_fc,4),wT=p[0]>c.xo_fc*0.32?r4/(1+r4):0,wM=1-wT;
+let em=0,et=0;for(let i=0;i<10;i++)if(c.bands[i][4])em+=calcBiquadMagDb(c.bands[i][0],c.bands[i][1],c.bands[i][2],c.bands[i][3],p[0]);
+for(let i=0;i<10;i++)if(c.treb_bands[i][4])et+=calcBiquadMagDb(c.treb_bands[i][0],c.treb_bands[i][1],c.treb_bands[i][2],c.treb_bands[i][3],p[0]);
+return [p[0],p[1]+wM*(em+c.mid_trim)+wT*(et+c.treb_trim)];
+});
+normDraw(after,'#38bdf8',[6,3],2.4);
+}
+if(dmState.coPeaks&&dmState.coPeaks.length){
+ctx.save();ctx.fillStyle='#f59e0b';ctx.font='9.5px ui-monospace,monospace';
+dmState.coPeaks.forEach(cp=>{const x=lx(cp.fc);ctx.beginPath();ctx.moveTo(x,pad.t+2);ctx.lineTo(x-4,pad.t+9);ctx.lineTo(x+4,pad.t+9);ctx.closePath();ctx.fill();ctx.fillText(cp.fc+'Hz',x-12,pad.t+20);});
+ctx.restore();
+}
+};
+window.addEventListener('DOMContentLoaded',()=>{updateCalSourceUI();loadMic2FromEsp(true);});
+if(document.readyState!=='loading'){updateCalSourceUI();loadMic2FromEsp(true);}
+</script>
 </body>
 </html>
