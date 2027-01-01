@@ -188,6 +188,7 @@ function initWs(){
   ws.onclose=()=>{$('dWs').className='dot';$('tWs').textContent='Off';setTimeout(initWs,2500);};
   ws.onmessage=e=>{
     const d=e.data||'';
+    if(d.startsWith('PORTAL_EVT:ram_state:')){const q=d.split(':');if(q[2]==='clean')toast('Đang dọn RAM...');else if(q[2]==='err')toast(q[3]==='LOW_RAM'?'Thiếu RAM':'Đang bận');else loadSys();return;}
     if(d.startsWith('PORTAL_EVT:')||d==='SYS_OK')loadSys();
     if(d.startsWith('MEDIA_STATUS:')||d.startsWith('PORTAL_EVT:'))loadMedia();
   };

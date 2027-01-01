@@ -8,196 +8,186 @@
 </head>
 <body>
 <div class="wrap">
-  <header class="topbar">
-    <div class="tb-l">
-      <a class="tbtn mob-home" href="/"><svg class="ico16" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Home</a>
-      <div class="logo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12h8M12 8v8"/></svg></div>
-      <h1>Cài đặt Hệ thống</h1>
-    </div>
-    <nav class="tb-nav">
-      <a href="/">Home</a>
-      <a href="/search.html">Media</a>
-      <a href="/clock.html">Giao diện</a>
-      <a href="/play.html">Giải trí</a>
-      <a href="/set.html" class="act">Cài đặt</a>
-    </nav>
-    <span class="pill"><span id="dWs" class="dot"></span><span id="conet">WS</span></span>
-  </header>
-
-  <div class="seg">
-    <button class="act" onclick="tab('disp',this)">Hiển thị</button>
-    <button onclick="tab('audio',this)">Âm thanh</button>
-    <button onclick="tab('net',this)">WiFi &amp; BT</button>
-    <button onclick="tab('sys',this)">Thiết bị</button>
-  </div>
-
-  <div class="pane act" id="p-disp">
-    <div class="g2">
-      <section class="card">
-        <div class="card-h"><span class="card-t">Bảng màu Retro &amp; Hiển thị</span><span id="tCur" style="font-size:11px;color:var(--acc);font-weight:700">--</span></div>
-        <div class="swatches" id="themeGrid"></div>
-        <div class="sl"><span class="lbl">Độ sáng</span><input id="sBright" type="range" min="0" max="15" value="8" oninput="vBright.textContent=this.value" onchange="patchSys({bright:+this.value})"><span class="val" id="vBright">8</span></div>
-        <div class="sl"><span class="lbl">Chỉnh nhiệt</span><input id="sTempCal" type="range" min="0" max="40" value="20" oninput="vTemp.textContent=(this.value-20)+'°'" onchange="patchSys({temp_cal:+this.value})"><span class="val" id="vTemp">0°</span></div>
-        <div class="fg2">
-          <div class="fld"><label>Thứ tự RGB</label><select id="sRgb" onchange="patchSys({rgb_mode:+this.value})"><option value="0">RGB Chuẩn</option><option value="1">RBG</option><option value="2">BGR</option></select></div>
-          <div class="fld"><label>Ngôn ngữ</label><select id="sLang" onchange="patchSys({ngonngu:+this.value})"><option value="0">Tiếng Việt</option><option value="1">English</option></select></div>
-          <div class="fld"><label>Cân bằng (1..255)</label><input type="number" id="canbang" min="1" max="255" value="20"></div>
-          <div class="fld"><label>Giới hạn sáng</label><select id="mucsang"><option value="0">Mức 0</option><option value="1">Mức 1</option><option value="2">Mức 2</option><option value="3">Mức 3</option><option value="4">Mức 4</option><option value="5">Mức 5</option></select></div>
-        </div>
-      </section>
-
-      <section class="card">
-        <div class="card-h"><span class="card-t">Ngày giờ &amp; Lịch Bật/Tắt</span><button class="btn sm" onclick="patchSys({action:'ntp_sync'})">Đồng bộ NTP</button></div>
-        <div class="dtgrid">
-          <div class="fld"><label>Giờ</label><input type="number" id="tgio" min="0" max="23"></div>
-          <div class="fld"><label>Phút</label><input type="number" id="tphut" min="0" max="59"></div>
-          <div class="fld"><label>Ngày</label><input type="number" id="tngay" min="1" max="31"></div>
-          <div class="fld"><label>Tháng</label><input type="number" id="tthang" min="1" max="12"></div>
-          <div class="fld"><label>Năm (2x)</label><input type="number" id="tnam" min="20" max="99"></div>
-        </div>
-        <div class="fg2">
-          <div class="fld"><label>Định dạng</label><select id="f24"><option value="0">12 giờ</option><option value="1">24 giờ</option></select></div>
-          <div class="fld"><label>Nguồn giờ</label><select id="online"><option value="0">Thủ công RTC</option><option value="1">Tự động NTP</option></select></div>
-        </div>
-        <div class="fld"><label>Múi giờ</label><select id="tzone"></select></div>
-        <div class="fg2">
-          <div class="fld"><label>Tự bật LED (HH:MM)</label><div class="fg2"><input type="number" id="tgio0" min="0" max="23"><input type="number" id="tphut0" min="0" max="59"></div></div>
-          <div class="fld"><label>Tự tắt LED (HH:MM)</label><div class="fg2"><input type="number" id="tgio1" min="0" max="23"><input type="number" id="tphut1" min="0" max="59"></div></div>
-        </div>
-      </section>
-    </div>
-  </div>
-
-  <div class="pane" id="p-audio">
-    <div class="g2">
-      <section class="card">
-        <div class="card-h"><span class="card-t">Âm lượng nguồn phát</span><a class="btn sm" href="/eq.html">DSP Tool</a></div>
-        <div id="volList" style="display:flex;flex-direction:column;gap:8px"></div>
-      </section>
-      <section class="card">
-        <div class="card-h"><span class="card-t">Hình nền ứng dụng</span><span id="bgTot" style="font-size:11px;color:var(--mut)">--</span></div>
-        <div class="fg2" id="bgGrid"></div>
-      </section>
-    </div>
-    <section class="card">
-      <div class="card-h"><span class="card-t">Cấu hình Sóng nhạc FFT</span></div>
-      <div class="g2">
-        <div style="display:flex;flex-direction:column;gap:10px">
-          <div class="fld"><label>Kiểu màn hình FFT</label><select id="vMode" onchange="patchSys({fft_mode:+this.value})"><option value="0">Tự động</option><option value="1">Mode 1</option><option value="2">Mode 2</option><option value="3">Mode 3</option><option value="4">Mode 4</option><option value="5">Mode 5</option></select></div>
-          <div class="fg3">
-            <label class="chk"><input type="checkbox" id="vBg" onchange="patchSys({view_bg:this.checked?1:0})">Nền</label>
-            <label class="chk"><input type="checkbox" id="vBass" onchange="patchSys({view_bass:this.checked?1:0})">Bass</label>
-            <label class="chk"><input type="checkbox" id="vEq" onchange="patchSys({view_eq:this.checked?1:0})">EQ</label>
-          </div>
-          <div class="fg2">
-            <div class="sl"><span class="lbl" style="min-width:44px">Zoom</span><input type="range" id="lZoom" min="1" max="7" value="4" onchange="patchSys({lvl_zoom:+this.value})"></div>
-            <div class="sl"><span class="lbl" style="min-width:44px">Move</span><input type="range" id="lMove" min="1" max="7" value="4" onchange="patchSys({lvl_move:+this.value})"></div>
-            <div class="sl"><span class="lbl" style="min-width:44px">Flash</span><input type="range" id="lFlash" min="1" max="7" value="4" onchange="patchSys({lvl_flash:+this.value})"></div>
-            <div class="sl"><span class="lbl" style="min-width:44px">Bass</span><input type="range" id="lBass" min="1" max="7" value="4" onchange="patchSys({lvl_bass:+this.value})"></div>
-          </div>
-        </div>
-        <details>
-          <summary>28 Kiểu cột EQ khi chạy Ngẫu nhiên</summary>
-          <div style="margin-top:8px;display:flex;justify-content:flex-end"><button class="btn sm" onclick="selAllEq()">Bật / Tắt tất cả</button></div>
-          <div class="eqgrid" id="eqMaskGrid"></div>
-        </details>
-      </div>
-    </section>
-  </div>
-
-  <div class="pane" id="p-net">
-    <div class="g2">
-      <section class="card">
-        <div class="card-h"><span class="card-t">WiFi nội bộ (AP) &amp; Bluetooth</span><span class="badge" id="netIpBadge">--</span></div>
-        <div class="fg2">
-          <div class="fld"><label for="wifi0">Tên AP (Host mDNS)</label><input type="text" id="wifi0" name="ap_ssid" maxlength="32" autocorrect="off" autocapitalize="none" spellcheck="false" aria-describedby="hostHint" placeholder="MagicBox_AP"></div>
-          <div class="fld"><label for="wifi1">Mật khẩu AP</label><input type="text" id="wifi1" name="ap_pass" minlength="8" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="12345678"></div>
-        </div>
-        <div id="hostHint" aria-live="polite" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:7px 10px;border-radius:9px;background:var(--c2);border:1px solid var(--bdr);font-size:12px">
-          <span style="color:var(--mut)">Truy cập: <a id="apHostUrl" href="http://magicbox.local/" style="color:var(--acc);font-weight:700;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;text-decoration:none">http://magicbox.local</a></span>
-          <span id="apIpInfo" style="color:var(--tit);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;font-variant-numeric:tabular-nums">IP: --</span>
-        </div>
-        <button type="button" class="btn pri" style="width:100%" id="save-ap">Lưu WiFi AP</button>
-        <div class="fld"><label for="bluetooth">Tên loa Bluetooth</label><input type="text" id="bluetooth" name="bt_name" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="MagicBox"></div>
-        <div class="fg2">
-          <button type="button" class="btn pri" id="save-blue">Lưu tên BT</button>
-          <button type="button" class="btn" id="btnBtMode" onclick="toggleBtMode()">Đổi chế độ</button>
-        </div>
-      </section>
-      <section class="card">
-        <div class="card-h"><span class="card-t">Kết nối WiFi Router (STA)</span></div>
-        <div class="fg2">
-          <div class="fld"><label>Chọn mạng WiFi</label><select id="module"><option value="">Đang quét...</option></select></div>
-          <div class="fld"><label>Mật khẩu</label><input type="text" id="pass0" placeholder="Nhập mật khẩu..."></div>
-        </div>
-        <button class="btn pri" style="width:100%" id="add-wifi">Thêm mạng WiFi</button>
-        <div class="tscroll">
-          <table><thead><tr><th>SSID đã lưu</th><th>Mật khẩu</th><th style="text-align:right">Tác vụ</th></tr></thead><tbody id="wifi-list-body"></tbody></table>
-        </div>
-      </section>
-    </div>
-  </div>
-
-  <div class="pane" id="p-sys">
-    <div class="g2">
-      <section class="card">
-        <div class="card-h"><span class="card-t">Thông số Thiết bị &amp; Bộ nhớ</span></div>
-        <div id="storGrid" class="hwgrid"></div>
-        <div class="fld"><label>URL Máy chủ Dữ liệu / OTA</label><input type="text" id="datapath" placeholder="https://..."></div>
-        <button class="btn pri" style="width:100%" id="save-path">Lưu URL Máy chủ</button>
-        <div class="fg2">
-          <button class="btn" onclick="patchSys({action:'web_sync'});toast('Đang đồng bộ Web...')">Đồng bộ Web</button>
-          <button class="btn" onclick="patchSys({action:'ota_check'});toast('Đang kiểm tra OTA...')">Kiểm tra OTA</button>
-          <button class="btn" onclick="ask('Khởi động lại ESP32?',()=>patchSys({action:'reboot'}))">Khởi động lại</button>
-          <button class="btn err" id="reset">Khôi phục gốc</button>
-        </div>
-      </section>
-
-      <section class="card">
-        <div class="card-h"><span class="card-t">Chẩn đoán Phần cứng (7 IC)</span><button class="btn sm pri" onclick="runHwCheck()">Chạy kiểm tra</button></div>
-        <div id="hwResult" class="hwgrid"><div class="hwbox" style="grid-column:1/-1;color:var(--mut)">Bấm "Chạy kiểm tra" để kiểm tra toàn bộ IC trên mạch</div></div>
-      </section>
-    </div>
-  </div>
+<header class="topbar">
+<div class="tb-l">
+<a class="tbtn mob-home" href="/"><svg class="ico16" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Home</a>
+<div class="logo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12h8M12 8v8"/></svg></div>
+<h1>Cài đặt Hệ thống</h1>
 </div>
-
-<nav class="bnav">
-  <a href="/"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Home</a>
-  <a href="/search.html"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Media</a>
-  <a href="/clock.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>Giao diện</a>
-  <a href="/play.html"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4"/><circle cx="16" cy="12" r="1"/></svg>Game</a>
-  <a href="/set.html" class="act"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1l2.1-2.1M17 7l2.1-2.1"/></svg>Cài đặt</a>
+<nav class="tb-nav">
+<a href="/">Home</a>
+<a href="/search.html">Media</a>
+<a href="/clock.html">Giao diện</a>
+<a href="/play.html">Giải trí</a>
+<a href="/set.html" class="act">Cài đặt</a>
 </nav>
-
+<span class="pill"><span id="dWs" class="dot"></span><span id="conet">WS</span></span>
+</header>
+<div class="seg">
+<button class="act" onclick="tab('disp',this)">Hiển thị</button>
+<button onclick="tab('audio',this)">Âm thanh</button>
+<button onclick="tab('net',this)">WiFi &amp; BT</button>
+<button onclick="tab('sys',this)">Thiết bị</button>
+</div>
+<div class="pane act" id="p-disp">
+<div class="g2">
+<section class="card">
+<div class="card-h"><span class="card-t">Bảng màu Retro &amp; Hiển thị</span><span id="tCur" style="font-size:11px;color:var(--acc);font-weight:700">--</span></div>
+<div class="swatches" id="themeGrid"></div>
+<div class="sl"><span class="lbl">Độ sáng</span><input id="sBright" type="range" min="0" max="15" value="8" oninput="vBright.textContent=this.value" onchange="patchSys({bright:+this.value})"><span class="val" id="vBright">8</span></div>
+<div class="sl"><span class="lbl">Chỉnh nhiệt</span><input id="sTempCal" type="range" min="0" max="40" value="20" oninput="vTemp.textContent=(this.value-20)+'°'" onchange="patchSys({temp_cal:+this.value})"><span class="val" id="vTemp">0°</span></div>
+<div class="fg2">
+<div class="fld"><label>Thứ tự RGB</label><select id="sRgb" onchange="patchSys({rgb_mode:+this.value})"><option value="0">RGB Chuẩn</option><option value="1">RBG</option><option value="2">BGR</option></select></div>
+<div class="fld"><label>Ngôn ngữ</label><select id="sLang" onchange="patchSys({ngonngu:+this.value})"><option value="0">Tiếng Việt</option><option value="1">English</option></select></div>
+<div class="fld"><label>Cân bằng (1..255)</label><input type="number" id="canbang" min="1" max="255" value="20"></div>
+<div class="fld"><label>Giới hạn sáng</label><select id="mucsang"><option value="0">Mức 0</option><option value="1">Mức 1</option><option value="2">Mức 2</option><option value="3">Mức 3</option><option value="4">Mức 4</option><option value="5">Mức 5</option></select></div>
+</div>
+</section>
+<section class="card">
+<div class="card-h"><span class="card-t">Ngày giờ &amp; Lịch Bật/Tắt</span><button class="btn sm" onclick="patchSys({action:'ntp_sync'})">Đồng bộ NTP</button></div>
+<div class="dtgrid">
+<div class="fld"><label>Giờ</label><input type="number" id="tgio" min="0" max="23"></div>
+<div class="fld"><label>Phút</label><input type="number" id="tphut" min="0" max="59"></div>
+<div class="fld"><label>Ngày</label><input type="number" id="tngay" min="1" max="31"></div>
+<div class="fld"><label>Tháng</label><input type="number" id="tthang" min="1" max="12"></div>
+<div class="fld"><label>Năm (2x)</label><input type="number" id="tnam" min="20" max="99"></div>
+</div>
+<div class="fg2">
+<div class="fld"><label>Định dạng</label><select id="f24"><option value="0">12 giờ</option><option value="1">24 giờ</option></select></div>
+<div class="fld"><label>Nguồn giờ</label><select id="online"><option value="0">Thủ công RTC</option><option value="1">Tự động NTP</option></select></div>
+</div>
+<div class="fld"><label>Múi giờ</label><select id="tzone"></select></div>
+<div class="fg2">
+<div class="fld"><label>Tự bật LED (HH:MM)</label><div class="fg2"><input type="number" id="tgio0" min="0" max="23"><input type="number" id="tphut0" min="0" max="59"></div></div>
+<div class="fld"><label>Tự tắt LED (HH:MM)</label><div class="fg2"><input type="number" id="tgio1" min="0" max="23"><input type="number" id="tphut1" min="0" max="59"></div></div>
+</div>
+</section>
+</div>
+</div>
+<div class="pane" id="p-audio">
+<div class="g2">
+<section class="card">
+<div class="card-h"><span class="card-t">Âm lượng nguồn phát</span><a class="btn sm" href="/eq.html">DSP Tool</a></div>
+<div id="volList" style="display:flex;flex-direction:column;gap:8px"></div>
+</section>
+<section class="card">
+<div class="card-h"><span class="card-t">Hình nền ứng dụng</span><span id="bgTot" style="font-size:11px;color:var(--mut)">--</span></div>
+<div class="fg2" id="bgGrid"></div>
+</section>
+</div>
+<section class="card">
+<div class="card-h"><span class="card-t">Cấu hình Sóng nhạc FFT</span></div>
+<div class="g2">
+<div style="display:flex;flex-direction:column;gap:10px">
+<div class="fld"><label>Kiểu màn hình FFT</label><select id="vMode" onchange="patchSys({fft_mode:+this.value})"><option value="0">Tự động</option><option value="1">Mode 1</option><option value="2">Mode 2</option><option value="3">Mode 3</option><option value="4">Mode 4</option><option value="5">Mode 5</option></select></div>
+<div class="fg3">
+<label class="chk"><input type="checkbox" id="vBg" onchange="patchSys({view_bg:this.checked?1:0})">Nền</label>
+<label class="chk"><input type="checkbox" id="vBass" onchange="patchSys({view_bass:this.checked?1:0})">Bass</label>
+<label class="chk"><input type="checkbox" id="vEq" onchange="patchSys({view_eq:this.checked?1:0})">EQ</label>
+</div>
+<div class="fg2">
+<div class="sl"><span class="lbl" style="min-width:44px">Zoom</span><input type="range" id="lZoom" min="1" max="7" value="4" onchange="patchSys({lvl_zoom:+this.value})"></div>
+<div class="sl"><span class="lbl" style="min-width:44px">Move</span><input type="range" id="lMove" min="1" max="7" value="4" onchange="patchSys({lvl_move:+this.value})"></div>
+<div class="sl"><span class="lbl" style="min-width:44px">Flash</span><input type="range" id="lFlash" min="1" max="7" value="4" onchange="patchSys({lvl_flash:+this.value})"></div>
+<div class="sl"><span class="lbl" style="min-width:44px">Bass</span><input type="range" id="lBass" min="1" max="7" value="4" onchange="patchSys({lvl_bass:+this.value})"></div>
+</div>
+</div>
+<details>
+<summary>28 Kiểu cột EQ khi chạy Ngẫu nhiên</summary>
+<div style="margin-top:8px;display:flex;justify-content:flex-end"><button class="btn sm" onclick="selAllEq()">Bật / Tắt tất cả</button></div>
+<div class="eqgrid" id="eqMaskGrid"></div>
+</details>
+</div>
+</section>
+</div>
+<div class="pane" id="p-net">
+<div class="g2">
+<section class="card">
+<div class="card-h"><span class="card-t">WiFi nội bộ (AP) &amp; Bluetooth</span><span class="badge" id="netIpBadge">--</span></div>
+<div class="fg2">
+<div class="fld"><label for="wifi0">Tên AP (Host mDNS)</label><input type="text" id="wifi0" name="ap_ssid" maxlength="32" autocorrect="off" autocapitalize="none" spellcheck="false" aria-describedby="hostHint" placeholder="MagicBox_AP"></div>
+<div class="fld"><label for="wifi1">Mật khẩu AP</label><input type="text" id="wifi1" name="ap_pass" minlength="8" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="12345678"></div>
+</div>
+<div id="hostHint" aria-live="polite" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:7px 10px;border-radius:9px;background:var(--c2);border:1px solid var(--bdr);font-size:12px">
+<span style="color:var(--mut)">Truy cập: <a id="apHostUrl" href="http://magicbox.local/" style="color:var(--acc);font-weight:700;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;text-decoration:none">http://magicbox.local</a></span>
+<span id="apIpInfo" style="color:var(--tit);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;font-variant-numeric:tabular-nums">IP: --</span>
+</div>
+<button type="button" class="btn pri" style="width:100%" id="save-ap">Lưu WiFi AP</button>
+<div class="fld"><label for="bluetooth">Tên loa Bluetooth</label><input type="text" id="bluetooth" name="bt_name" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="MagicBox"></div>
+<div class="fg2">
+<button type="button" class="btn pri" id="save-blue">Lưu tên BT</button>
+<button type="button" class="btn" id="btnBtMode" onclick="toggleBtMode()">Đổi chế độ</button>
+</div>
+</section>
+<section class="card">
+<div class="card-h"><span class="card-t">Kết nối WiFi Router (STA)</span></div>
+<div class="fg2">
+<div class="fld"><label>Chọn mạng WiFi</label><select id="module"><option value="">Đang quét...</option></select></div>
+<div class="fld"><label>Mật khẩu</label><input type="text" id="pass0" placeholder="Nhập mật khẩu..."></div>
+</div>
+<button class="btn pri" style="width:100%" id="add-wifi">Thêm mạng WiFi</button>
+<div class="tscroll">
+<table><thead><tr><th>SSID đã lưu</th><th>Mật khẩu</th><th style="text-align:right">Tác vụ</th></tr></thead><tbody id="wifi-list-body"></tbody></table>
+</div>
+</section>
+</div>
+</div>
+<div class="pane" id="p-sys">
+<div class="g2">
+<section class="card">
+<div class="card-h"><span class="card-t">Thông số Thiết bị &amp; Bộ nhớ</span></div>
+<div id="storGrid" class="hwgrid"></div>
+<div class="fld"><label>URL Máy chủ Dữ liệu / OTA</label><input type="text" id="datapath" placeholder="https://..."></div>
+<button class="btn pri" style="width:100%" id="save-path">Lưu URL Máy chủ</button>
+<div class="fg2">
+<button class="btn" onclick="patchSys({action:'web_sync'});toast('Đang đồng bộ Web...')">Đồng bộ Web</button>
+<button class="btn" onclick="patchSys({action:'ota_check'});toast('Đang kiểm tra OTA...')">Kiểm tra OTA</button>
+<button class="btn" onclick="ask('Khởi động lại ESP32?',()=>patchSys({action:'reboot'}))">Khởi động lại</button>
+<button class="btn err" id="reset">Khôi phục gốc</button>
+</div>
+</section>
+<section class="card">
+<div class="card-h"><span class="card-t">Chẩn đoán Phần cứng (7 IC)</span><button class="btn sm pri" onclick="runHwCheck()">Chạy kiểm tra</button></div>
+<div id="hwResult" class="hwgrid"><div class="hwbox" style="grid-column:1/-1;color:var(--mut)">Bấm "Chạy kiểm tra" để kiểm tra toàn bộ IC trên mạch</div></div>
+</section>
+</div>
+</div>
+</div>
+<nav class="bnav">
+<a href="/"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Home</a>
+<a href="/search.html"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Media</a>
+<a href="/clock.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>Giao diện</a>
+<a href="/play.html"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4"/><circle cx="16" cy="12" r="1"/></svg>Game</a>
+<a href="/set.html" class="act"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1l2.1-2.1M17 7l2.1-2.1"/></svg>Cài đặt</a>
+</nav>
 <div id="modal">
-  <div class="mcard">
-    <div id="modal-title" style="font-weight:800;color:var(--tit)">XÁC NHẬN</div>
-    <div id="modal-msg" style="font-size:13px;color:var(--mut)"></div>
-    <div class="row" id="modal-footer" style="justify-content:center"></div>
-  </div>
+<div class="mcard">
+<div id="modal-title" style="font-weight:800;color:var(--tit)">XÁC NHẬN</div>
+<div id="modal-msg" style="font-size:13px;color:var(--mut)"></div>
+<div class="row" id="modal-footer" style="justify-content:center"></div>
+</div>
 </div>
 <div id="toast"></div>
-
 <script>
 const BG_KEYS=[['main','Trang chủ'],['rss','Thời tiết/RSS'],['binance','Binance'],['stock','Chứng khoán'],['flash','Flashcard'],['mp3','SD MP3'],['zing','ZingMP3'],['bt','Bluetooth'],['radio','Radio'],['try','Truyện']];
 const VOL_KEYS=[['bt','Bluetooth'],['fft','Nhạc FFT'],['sd','SD MP3'],['zing','ZingMP3'],['radio','Radio'],['truyen','Truyện'],['yt','YouTube'],['rec','Ghi âm']];
 const _volDragUntil={};let _volSendTimer=null;
 function onSetVolDrag(k,el){
-  const v=+el.value;
-  _volDragUntil[k]=Date.now()+900;
-  el.style.setProperty('--pct',(v*100/32).toFixed(1)+'%');
-  const lbl=$('vv_'+k);if(lbl)lbl.textContent=v;
-  clearTimeout(_volSendTimer);
-  _volSendTimer=setTimeout(()=>{
-    if(websocket&&websocket.readyState===1){websocket.send('#SYS_SET$'+JSON.stringify({vol_key:k,vol_val:v,defer_nvs:1}));}
-  },45);
+const v=+el.value;
+_volDragUntil[k]=Date.now()+900;
+el.style.setProperty('--pct',(v*100/32).toFixed(1)+'%');
+const lbl=$('vv_'+k);if(lbl)lbl.textContent=v;
+clearTimeout(_volSendTimer);
+_volSendTimer=setTimeout(()=>{
+if(websocket&&websocket.readyState===1){websocket.send('#SYS_SET$'+JSON.stringify({vol_key:k,vol_val:v,defer_nvs:1}));}
+},45);
 }
 function onSetVolCommit(k,el){
-  const v=+el.value;
-  _volDragUntil[k]=Date.now()+900;
-  clearTimeout(_volSendTimer);
-  if(websocket&&websocket.readyState===1){websocket.send('#SYS_SET$'+JSON.stringify({vol_key:k,vol_val:v,defer_nvs:0}));toast('Đã lưu');}
-  else{patchSys({vol_key:k,vol_val:v},true);}
+const v=+el.value;
+_volDragUntil[k]=Date.now()+900;
+clearTimeout(_volSendTimer);
+if(websocket&&websocket.readyState===1){websocket.send('#SYS_SET$'+JSON.stringify({vol_key:k,vol_val:v,defer_nvs:0}));toast('Đã lưu');}
+else{patchSys({vol_key:k,vol_val:v},true);}
 }
 let websocket=null,sysData=null,eqMask=0x0FFFFFFF;
 const $=id=>document.getElementById(id);
@@ -207,159 +197,160 @@ const lum=([r,g,b])=>0.299*r+0.587*g+0.114*b;
 function tab(id,b){document.querySelectorAll('.pane').forEach(p=>p.classList.remove('act'));document.querySelectorAll('.seg button').forEach(x=>x.classList.remove('act'));$('p-'+id).classList.add('act');b.classList.add('act');}
 function initTz(){let h='';for(let i=0;i<=24;i++){const g=i-12;h+=`<option value="${i}">GMT${g>=0?'+'+g:g}</option>`;} $('tzone').innerHTML=h;}
 function ask(msg,onOk){
-  $('modal-msg').textContent=msg;const f=$('modal-footer');f.innerHTML='';
-  const b1=document.createElement('button');b1.className='btn';b1.textContent='Hủy';b1.onclick=()=>$('modal').style.display='none';
-  const b2=document.createElement('button');b2.className='btn err';b2.textContent='Đồng ý';b2.onclick=()=>{$('modal').style.display='none';onOk();};
-  f.appendChild(b1);f.appendChild(b2);$('modal').style.display='flex';
+$('modal-msg').textContent=msg;const f=$('modal-footer');f.innerHTML='';
+const b1=document.createElement('button');b1.className='btn';b1.textContent='Hủy';b1.onclick=()=>$('modal').style.display='none';
+const b2=document.createElement('button');b2.className='btn err';b2.textContent='Đồng ý';b2.onclick=()=>{$('modal').style.display='none';onOk();};
+f.appendChild(b1);f.appendChild(b2);$('modal').style.display='flex';
 }
 function mkHost(s){return (s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[đĐ]/g,'d').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,63)||'magicbox';}
 function updHostPreview(hostOverride,fwObj){
-  const h=(hostOverride&&String(hostOverride).trim())?String(hostOverride).trim():mkHost($('wifi0').value);
-  const url='http://'+h+'.local';
-  const a=$('apHostUrl');if(a){a.textContent=url;a.href=url+'/';}
-  const f=fwObj||(sysData&&sysData.fw)||{};
-  const ipStr=f.wifi?(f.ip||'--'):(f.ap_ip||'1.2.3.4');
-  if($('apIpInfo'))$('apIpInfo').textContent=(f.wifi?'IP: ':'AP: ')+ipStr;
-  if($('netIpBadge'))$('netIpBadge').textContent=h+'.local';
+const h=(hostOverride&&String(hostOverride).trim())?String(hostOverride).trim():mkHost($('wifi0').value);
+const url='http://'+h+'.local';
+const a=$('apHostUrl');if(a){a.textContent=url;a.href=url+'/';}
+const f=fwObj||(sysData&&sysData.fw)||{};
+const ipStr=f.wifi?(f.ip||'--'):(f.ap_ip||'1.2.3.4');
+if($('apIpInfo'))$('apIpInfo').textContent=(f.wifi?'IP: ':'AP: ')+ipStr;
+if($('netIpBadge'))$('netIpBadge').textContent=h+'.local';
 }
 let sysRetries=0,sysTimer=0,wsTimer=0,closingPage=false;
 async function loadSys(){
-  clearTimeout(sysTimer);
-  try{
-    const resp=await fetch('/api/sys?t='+Date.now(),{cache:'no-store'});
-    if(!resp.ok)throw new Error('HTTP '+resp.status);
-    const d=await resp.json();
-    if(!d||!d.ok)throw new Error(d&&d.err?d.err:'NOT_OK');
-    sysRetries=0;sysData=d;
-    const safe=(lbl,fn)=>{try{fn();}catch(err){console.error('[set]',lbl,err);}};
-    safe('theme',()=>{
-      if(d.theme&&d.theme.items){
-        const tc=d.theme.items[d.theme.idx]||d.theme.items[0];
-        if(tc){const r=document.documentElement.style;r.setProperty('--pri',rgb(tc.p));r.setProperty('--pri-ink',lum(tc.p)>135?'#03150e':'#ffffff');r.setProperty('--tit',rgb(tc.t));r.setProperty('--acc',rgb(tc.a));r.setProperty('--pr',tc.p[0]);r.setProperty('--pg',tc.p[1]);r.setProperty('--pb',tc.p[2]);r.setProperty('--tr',tc.t[0]);r.setProperty('--tg',tc.t[1]);r.setProperty('--tb',tc.t[2]);r.setProperty('--ar',tc.a[0]);r.setProperty('--ag',tc.a[1]);r.setProperty('--ab',tc.a[2]);$('tCur').textContent=tc.name;}
-        $('themeGrid').innerHTML=d.theme.items.map(it=>`<button class="sw${it.i===d.theme.idx?' act':''}" onclick="patchSys({theme:${it.i}})"><span class="sw-c" style="background:linear-gradient(90deg,${rgb(it.p)},${rgb(it.a)})"></span><span>${it.name}</span></button>`).join('');
-      }
-    });
-    safe('display',()=>{
-      const dp=d.display||{};
-      if(dp.bright!==undefined){$('sBright').value=dp.bright;$('vBright').textContent=dp.bright;}
-      if(dp.rgb_mode!==undefined)$('sRgb').value=dp.rgb_mode;
-      if(dp.ngonngu!==undefined)$('sLang').value=dp.ngonngu;
-      if(dp.temp_cal!==undefined){$('sTempCal').value=dp.temp_cal;$('vTemp').textContent=(dp.temp_cal-20)+'°';}
-      if(dp.h!==undefined){$('tgio').value=dp.h;$('tphut').value=dp.min;$('tngay').value=dp.d;$('tthang').value=dp.m;$('tnam').value=dp.y;$('f24').value=dp.fmt_24h;$('online').value=dp.online_time;$('tzone').value=dp.tz;$('tgio0').value=dp.on_h;$('tphut0').value=dp.on_m;$('tgio1').value=dp.off_h;$('tphut1').value=dp.off_m;}
-    });
-    safe('ids',()=>{const f0=d.fw||{};if(f0.ap_ssid)$('wifi0').value=f0.ap_ssid;if(f0.bt_name)$('bluetooth').value=f0.bt_name;updHostPreview(f0.host,f0);});
-    safe('bg',()=>{
-      const tot=Math.max(1,(d.bg&&d.bg.total)||1);$('bgTot').textContent=tot+' ảnh';
-      $('bgGrid').innerHTML=BG_KEYS.map(([k,lbl])=>{const cur=(d.bg&&d.bg[k]!==undefined)?d.bg[k]:0;let o='';for(let i=0;i<tot;i++)o+=`<option value="${i}"${i===cur?' selected':''}>Ảnh #${i}</option>`;return `<div class="fld"><label>${lbl}</label><select onchange="patchSys({bg_key:'${k}',bg_val:+this.value})">${o}</select></div>`;}).join('');
-    });
-    safe('vol',()=>{
-      const box=$('volList');
-      if(box.children.length!==VOL_KEYS.length){
-        box.innerHTML=VOL_KEYS.map(([k,lbl])=>{const cur=(d.vol&&d.vol[k]!==undefined)?d.vol[k]:16;return `<div class="sl"><span class="lbl">${lbl}</span><input type="range" data-vkey="${k}" min="0" max="32" value="${cur}" style="--pct:${(cur*100/32).toFixed(1)}%" oninput="onSetVolDrag('${k}',this)" onchange="onSetVolCommit('${k}',this)"><span class="val" id="vv_${k}">${cur}</span></div>`;}).join('');
-      }else{
-        const now=Date.now();
-        VOL_KEYS.forEach(([k])=>{
-          if(now<(_volDragUntil[k]||0))return;
-          const cur=(d.vol&&d.vol[k]!==undefined)?d.vol[k]:16;
-          const inp=box.querySelector(`input[data-vkey="${k}"]`);
-          const lbl=$('vv_'+k);
-          if(inp&&+inp.value!==cur){inp.value=cur;inp.style.setProperty('--pct',(cur*100/32).toFixed(1)+'%');}
-          if(lbl)lbl.textContent=cur;
-        });
-      }
-    });
-    safe('viz',()=>{
-      const vz=d.viz||{};
-      $('vMode').value=vz.fft_mode||0;$('vBg').checked=!!vz.view_bg;$('vBass').checked=!!vz.view_bass;$('vEq').checked=!!vz.view_eq;
-      $('lZoom').value=vz.lvl_zoom||4;$('lMove').value=vz.lvl_move||4;$('lFlash').value=vz.lvl_flash||4;$('lBass').value=vz.lvl_bass||4;
-      eqMask=vz.eq_rnd_mask!==undefined?vz.eq_rnd_mask:0x0FFFFFFF;
-      $('eqMaskGrid').innerHTML=(vz.eq_names||[]).map((nm,i)=>`<button class="eqc${((eqMask>>>i)&1)?' on':''}" onclick="toggleEq(${i})">${i+1}. ${nm}</button>`).join('');
-    });
-    safe('hw',()=>{
-      const f=d.fw||{};
-      $('btnBtMode').textContent=(f.audio_mode===1?'Chế độ: BT → WiFi':'Chế độ: WiFi → BT');
-      $('storGrid').innerHTML=[
-        ['Pin',`${f.batt_pct??'--'}% (${Number(f.batt_v||0).toFixed(2)}V)`],
-        ['Nhiệt độ',(f.temp_c??'--')+' °C'],
-        ['RAM nội trống',Math.round((f.int_free||0)/1024)+' KB'],
-        ['PSRAM trống',Math.round((f.psram_free||0)/1024)+' KB'],
-        ['LittleFS',`${Math.round((f.lfs_used||0)/1024)}/${Math.round((f.lfs_total||0)/1024)} KB`],
-        ['NandFlash trống',(Number(f.nand_free||0)/1048576).toFixed(1)+' MB'],
-        ['WiFi / Host',f.wifi?`${f.ip||'--'} (${f.host||'magicbox'}.local)`:`${f.ap_ip||'1.2.3.4'} (${f.host||'magicbox'}.local)`],
-        ['Firmware',f.build||'--']
-      ].map(([k,v])=>`<div class="hwbox"><span style="color:var(--mut)">${k}</span><b>${v}</b></div>`).join('');
-    });
-  }catch(e){
-    console.warn('[set] loadSys retry:',e);
-    if(!closingPage&&sysRetries<4){sysRetries++;sysTimer=setTimeout(loadSys,250*sysRetries);}
-  }
+clearTimeout(sysTimer);
+try{
+const resp=await fetch('/api/sys?t='+Date.now(),{cache:'no-store'});
+if(!resp.ok)throw new Error('HTTP '+resp.status);
+const d=await resp.json();
+if(!d||!d.ok)throw new Error(d&&d.err?d.err:'NOT_OK');
+sysRetries=0;sysData=d;
+const safe=(lbl,fn)=>{try{fn();}catch(err){console.error('[set]',lbl,err);}};
+safe('theme',()=>{
+if(d.theme&&d.theme.items){
+const tc=d.theme.items[d.theme.idx]||d.theme.items[0];
+if(tc){const r=document.documentElement.style;r.setProperty('--pri',rgb(tc.p));r.setProperty('--pri-ink',lum(tc.p)>135?'#03150e':'#ffffff');r.setProperty('--tit',rgb(tc.t));r.setProperty('--acc',rgb(tc.a));r.setProperty('--pr',tc.p[0]);r.setProperty('--pg',tc.p[1]);r.setProperty('--pb',tc.p[2]);r.setProperty('--tr',tc.t[0]);r.setProperty('--tg',tc.t[1]);r.setProperty('--tb',tc.t[2]);r.setProperty('--ar',tc.a[0]);r.setProperty('--ag',tc.a[1]);r.setProperty('--ab',tc.a[2]);$('tCur').textContent=tc.name;}
+$('themeGrid').innerHTML=d.theme.items.map(it=>`<button class="sw${it.i===d.theme.idx?' act':''}" onclick="patchSys({theme:${it.i}})"><span class="sw-c" style="background:linear-gradient(90deg,${rgb(it.p)},${rgb(it.a)})"></span><span>${it.name}</span></button>`).join('');
+}
+});
+safe('display',()=>{
+const dp=d.display||{};
+if(dp.bright!==undefined){$('sBright').value=dp.bright;$('vBright').textContent=dp.bright;}
+if(dp.rgb_mode!==undefined)$('sRgb').value=dp.rgb_mode;
+if(dp.ngonngu!==undefined)$('sLang').value=dp.ngonngu;
+if(dp.temp_cal!==undefined){$('sTempCal').value=dp.temp_cal;$('vTemp').textContent=(dp.temp_cal-20)+'°';}
+if(dp.h!==undefined){$('tgio').value=dp.h;$('tphut').value=dp.min;$('tngay').value=dp.d;$('tthang').value=dp.m;$('tnam').value=dp.y;$('f24').value=dp.fmt_24h;$('online').value=dp.online_time;$('tzone').value=dp.tz;$('tgio0').value=dp.on_h;$('tphut0').value=dp.on_m;$('tgio1').value=dp.off_h;$('tphut1').value=dp.off_m;}
+});
+safe('ids',()=>{const f0=d.fw||{};if(f0.ap_ssid)$('wifi0').value=f0.ap_ssid;if(f0.bt_name)$('bluetooth').value=f0.bt_name;updHostPreview(f0.host,f0);});
+safe('bg',()=>{
+const tot=Math.max(1,(d.bg&&d.bg.total)||1);$('bgTot').textContent=tot+' ảnh';
+$('bgGrid').innerHTML=BG_KEYS.map(([k,lbl])=>{const cur=(d.bg&&d.bg[k]!==undefined)?d.bg[k]:0;let o='';for(let i=0;i<tot;i++)o+=`<option value="${i}"${i===cur?' selected':''}>Ảnh #${i}</option>`;return `<div class="fld"><label>${lbl}</label><select onchange="patchSys({bg_key:'${k}',bg_val:+this.value})">${o}</select></div>`;}).join('');
+});
+safe('vol',()=>{
+const box=$('volList');
+if(box.children.length!==VOL_KEYS.length){
+box.innerHTML=VOL_KEYS.map(([k,lbl])=>{const cur=(d.vol&&d.vol[k]!==undefined)?d.vol[k]:16;return `<div class="sl"><span class="lbl">${lbl}</span><input type="range" data-vkey="${k}" min="0" max="32" value="${cur}" style="--pct:${(cur*100/32).toFixed(1)}%" oninput="onSetVolDrag('${k}',this)" onchange="onSetVolCommit('${k}',this)"><span class="val" id="vv_${k}">${cur}</span></div>`;}).join('');
+}else{
+const now=Date.now();
+VOL_KEYS.forEach(([k])=>{
+if(now<(_volDragUntil[k]||0))return;
+const cur=(d.vol&&d.vol[k]!==undefined)?d.vol[k]:16;
+const inp=box.querySelector(`input[data-vkey="${k}"]`);
+const lbl=$('vv_'+k);
+if(inp&&+inp.value!==cur){inp.value=cur;inp.style.setProperty('--pct',(cur*100/32).toFixed(1)+'%');}
+if(lbl)lbl.textContent=cur;
+});
+}
+});
+safe('viz',()=>{
+const vz=d.viz||{};
+$('vMode').value=vz.fft_mode||0;$('vBg').checked=!!vz.view_bg;$('vBass').checked=!!vz.view_bass;$('vEq').checked=!!vz.view_eq;
+$('lZoom').value=vz.lvl_zoom||4;$('lMove').value=vz.lvl_move||4;$('lFlash').value=vz.lvl_flash||4;$('lBass').value=vz.lvl_bass||4;
+eqMask=vz.eq_rnd_mask!==undefined?vz.eq_rnd_mask:0x0FFFFFFF;
+$('eqMaskGrid').innerHTML=(vz.eq_names||[]).map((nm,i)=>`<button class="eqc${((eqMask>>>i)&1)?' on':''}" onclick="toggleEq(${i})">${i+1}. ${nm}</button>`).join('');
+});
+safe('hw',()=>{
+const f=d.fw||{};
+$('btnBtMode').textContent=(f.audio_mode===1?'Chế độ: BT → WiFi':'Chế độ: WiFi → BT');
+$('storGrid').innerHTML=[
+['Pin',`${f.batt_pct??'--'}% (${Number(f.batt_v||0).toFixed(2)}V)`],
+['Nhiệt độ',(f.temp_c??'--')+' °C'],
+['RAM nội trống',Math.round((f.int_free||0)/1024)+' KB'],
+['PSRAM trống',Math.round((f.psram_free||0)/1024)+' KB'],
+['LittleFS',`${Math.round((f.lfs_used||0)/1024)}/${Math.round((f.lfs_total||0)/1024)} KB`],
+['NandFlash trống',(Number(f.nand_free||0)/1048576).toFixed(1)+' MB'],
+['WiFi / Host',f.wifi?`${f.ip||'--'} (${f.host||'magicbox'}.local)`:`${f.ap_ip||'1.2.3.4'} (${f.host||'magicbox'}.local)`],
+['Firmware',f.build||'--']
+].map(([k,v])=>`<div class="hwbox"><span style="color:var(--mut)">${k}</span><b>${v}</b></div>`).join('');
+});
+}catch(e){
+console.warn('[set] loadSys retry:',e);
+if(!closingPage&&sysRetries<4){sysRetries++;sysTimer=setTimeout(loadSys,250*sysRetries);}
+}
 }
 function toggleEq(i){eqMask=(eqMask^(1<<i))>>>0;if(eqMask===0)eqMask=1;patchSys({eq_rnd_mask:eqMask});}
 function selAllEq(){eqMask=(eqMask===0x0FFFFFFF)?1:0x0FFFFFFF;patchSys({eq_rnd_mask:eqMask});}
 async function patchSys(obj,noReload){try{const r=await fetch('/api/sys',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(obj)}).then(x=>x.json());if(r.ok){toast('Đã lưu');if(!noReload)setTimeout(loadSys,220);}}catch(e){toast('Lỗi lưu');}}
-function toggleBtMode(){patchSys({action:'bt_mode',val:(sysData&&sysData.fw&&sysData.fw.audio_mode===1)?0:1});}
+function toggleBtMode(){toast('Đang dọn RAM...');patchSys({action:'bt_mode',val:(sysData&&sysData.fw&&sysData.fw.audio_mode===1)?0:1},true);}
 async function runHwCheck(){
-  const el=$('hwResult');el.innerHTML='<div class="hwbox" style="grid-column:1/-1">Đang kiểm tra 7 IC...</div>';
-  try{
-    const d=await fetch('/hw_check?t='+Date.now()).then(r=>r.json());
-    const rows=[['TCA6408A',d.tca],['NandFlash',d.nand],['RTC DS3231',d.rtc],['Cảm biến Nhiệt',d.temp],['I2S Micro',d.mic],['TAS5825M 0x4C',d.tas4c],['TAS5825M 0x4E',d.tas4e]];
-    el.innerHTML=rows.map(([k,v])=>`<div class="hwbox"><span>${k}</span><b style="color:${v&&v.ok?'var(--pri)':'var(--err)'}">${v&&v.ok?'OK':'ERROR'}</b></div>`).join('')+`<div class="hwbox"><span>Tổng hợp</span><b style="color:${d.pass?'var(--pri)':'var(--err)'}">${d.pass?'ĐẠT TẤT CẢ':'CÓ LỖI'}</b></div>`;
-  }catch(e){el.innerHTML='<div class="hwbox" style="grid-column:1/-1;color:var(--err)">Lỗi kết nối</div>';}
+const el=$('hwResult');el.innerHTML='<div class="hwbox" style="grid-column:1/-1">Đang kiểm tra 7 IC...</div>';
+try{
+const d=await fetch('/hw_check?t='+Date.now()).then(r=>r.json());
+const rows=[['TCA6408A',d.tca],['NandFlash',d.nand],['RTC DS3231',d.rtc],['Cảm biến Nhiệt',d.temp],['I2S Micro',d.mic],['TAS5825M 0x4C',d.tas4c],['TAS5825M 0x4E',d.tas4e]];
+el.innerHTML=rows.map(([k,v])=>`<div class="hwbox"><span>${k}</span><b style="color:${v&&v.ok?'var(--pri)':'var(--err)'}">${v&&v.ok?'OK':'ERROR'}</b></div>`).join('')+`<div class="hwbox"><span>Tổng hợp</span><b style="color:${d.pass?'var(--pri)':'var(--err)'}">${d.pass?'ĐẠT TẤT CẢ':'CÓ LỖI'}</b></div>`;
+}catch(e){el.innerHTML='<div class="hwbox" style="grid-column:1/-1;color:var(--err)">Lỗi kết nối</div>';}
 }
 function initWs(){
-  if(closingPage||(websocket&&websocket.readyState<2))return;
-  clearTimeout(wsTimer);
-  try{websocket=new WebSocket(`ws://${location.hostname}/ws`);}catch(e){console.warn('[set] ws:',e);wsTimer=setTimeout(initWs,900);return;}
-  websocket.onopen=()=>{$('dWs').className='dot ok';$('conet').textContent='WS';websocket.send('#GET_SET$');};
-  websocket.onerror=()=>{try{websocket.close();}catch(_){}};
-  websocket.onclose=()=>{$('dWs').className='dot';$('conet').textContent='Off';if(!closingPage)wsTimer=setTimeout(initWs,900);};
-  websocket.onmessage=e=>{
-    const d=e.data||'';
-    if(d==='SAVEOK'){toast('Đã lưu cài đặt');setTimeout(()=>{loadSys();websocket.send('#GET_SET$');},450);return;}
-    if(d==='ERR_FULL'){toast('Danh sách WiFi đầy');return;}
-    if(d.startsWith('PORTAL_EVT:')){loadSys();return;}
-    if(d.startsWith('SET_INFO|')){
-      const p=d.split('|');if(p.length<18)return;
-      $('wifi0').value=p[1];$('wifi1').value=p[2];$('tgio').value=p[3];$('tphut').value=p[4];
-      $('tngay').value=p[5];$('tthang').value=p[6];$('tnam').value=p[7];$('f24').value=p[8];
-      $('online').value=p[9];$('tzone').value=p[10];$('tgio0').value=p[11];$('tphut0').value=p[12];
-      $('tgio1').value=p[13];$('tphut1').value=p[14];$('mucsang').value=p[15];$('canbang').value=p[16];$('bluetooth').value=p[17];
-      let html='',scans=[],idx=0;
-      for(let i=18;i<p.length;i++){
-        if(p[i].startsWith('STA:')){const w=p[i].substring(4).split(',');if(w.length>=2){html+=`<tr><td class="ssid">${w[0]}</td><td>${w[1]}</td><td style="text-align:right"><button class="btn sm err buttondel" value="${idx}">Xóa</button></td></tr>`;idx++;}}
-        else if(p[i].startsWith('SCAN:'))scans.push(p[i].substring(5));
-        else if(p[i].startsWith('PATH:'))$('datapath').value=p[i].substring(5);
-      }
-      $('wifi-list-body').innerHTML=html||'<tr><td colspan="3" style="color:var(--mut)">Chưa lưu mạng nào</td></tr>';
-      document.querySelectorAll('.buttondel').forEach(b=>b.onclick=()=>ask('Xóa mạng WiFi này?',()=>websocket.send('#DEW@'+b.value)));
-      $('module').innerHTML=scans.length?scans.map((s,i)=>`<option value="${s}"${i===0?' selected':''}>${s}</option>`).join(''):'<option value="">Không tìm thấy</option>';
-      if(scans.length)websocket.send('#WWN$'+scans[0]);
-      updHostPreview(null,sysData&&sysData.fw);
-    }
-  };
+if(closingPage||(websocket&&websocket.readyState<2))return;
+clearTimeout(wsTimer);
+try{websocket=new WebSocket(`ws://${location.hostname}/ws`);}catch(e){console.warn('[set] ws:',e);wsTimer=setTimeout(initWs,900);return;}
+websocket.onopen=()=>{$('dWs').className='dot ok';$('conet').textContent='WS';websocket.send('#GET_SET$');};
+websocket.onerror=()=>{try{websocket.close();}catch(_){}};
+websocket.onclose=()=>{$('dWs').className='dot';$('conet').textContent='Off';if(!closingPage)wsTimer=setTimeout(initWs,900);};
+websocket.onmessage=e=>{
+const d=e.data||'';
+if(d==='SAVEOK'){toast('Đã lưu cài đặt');setTimeout(()=>{loadSys();websocket.send('#GET_SET$');},450);return;}
+if(d==='ERR_FULL'){toast('Danh sách WiFi đầy');return;}
+if(d.startsWith('PORTAL_EVT:ram_state:')){const q=d.split(':');if(q[2]==='clean')toast('Đang dọn RAM...');else if(q[2]==='err')toast(q[3]==='LOW_RAM'?'Thiếu RAM':'Đang bận');else loadSys();return;}
+if(d.startsWith('PORTAL_EVT:')){loadSys();return;}
+if(d.startsWith('SET_INFO|')){
+const p=d.split('|');if(p.length<18)return;
+$('wifi0').value=p[1];$('wifi1').value=p[2];$('tgio').value=p[3];$('tphut').value=p[4];
+$('tngay').value=p[5];$('tthang').value=p[6];$('tnam').value=p[7];$('f24').value=p[8];
+$('online').value=p[9];$('tzone').value=p[10];$('tgio0').value=p[11];$('tphut0').value=p[12];
+$('tgio1').value=p[13];$('tphut1').value=p[14];$('mucsang').value=p[15];$('canbang').value=p[16];$('bluetooth').value=p[17];
+let html='',scans=[],idx=0;
+for(let i=18;i<p.length;i++){
+if(p[i].startsWith('STA:')){const w=p[i].substring(4).split(',');if(w.length>=2){html+=`<tr><td class="ssid">${w[0]}</td><td>${w[1]}</td><td style="text-align:right"><button class="btn sm err buttondel" value="${idx}">Xóa</button></td></tr>`;idx++;}}
+else if(p[i].startsWith('SCAN:'))scans.push(p[i].substring(5));
+else if(p[i].startsWith('PATH:'))$('datapath').value=p[i].substring(5);
+}
+$('wifi-list-body').innerHTML=html||'<tr><td colspan="3" style="color:var(--mut)">Chưa lưu mạng nào</td></tr>';
+document.querySelectorAll('.buttondel').forEach(b=>b.onclick=()=>ask('Xóa mạng WiFi này?',()=>websocket.send('#DEW@'+b.value)));
+$('module').innerHTML=scans.length?scans.map((s,i)=>`<option value="${s}"${i===0?' selected':''}>${s}</option>`).join(''):'<option value="">Không tìm thấy</option>';
+if(scans.length)websocket.send('#WWN$'+scans[0]);
+updHostPreview(null,sysData&&sysData.fw);
+}
+};
 }
 function bindWs(){
-  const s=v=>{if(websocket&&websocket.readyState===1)websocket.send(v);};
-  $('wifi0').oninput=e=>{s('#Wi0$'+e.target.value);updHostPreview(null,sysData&&sysData.fw);};$('wifi1').oninput=e=>s('#Wi1$'+e.target.value);
-  $('bluetooth').oninput=e=>s('#Blu$'+e.target.value);$('datapath').oninput=e=>s('#Path$'+e.target.value.trim());
-  $('online').onchange=e=>s('#ONL$'+parseInt(e.target.value));$('tzone').onchange=e=>s('#TZO$'+parseInt(e.target.value));
-  $('tgio').onchange=e=>s('#TT0$'+parseInt(e.target.value));$('tphut').onchange=e=>s('#TT1$'+parseInt(e.target.value));
-  $('tngay').onchange=e=>s('#TT2$'+parseInt(e.target.value));$('tthang').onchange=e=>s('#TT3$'+parseInt(e.target.value));
-  $('tnam').onchange=e=>s('#TT4$'+parseInt(e.target.value));$('f24').onchange=e=>s('#TT5$'+parseInt(e.target.value));
-  $('tgio0').onchange=e=>s('#TT6$'+parseInt(e.target.value));$('tphut0').onchange=e=>s('#TT7$'+parseInt(e.target.value));
-  $('tgio1').onchange=e=>s('#TT8$'+parseInt(e.target.value));$('tphut1').onchange=e=>s('#TT9$'+parseInt(e.target.value));
-  $('mucsang').onchange=e=>s('#MSS$'+parseInt(e.target.value));$('canbang').onchange=e=>s('#CBB$'+parseInt(e.target.value));
-  $('module').onchange=e=>s('#WWN$'+e.target.value);$('pass0').oninput=e=>s('#WWP$'+e.target.value);
-  $('add-wifi').onclick=()=>{const x=$('module').value;if(x)ask('Thêm WiFi "'+x+'"?',()=>s('#SAV_SSID$'));else toast('Chưa chọn WiFi');};
-  $('save-ap').onclick=()=>ask('Lưu cài đặt AP?',()=>s('#SAV_AP$'));
-  $('save-blue').onclick=()=>ask('Lưu tên Bluetooth?',()=>s('#SAV_BLU$'));
-  $('save-path').onclick=()=>{const p=$('datapath').value.trim();if(p)ask('Lưu URL máy chủ?',()=>s('#SAV_PATH$'+p));};
-  $('reset').onclick=()=>ask('Khôi phục mặc định gốc?',()=>s('#RSE$1'));
+const s=v=>{if(websocket&&websocket.readyState===1)websocket.send(v);};
+$('wifi0').oninput=e=>{s('#Wi0$'+e.target.value);updHostPreview(null,sysData&&sysData.fw);};$('wifi1').oninput=e=>s('#Wi1$'+e.target.value);
+$('bluetooth').oninput=e=>s('#Blu$'+e.target.value);$('datapath').oninput=e=>s('#Path$'+e.target.value.trim());
+$('online').onchange=e=>s('#ONL$'+parseInt(e.target.value));$('tzone').onchange=e=>s('#TZO$'+parseInt(e.target.value));
+$('tgio').onchange=e=>s('#TT0$'+parseInt(e.target.value));$('tphut').onchange=e=>s('#TT1$'+parseInt(e.target.value));
+$('tngay').onchange=e=>s('#TT2$'+parseInt(e.target.value));$('tthang').onchange=e=>s('#TT3$'+parseInt(e.target.value));
+$('tnam').onchange=e=>s('#TT4$'+parseInt(e.target.value));$('f24').onchange=e=>s('#TT5$'+parseInt(e.target.value));
+$('tgio0').onchange=e=>s('#TT6$'+parseInt(e.target.value));$('tphut0').onchange=e=>s('#TT7$'+parseInt(e.target.value));
+$('tgio1').onchange=e=>s('#TT8$'+parseInt(e.target.value));$('tphut1').onchange=e=>s('#TT9$'+parseInt(e.target.value));
+$('mucsang').onchange=e=>s('#MSS$'+parseInt(e.target.value));$('canbang').onchange=e=>s('#CBB$'+parseInt(e.target.value));
+$('module').onchange=e=>s('#WWN$'+e.target.value);$('pass0').oninput=e=>s('#WWP$'+e.target.value);
+$('add-wifi').onclick=()=>{const x=$('module').value;if(x)ask('Thêm WiFi "'+x+'"?',()=>s('#SAV_SSID$'));else toast('Chưa chọn WiFi');};
+$('save-ap').onclick=()=>ask('Lưu cài đặt AP?',()=>s('#SAV_AP$'));
+$('save-blue').onclick=()=>ask('Lưu tên Bluetooth?',()=>s('#SAV_BLU$'));
+$('save-path').onclick=()=>{const p=$('datapath').value.trim();if(p)ask('Lưu URL máy chủ?',()=>s('#SAV_PATH$'+p));};
+$('reset').onclick=()=>ask('Khôi phục mặc định gốc?',()=>s('#RSE$1'));
 }
 function cleanupNet(){
-  closingPage=true;
-  clearTimeout(sysTimer);clearTimeout(wsTimer);
-  try{if(websocket){websocket.onopen=null;websocket.onclose=null;websocket.onerror=null;websocket.close();websocket=null;}}catch(_){}
+closingPage=true;
+clearTimeout(sysTimer);clearTimeout(wsTimer);
+try{if(websocket){websocket.onopen=null;websocket.onclose=null;websocket.onerror=null;websocket.close();websocket=null;}}catch(_){}
 }
 window.addEventListener('pagehide',cleanupNet);
 window.addEventListener('beforeunload',cleanupNet);
