@@ -131,16 +131,6 @@
 <button type="button" class="app-btn btn-primary" onclick="runPortalAction('bt',{cmd:'enter'},{icon:'bt',badge:'Bluetooth',title:'Đang mở...'})">Vào Bluetooth</button>
 <button type="button" class="app-btn ctrl-stop" onclick="runPortalAction('bt',{cmd:'exit'},{icon:'stop',badge:'Bluetooth',title:'Đang dừng...'})">Thoát Bluetooth</button>
 </div>
-<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">
-<button type="button" class="app-btn" onclick="mAct('bt',{cmd:'prev'})">Trước</button>
-<button type="button" class="app-btn" onclick="mAct('bt',{cmd:'play_pause'})">Play / Tạm dừng</button>
-<button type="button" class="app-btn" onclick="mAct('bt',{cmd:'next'})">Tiếp</button>
-</div>
-<div class="seg2">
-<button type="button" class="app-btn" onclick="mAct('bt',{cmd:'vol_down'})">Giảm âm (Vol-)</button>
-<button type="button" class="app-btn" onclick="mAct('bt',{cmd:'vol_up'})">Tăng âm (Vol+)</button>
-</div>
-<p style="font-size:11px;color:var(--mut)">Ghép nối qua tên loa Bluetooth trong Cài đặt. Thanh âm lượng ở khung Điều khiển đồng bộ trực tiếp với loa Bluetooth.</p>
 </section>
 </div>
 <!-- RADIO -->
@@ -1017,7 +1007,7 @@ else if(msg.startsWith('MEDIA_RES:')){const p=msg.split(':'),jid=parseInt((p[1]|
 else if(msg.startsWith('MEDIA_PLAY_DONE:')){const p=msg.split(':'),evSeq=parseInt(p[1]||'0',10),evOk=(p[2]==='1'),evErr=p.slice(3).join(':');if(mbBusyActive&&mbBusyMode==='play'&&mbBusySeq>0&&evSeq===mbBusySeq)finishMbBusy(evOk,evOk?'':(evErr||'PLAY_FAIL'));}
 else if(msg.startsWith('MEDIA_CTRL_DONE:')){const p=msg.split(':'),evSeq=parseInt(p[1]||'0',10),evOk=(p[2]==='1'),evErr=p.slice(3).join(':');if(mbBusyActive&&mbBusyMode==='ctrl'&&mbBusySeq>0&&evSeq===mbBusySeq)finishMbBusy(evOk,evOk?'':(evErr||'OPEN_FAIL'));}
 else if(msg.startsWith('PORTAL_EVT:act_done:')){const p=msg.split(':'),evSeq=parseInt(p[2]||'0',10),evOk=(p[3]==='1'),evErr=p.slice(4).join(':');if(mbBusyActive&&(mbBusyMode==='act'||mbBusyMode==='sd')&&mbBusySeq>0&&evSeq===mbBusySeq)finishMbBusy(evOk,evOk?'':(evErr||'OPEN_FAIL'));}
-else if(msg.startsWith('PORTAL_EVT:ram_state:')){const p=msg.split(':'),st=p[2]||'';if(st==='clean'&&mbBusyActive){const t=document.getElementById('mbBusyTit');if(t)t.textContent='Đang dọn RAM...';}else if(st==='err'){const ec=p[3]||'LOW_RAM';if(!mbBusyActive)showToast(ERR_MSG[ec]||'Thiếu RAM',true);}}
+else if(msg.startsWith('PORTAL_EVT:ram_state:')){const p=msg.split(':'),st=p[2]||'';if(st==='clean'&&mbBusyActive){const t=document.getElementById('mbBusyTit');if(t)t.textContent='Chờ giây lát...';}else if(st==='err'){const ec=p[3]||'LOW_RAM';if(!mbBusyActive)showToast(ERR_MSG[ec]||'Thiếu RAM',true);}}
 else if(msg==='MEDIA_KW_CHANGED')fetchKeywords();
 else if(msg==='MEDIA_BM_CHANGED'){if(activeHub==='yt'&&ytView==='bm')loadYtSaved('bm');}
 else if(msg==='MEDIA_HIST_CHANGED'){if(activeHub==='yt'&&ytView==='watched')loadYtSaved('watched');}

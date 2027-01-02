@@ -287,7 +287,7 @@ if(!closingPage&&sysRetries<4){sysRetries++;sysTimer=setTimeout(loadSys,250*sysR
 function toggleEq(i){eqMask=(eqMask^(1<<i))>>>0;if(eqMask===0)eqMask=1;patchSys({eq_rnd_mask:eqMask});}
 function selAllEq(){eqMask=(eqMask===0x0FFFFFFF)?1:0x0FFFFFFF;patchSys({eq_rnd_mask:eqMask});}
 async function patchSys(obj,noReload){try{const r=await fetch('/api/sys',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(obj)}).then(x=>x.json());if(r.ok){toast('Đã lưu');if(!noReload)setTimeout(loadSys,220);}}catch(e){toast('Lỗi lưu');}}
-function toggleBtMode(){toast('Đang dọn RAM...');patchSys({action:'bt_mode',val:(sysData&&sysData.fw&&sysData.fw.audio_mode===1)?0:1},true);}
+function toggleBtMode(){toast('Chờ giây lát...');patchSys({action:'bt_mode',val:(sysData&&sysData.fw&&sysData.fw.audio_mode===1)?0:1},true);}
 async function runHwCheck(){
 const el=$('hwResult');el.innerHTML='<div class="hwbox" style="grid-column:1/-1">Đang kiểm tra 7 IC...</div>';
 try{
@@ -307,7 +307,7 @@ websocket.onmessage=e=>{
 const d=e.data||'';
 if(d==='SAVEOK'){toast('Đã lưu cài đặt');setTimeout(()=>{loadSys();websocket.send('#GET_SET$');},450);return;}
 if(d==='ERR_FULL'){toast('Danh sách WiFi đầy');return;}
-if(d.startsWith('PORTAL_EVT:ram_state:')){const q=d.split(':');if(q[2]==='clean')toast('Đang dọn RAM...');else if(q[2]==='err')toast(q[3]==='LOW_RAM'?'Thiếu RAM':'Đang bận');else loadSys();return;}
+if(d.startsWith('PORTAL_EVT:ram_state:')){const q=d.split(':');if(q[2]==='clean')toast('Chờ giây lát...');else if(q[2]==='err')toast(q[3]==='LOW_RAM'?'Thiếu RAM':'Đang bận');else loadSys();return;}
 if(d.startsWith('PORTAL_EVT:')){loadSys();return;}
 if(d.startsWith('SET_INFO|')){
 const p=d.split('|');if(p.length<18)return;
